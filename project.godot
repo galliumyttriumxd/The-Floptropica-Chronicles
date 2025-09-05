@@ -11,8 +11,14 @@ config_version=5
 [application]
 
 config/name="Maturitný Projekt"
+run/main_scene="uid://bngfhhhtt1qk6"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
+
+[display]
+
+window/size/mode=3
+window/stretch/mode="canvas_items"
 
 [rendering]
 
