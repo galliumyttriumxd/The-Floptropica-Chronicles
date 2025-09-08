@@ -1,0 +1,89 @@
+[gd_scene load_steps=5 format=3 uid="uid://ca0d5k6662eor"]
+
+[ext_resource type="Script" uid="uid://h78snuthsufw" path="res://scripts/audio_control.gd" id="1_nkug2"]
+[ext_resource type="Script" uid="uid://y7t338hs343x" path="res://scripts/fullscreen_btn.gd" id="2_3ykye"]
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_gc0em"]
+color = Color(1, 1, 1, 1)
+thickness = 25
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_cj1lu"]
+color = Color(0.708085, 0.361156, 0.560819, 1)
+thickness = 25
+
+[node name="Settings" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -542.0
+offset_top = -772.0
+offset_right = 542.0
+offset_bottom = -91.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 50
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 50
+alignment = 1
+
+[node name="MusicLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Music:"
+
+[node name="MusicControl" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_gc0em")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_cj1lu")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_cj1lu")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("1_nkug2")
+audio_bus_name = "Music"
+
+[node name="SFXLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "SFX:"
+
+[node name="SFXControl" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_gc0em")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_cj1lu")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_cj1lu")
+max_value = 1.0
+step = 0.05
+value = 1.0
+script = ExtResource("1_nkug2")
+audio_bus_name = "SFX"
+
+[node name="FullscreenBtn" type="CheckButton" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+button_pressed = true
+text = "Fullscreen:"
+script = ExtResource("2_3ykye")
+
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/MusicControl" to="PanelContainer/MarginContainer/VBoxContainer/MusicControl" method="_on_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/SFXControl" to="PanelContainer/MarginContainer/VBoxContainer/SFXControl" method="_on_value_changed"]
+[connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/FullscreenBtn" to="PanelContainer/MarginContainer/VBoxContainer/FullscreenBtn" method="_on_toggled"]
