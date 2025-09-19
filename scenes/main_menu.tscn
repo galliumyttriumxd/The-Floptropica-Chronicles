@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://bngfhhhtt1qk6"]
 
-[ext_resource type="Script" uid="uid://dpgoergkqssuo" path="res://scripts/main_menu.gd" id="1_06t4h"]
-[ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="2_fu7sn"]
-[ext_resource type="Texture2D" uid="uid://b661pqdqfiwfh" path="res://Avacado.webp" id="2_jix8l"]
-[ext_resource type="PackedScene" uid="uid://ca0d5k6662eor" path="res://settings.tscn" id="4_jix8l"]
+[ext_resource type="Script" uid="uid://dpgoergkqssuo" path="res://scripts/main_menu.gd" id="1_wu84c"]
+[ext_resource type="Texture2D" uid="uid://b661pqdqfiwfh" path="res://Avacado.webp" id="2_8ln24"]
+[ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="3_rtw2f"]
+[ext_resource type="PackedScene" uid="uid://ca0d5k6662eor" path="res://scenes/settings.tscn" id="4_oa1go"]
 
 [node name="Main  Menu" type="Control"]
 layout_mode = 3
@@ -14,15 +14,15 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-script = ExtResource("1_06t4h")
+script = ExtResource("1_wu84c")
 speed = 5.0
 
 [node name="Avacado" type="Sprite2D" parent="."]
 position = Vector2(373, 509)
-texture = ExtResource("2_jix8l")
+texture = ExtResource("2_8ln24")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
-stream = ExtResource("2_fu7sn")
+stream = ExtResource("3_rtw2f")
 autoplay = true
 bus = &"Music"
 
@@ -73,7 +73,7 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 63
 text = "Quit"
 
-[node name="Settings" parent="." instance=ExtResource("4_jix8l")]
+[node name="Settings" parent="." instance=ExtResource("4_oa1go")]
 visible = false
 layout_mode = 1
 
@@ -88,6 +88,7 @@ size_flags_vertical = 8
 theme_override_font_sizes/font_size = 36
 text = "Back"
 
+[connection signal="pressed" from="Main Buttons/Play" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="Main Buttons/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Main Buttons/Quit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="Settings/Back" to="." method="_on_back_pressed"]

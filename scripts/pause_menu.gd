@@ -1,0 +1,27 @@
+extends Control
+
+@onready var settings: Control = $Settings
+@onready var buttons_paused: VBoxContainer = $"Buttons Paused"
+@onready var panel: Panel = $Panel
+
+
+func _on_settings_pressed() -> void:
+	settings.visible = true
+	buttons_paused.visible = false
+	panel.visible = false
+	
+
+func _on_back_pressed() -> void:
+	settings.visible = false
+	buttons_paused.visible = true
+	panel.visible = true
+
+func _on_quit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_continue_pressed() -> void:
+	$".".visible = false
+	$"../Pause Button".disabled = false
+	get_tree().paused = false   # pause everything
+	

@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://b52uafdp2nis3"]
+
+[ext_resource type="Script" uid="uid://ds0l4ka3qhihc" path="res://scripts/user_ui.gd" id="1_gcgur"]
+[ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="2_5movl"]
+[ext_resource type="PackedScene" uid="uid://ducyglsfotsj7" path="res://scenes/pause_menu.tscn" id="3_hb58h"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_gcgur"]
+device = -1
+pressed = true
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_5movl"]
+events = [SubResource("InputEventKey_gcgur")]
+
+[node name="User UI" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("1_gcgur")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_5movl")
+autoplay = true
+bus = &"Music"
+
+[node name="Pause Menu" parent="." instance=ExtResource("3_hb58h")]
+visible = false
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 967.0
+offset_top = 494.0
+offset_right = 967.0
+offset_bottom = 494.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Pause Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 55.0
+offset_right = 215.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 50
+shortcut = SubResource("Shortcut_5movl")
+text = "Pause"
+
+[connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
