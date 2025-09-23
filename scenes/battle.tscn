@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://cwttmbvrcnlb3"]
+[gd_scene load_steps=2 format=3 uid="uid://cwttmbvrcnlb3"]
+
+[ext_resource type="PackedScene" uid="uid://b52uafdp2nis3" path="res://scenes/user_ui.tscn" id="1_dn72j"]
 
 [node name="Battle" type="Node2D"]
 
@@ -47,3 +49,5 @@ text = "Inventory"
 layout_mode = 2
 theme_override_font_sizes/font_size = 100
 text = "Flee"
+
+[node name="User UI" parent="CanvasLayer/UI" instance=ExtResource("1_dn72j")]

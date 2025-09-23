@@ -1,8 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://bngfhhhtt1qk6"]
+[gd_scene load_steps=7 format=3 uid="uid://bngfhhhtt1qk6"]
 
 [ext_resource type="Script" uid="uid://dpgoergkqssuo" path="res://scripts/main_menu.gd" id="1_wu84c"]
 [ext_resource type="Texture2D" uid="uid://b661pqdqfiwfh" path="res://Avacado.webp" id="2_8ln24"]
+[ext_resource type="PackedScene" uid="uid://chqhr6adckk6h" path="res://scenes/fade_anim.tscn" id="2_rtw2f"]
 [ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="3_rtw2f"]
+[ext_resource type="AudioStream" uid="uid://diyqph7kwyanb" path="res://sfx/start.sfxr" id="4_8ln24"]
 [ext_resource type="PackedScene" uid="uid://ca0d5k6662eor" path="res://scenes/settings.tscn" id="4_oa1go"]
 
 [node name="Main  Menu" type="Control"]
@@ -17,11 +19,15 @@ size_flags_vertical = 4
 script = ExtResource("1_wu84c")
 speed = 5.0
 
+[node name="ColorRect" parent="." instance=ExtResource("2_rtw2f")]
+layout_mode = 0
+anchors_preset = 0
+
 [node name="Avacado" type="Sprite2D" parent="."]
 position = Vector2(373, 509)
 texture = ExtResource("2_8ln24")
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("3_rtw2f")
 autoplay = true
 bus = &"Music"
@@ -60,6 +66,10 @@ layout_mode = 2
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 63
 text = "Play"
+
+[node name="Play Sound" type="AudioStreamPlayer" parent="Main Buttons/Play"]
+stream = ExtResource("4_8ln24")
+bus = &"SFX"
 
 [node name="Settings" type="Button" parent="Main Buttons"]
 layout_mode = 2
