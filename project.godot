@@ -18,7 +18,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*res://Global.gd"
-Transition="*res://scenes/transition.tscn"
+Transition="*res://scenes/animations/transition.tscn"
+SaveManager="*res://SaveManager.gd"
 
 [display]
 

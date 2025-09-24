@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://jnftn0wcdmhk"]
 
-[ext_resource type="Script" uid="uid://dt1gbl7sqbxvl" path="res://scripts/transirion.gd" id="1_rerct"]
+[ext_resource type="Script" uid="uid://dt1gbl7sqbxvl" path="res://scripts/transition.gd" id="1_rerct"]
 
 [sub_resource type="Animation" id="Animation_6p22i"]
 length = 0.001
@@ -56,11 +56,12 @@ _data = {
 &"fade_out_normal": SubResource("Animation_r1ltb")
 }
 
-[node name="Transirion" type="CanvasLayer"]
+[node name="Transition" type="CanvasLayer"]
 process_mode = 3
 script = ExtResource("1_rerct")
 
 [node name="ColorRect" type="ColorRect" parent="."]
+z_index = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

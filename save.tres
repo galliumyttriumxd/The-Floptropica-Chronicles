@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="SaveData" load_steps=2 format=3 uid="uid://6rpjbw3qgya5"]
+
+[ext_resource type="Script" uid="uid://cqin2yapkd2k1" path="res://SaveLoad.gd" id="1_dvlvu"]
+
+[resource]
+script = ExtResource("1_dvlvu")
+player_position = Vector2(673, 339)
