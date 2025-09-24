@@ -17,11 +17,14 @@ func _on_back_pressed() -> void:
 	panel.visible = true
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	#get_tree().quit()
+	get_tree().paused = false
+	Transition.change_scene("res://scenes/main_menu.tscn")
+
 
 
 func _on_continue_pressed() -> void:
 	$".".visible = false
 	$"../Pause Button".disabled = false
-	get_tree().paused = false   # pause everything
+	get_tree().paused = false
 	

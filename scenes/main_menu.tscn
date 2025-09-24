@@ -1,8 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://bngfhhhtt1qk6"]
+[gd_scene load_steps=6 format=3 uid="uid://bngfhhhtt1qk6"]
 
 [ext_resource type="Script" uid="uid://dpgoergkqssuo" path="res://scripts/main_menu.gd" id="1_wu84c"]
 [ext_resource type="Texture2D" uid="uid://b661pqdqfiwfh" path="res://Avacado.webp" id="2_8ln24"]
-[ext_resource type="PackedScene" uid="uid://chqhr6adckk6h" path="res://scenes/fade_anim.tscn" id="2_rtw2f"]
 [ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="3_rtw2f"]
 [ext_resource type="AudioStream" uid="uid://diyqph7kwyanb" path="res://sfx/start.sfxr" id="4_8ln24"]
 [ext_resource type="PackedScene" uid="uid://ca0d5k6662eor" path="res://scenes/settings.tscn" id="4_oa1go"]
@@ -18,10 +17,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_wu84c")
 speed = 5.0
-
-[node name="ColorRect" parent="." instance=ExtResource("2_rtw2f")]
-layout_mode = 0
-anchors_preset = 0
 
 [node name="Avacado" type="Sprite2D" parent="."]
 position = Vector2(373, 509)
