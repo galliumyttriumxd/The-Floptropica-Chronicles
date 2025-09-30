@@ -25,9 +25,9 @@ func _on_back_pressed() -> void:
 	$"Main Buttons".visible = true
 	$Settings.visible = false
 	
-	$Title.text = "Untitled Maturita Game"
+	$Title.text = "The Floptropica Chronicles"
 
 
 func _on_play_pressed() -> void:
-	$"Main Buttons/Play/Play Sound".play()
+	$"Main Buttons/Continue/Play Sound".play()
 	Transition.change_scene("res://scenes/levels/level_1.tscn")
