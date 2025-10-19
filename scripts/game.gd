@@ -5,7 +5,8 @@ extends Node2D
 @export var EnemySpawnChance := 0.8
 
 func _ready() -> void:
-	SaveManager.load_game($Player)
+	#SaveManager.load_game($Player)
+	pass
 	
 
 func _on_timer_timeout() -> void:

@@ -35,10 +35,10 @@ grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 50
+theme_override_constants/margin_left = 200
 theme_override_constants/margin_top = 50
-theme_override_constants/margin_right = 50
-theme_override_constants/margin_bottom = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 50
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
 layout_mode = 2
@@ -85,5 +85,5 @@ text = "Fullscreen:"
 script = ExtResource("2_3ykye")
 
 [connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/MusicControl" to="PanelContainer/MarginContainer/VBoxContainer/MusicControl" method="_on_value_changed"]
-[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/SFXControl" to="PanelContainer/MarginContainer/VBoxContainer/SFXControl" method="_on_value_changed"]
+[connection signal="value_changed" from="PanelContainer/MarginContainer/VBoxContainer/SFXControl" to="PanelContainer/MarginContainer/VBoxContainer/MusicControl" method="_on_value_changed"]
 [connection signal="toggled" from="PanelContainer/MarginContainer/VBoxContainer/FullscreenBtn" to="PanelContainer/MarginContainer/VBoxContainer/FullscreenBtn" method="_on_toggled"]

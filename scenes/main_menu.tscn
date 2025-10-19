@@ -86,6 +86,57 @@ size_flags_vertical = 0
 theme_override_font_sizes/font_size = 63
 text = "Quit"
 
+[node name="AreYouSure Prompt" type="Control" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="AreYouSure Prompt"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -727.5
+offset_top = -201.5
+offset_right = 727.5
+offset_bottom = 201.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="AreYouSure Prompt/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 50
+
+[node name="VBoxContainer" type="VBoxContainer" parent="AreYouSure Prompt/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 25
+
+[node name="Label" type="Label" parent="AreYouSure Prompt/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Are you sure you want to start a new game?
+Your current save file will be overwritten"
+horizontal_alignment = 1
+
+[node name="Proceed" type="Button" parent="AreYouSure Prompt/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Proceed"
+
+[node name="Cancel" type="Button" parent="AreYouSure Prompt/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 50
+text = "Cancel"
+
 [node name="Settings" parent="." instance=ExtResource("4_oa1go")]
 visible = false
 layout_mode = 1
@@ -101,7 +152,10 @@ size_flags_vertical = 8
 theme_override_font_sizes/font_size = 36
 text = "Back"
 
-[connection signal="pressed" from="Main Buttons/Continue" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Main Buttons/NewGame" to="." method="_on_new_game_pressed"]
+[connection signal="pressed" from="Main Buttons/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Main Buttons/Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Main Buttons/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="AreYouSure Prompt/PanelContainer/MarginContainer/VBoxContainer/Proceed" to="." method="_on_proceed_pressed"]
+[connection signal="pressed" from="AreYouSure Prompt/PanelContainer/MarginContainer/VBoxContainer/Cancel" to="." method="_on_cancel_pressed"]
 [connection signal="pressed" from="Settings/Back" to="." method="_on_back_pressed"]

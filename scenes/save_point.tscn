@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://cxwb70kc5bnew"]
+
+[ext_resource type="Texture2D" uid="uid://bla8y4c850m8h" path="res://icon.svg" id="1_n8qrg"]
+[ext_resource type="Script" uid="uid://cjscqmmdoehc1" path="res://scripts/save_point.gd" id="1_xvfwu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mk2f7"]
+radius = 100.722
+
+[node name="Save Point" type="Area2D" groups=["save points"]]
+script = ExtResource("1_xvfwu")
+
+[node name="Icon" type="Sprite2D" parent="."]
+texture = ExtResource("1_n8qrg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mk2f7")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

@@ -8,6 +8,10 @@ extends Control
 
 @export var speed: float  # degrees per second
 
+func _ready() -> void:
+	if not FileAccess.file_exists("user://savegame.tres"):
+		$"Main Buttons/Continue".disabled = true
+
 func _process(delta: float) -> void:
 	$Avacado.rotation += speed * delta  # rotate only the icon
 
@@ -28,6 +32,31 @@ func _on_back_pressed() -> void:
 	$Title.text = "The Floptropica Chronicles"
 
 
-func _on_play_pressed() -> void:
+func _on_continue_pressed() -> void:
 	$"Main Buttons/Continue/Play Sound".play()
-	Transition.change_scene("res://scenes/levels/level_1.tscn")
+	#Transition.change_scene()
+	
+	Transition.change_scene(SaveManager.load_scene(), true)
+
+
+func _on_new_game_pressed() -> void:
+	if not FileAccess.file_exists("user://savegame.tres"):
+		SaveManager.new_game()
+		Transition.change_scene(SaveManager.load_scene())
+		
+	else:
+		$"AreYouSure Prompt".visible = true
+		$"Main Buttons".visible = false
+
+
+func _on_proceed_pressed() -> void:
+	SaveManager.new_game()
+	Transition.change_scene(SaveManager.load_scene())
+	
+	
+	
+
+
+func _on_cancel_pressed() -> void:
+	$"AreYouSure Prompt".visible = false
+	$"Main Buttons".visible = true
