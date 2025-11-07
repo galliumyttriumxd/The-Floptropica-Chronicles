@@ -14,6 +14,7 @@ func save_game(player: Node):
 	var save_data := SaveData.new()
 	save_data.player_position = player.position
 	save_data.saved_level = player.current_level
+	save_data.player_health = player.health
 	
 	ResourceSaver.save(save_data, SAVE_GAME_FILE_PATH)
 
@@ -41,6 +42,8 @@ func load_game(player: Node) -> void:
 		return
 	
 	player.position = save_data.player_position
+	player.health = save_data.player_health
+	player.emit_signal("health_changed", player.health)
 	#print("Game loaded!")
 
 func load_scene():

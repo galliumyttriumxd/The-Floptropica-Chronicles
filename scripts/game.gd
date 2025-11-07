@@ -4,22 +4,19 @@ extends Node2D
 @export var EnemySpawnRate := 5.0
 @export var EnemySpawnChance := 0.8
 
-func _ready() -> void:
-	#SaveManager.load_game($Player)
-	pass
-	
+func _ready():
+	var player = $Player
+	var ui = $"Player/CanvasLayer/User UI"
+
+	ui.set_max_health(player.max_health)
+	ui.update_health(player.health)
+
+	player.connect("health_changed", Callable(ui, "update_health"))
+
 
 func _on_timer_timeout() -> void:
 	if randf() < EnemySpawnChance:
 		print("Enemy Spawned")
-		#get_tree().change_scene_to_file("res://scenes/battle.tscn")
-		
+
 	
 	enemy_spawn_timer.start(EnemySpawnRate)
-
-
-func _on_save_pressed() -> void:
-		SaveManager.save_game($Player)
-
-func _on_load_pressed() -> void:
-		SaveManager.load_game($Player)

@@ -47,4 +47,16 @@ theme_override_font_sizes/font_size = 50
 shortcut = SubResource("Shortcut_5movl")
 text = "Pause"
 
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -359.0
+offset_top = 20.0
+offset_right = -27.0
+offset_bottom = 160.0
+grow_horizontal = 0
+value = 5.0
+
 [connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]
