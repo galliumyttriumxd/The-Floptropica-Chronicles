@@ -1,4 +1,4 @@
-[gd_scene load_steps=6 format=3 uid="uid://b52uafdp2nis3"]
+[gd_scene load_steps=8 format=3 uid="uid://b52uafdp2nis3"]
 
 [ext_resource type="Script" uid="uid://ds0l4ka3qhihc" path="res://scripts/user_ui.gd" id="1_gcgur"]
 [ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="2_5movl"]
@@ -11,6 +11,12 @@ keycode = 4194305
 
 [sub_resource type="Shortcut" id="Shortcut_5movl"]
 events = [SubResource("InputEventKey_gcgur")]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gcgur"]
+bg_color = Color(0, 0, 0, 0.211765)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5movl"]
+bg_color = Color(0.6, 0.866667, 0.6, 1)
 
 [node name="User UI" type="Control"]
 layout_mode = 3
@@ -47,7 +53,7 @@ theme_override_font_sizes/font_size = 50
 shortcut = SubResource("Shortcut_5movl")
 text = "Pause"
 
-[node name="ProgressBar" type="ProgressBar" parent="."]
+[node name="Health Bar" type="ProgressBar" parent="."]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -55,8 +61,12 @@ anchor_right = 1.0
 offset_left = -359.0
 offset_top = 20.0
 offset_right = -27.0
-offset_bottom = 160.0
+offset_bottom = 92.0
 grow_horizontal = 0
-value = 5.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_gcgur")
+theme_override_styles/fill = SubResource("StyleBoxFlat_5movl")
+value = 1.0
+show_percentage = false
 
 [connection signal="pressed" from="Pause Button" to="." method="_on_pause_button_pressed"]

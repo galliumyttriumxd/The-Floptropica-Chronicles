@@ -8,8 +8,8 @@ func _ready():
 	var player = $Player
 	var ui = $"Player/CanvasLayer/User UI"
 
-	ui.set_max_health(player.max_health)
-	ui.update_health(player.health)
+	#ui.set_max_health(player.max_health)
+	ui.update_health(Globals.player_health)
 
 	player.connect("health_changed", Callable(ui, "update_health"))
 

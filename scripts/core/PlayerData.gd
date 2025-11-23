@@ -1,6 +1,5 @@
 extends Resource
-class_name SaveData
+class_name PlayerData
 
 @export var player_position: Vector2
-@export var saved_level: String
 @export var player_health: int

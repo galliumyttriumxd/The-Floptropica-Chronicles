@@ -9,7 +9,7 @@ extends Control
 @export var speed: float  # degrees per second
 
 func _ready() -> void:
-	if not FileAccess.file_exists("user://savegame.tres"):
+	if not FileAccess.file_exists(SaveManager.LEVEL_DATA_FILE_PATH) and not FileAccess.file_exists(SaveManager.PLAYER_DATA_FILE_PATH):
 		$"Main Buttons/Continue".disabled = true
 
 func _process(delta: float) -> void:
@@ -40,9 +40,9 @@ func _on_continue_pressed() -> void:
 
 
 func _on_new_game_pressed() -> void:
-	if not FileAccess.file_exists("user://savegame.tres"):
+	if not FileAccess.file_exists(SaveManager.LEVEL_DATA_FILE_PATH) and not FileAccess.file_exists(SaveManager.PLAYER_DATA_FILE_PATH):
 		SaveManager.new_game()
-		Transition.change_scene(SaveManager.load_scene())
+		Transition.change_scene(SaveManager.load_scene(), true)
 		
 	else:
 		$"AreYouSure Prompt".visible = true
@@ -51,10 +51,7 @@ func _on_new_game_pressed() -> void:
 
 func _on_proceed_pressed() -> void:
 	SaveManager.new_game()
-	Transition.change_scene(SaveManager.load_scene())
-	
-	
-	
+	Transition.change_scene(SaveManager.load_scene(), true)
 
 
 func _on_cancel_pressed() -> void:
