@@ -50,13 +50,13 @@ func _on_interact_radius_area_entered(area: Area2D) -> void:
 	if area.is_in_group("save points"):
 		current_save_point = area
 		$Label.visible = true
+		add_item("Bubble")
 		 #print("Entered save point!")
 
 func _on_interact_radius_area_exited(area: Area2D) -> void:
 	if area == current_save_point:
 		current_save_point = null
 		$Label.visible = false
-
 		# print("Left save point!")
 
 ## Health a zivoty
@@ -75,6 +75,19 @@ func heal(amount: int):
 
 func die():
 	print("Player died, loading file...")
-	
+	Globals.is_dead = true
 	Transition.change_scene(SaveManager.load_scene(), true, 1.0, true)
+	Globals.is_dead = false
 	#SaveManager.load_game(self)
+	
+func add_item(name: String, amount: int = 1):
+	if name in Globals.inventory:
+		Globals.inventory[name] += amount
+	else:
+		Globals.inventory[name] = amount
+
+func remove_item(name: String, amount: int = 1):
+	if name in Globals.inventory:
+		Globals.inventory[name] -= amount
+		if Globals.inventory[name] <= 0:
+			Globals.inventory.erase(name)
