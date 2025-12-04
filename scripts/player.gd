@@ -4,6 +4,8 @@ extends CharacterBody2D
 @onready var sprite_2d: Sprite2D = $Sprite2D
 
 @export var max_health := 100
+@onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+var last_dir := Vector2.DOWN
 
 var can_move := true
 
@@ -17,32 +19,63 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var position = Vector2.ZERO
+	var input_vector = Vector2.ZERO
 	sprite_2d.rotation += 5 * delta
-	
-	if can_move:
-		position.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
-		position.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
-		
-		position = position.normalized()
 
-		velocity = position * movement_speed
+	if can_move:
+		input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
+		input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+
+		if input_vector != Vector2.ZERO:
+			last_dir = input_vector.normalized()
+
+		input_vector = input_vector.normalized()
+		velocity = input_vector * movement_speed
 		move_and_slide()
-	
+
+	# 🔥 animácie podľa smeru
+	if input_vector == Vector2.ZERO:
+		play_idle_animation()
+	else:
+		#play_walk_animation(input_vector)
+		pass
+
+	# zvyšok tvojho kódu ↓↓↓
 	if Input.is_action_just_pressed("interact") and current_save_point:
 		if current_save_point.can_save:
 			SaveManager.save_game(self)
 
 	if Input.is_action_just_pressed("debug_damage"):
 		take_damage(10)
-		
+
 	if Input.is_action_just_pressed("debug_continue_scene"):
 		Transition.change_scene("res://scenes/levels/level_2.tscn")
-		
-		
+
 	if Input.is_action_just_pressed("ui_accept"):
-		#take_damage(10)
 		print(Globals.player_health)
+
+func play_idle_animation():
+	if last_dir.x > 0:
+		anim.play("idle_right")
+		anim.flip_h = false
+		
+	elif last_dir.x < 0:
+		anim.play("idle_right")
+		anim.flip_h = true
+	elif last_dir.y < 0:
+		anim.play("idle_up")
+	else:
+		anim.play("idle_down")
+
+func play_walk_animation(input_vector: Vector2):
+	if input_vector.x > 0:
+		anim.play("walk_right")
+	elif input_vector.x < 0:
+		anim.play("walk_left")
+	elif input_vector.y < 0:
+		anim.play("walk_up")
+	else:
+		anim.play("walk_down")
 
 ## Save points
 

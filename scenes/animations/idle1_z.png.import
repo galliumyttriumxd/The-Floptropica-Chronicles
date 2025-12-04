@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b661pqdqfiwfh"
-path="res://.godot/imported/Avacado.webp-323a944191fd3cabea6720a5ea442594.ctex"
+uid="uid://bsdaud420w4gs"
+path="res://.godot/imported/idle1_z.png-2a8276d54c0caeb97d6e94290d2dd5f8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Avacado.webp"
-dest_files=["res://.godot/imported/Avacado.webp-323a944191fd3cabea6720a5ea442594.ctex"]
+source_file="res://scenes/animations/idle1_z.png"
+dest_files=["res://.godot/imported/idle1_z.png-2a8276d54c0caeb97d6e94290d2dd5f8.ctex"]
 
 [params]
 

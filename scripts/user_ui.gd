@@ -10,10 +10,10 @@ func set_max_health(max_value: int):
 	health_bar.max_value = max_value
 
 func update_health(value: int):
-	tween.kill()
-	tween = get_tree().create_tween()
-	tween.tween_property(health_bar, "value", value, tween_speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	#health_bar.value = value
+	#tween.kill()
+	#tween = get_tree().create_tween()
+	#tween.tween_property(health_bar, "value", value, tween_speed).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	health_bar.value = value
 	
 
 
