@@ -34,11 +34,11 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 
 	# 🔥 animácie podľa smeru
-	if input_vector == Vector2.ZERO:
-		play_idle_animation()
-	else:
-		#play_walk_animation(input_vector)
-		pass
+	#if input_vector == Vector2.ZERO:
+		#play_idle_animation()
+	#else:
+		##play_walk_animation(input_vector)
+		#pass
 
 	# zvyšok tvojho kódu ↓↓↓
 	if Input.is_action_just_pressed("interact") and current_save_point:
@@ -54,28 +54,28 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept"):
 		print(Globals.player_health)
 
-func play_idle_animation():
-	if last_dir.x > 0:
-		anim.play("idle_right")
-		anim.flip_h = false
-		
-	elif last_dir.x < 0:
-		anim.play("idle_right")
-		anim.flip_h = true
-	elif last_dir.y < 0:
-		anim.play("idle_up")
-	else:
-		anim.play("idle_down")
-
-func play_walk_animation(input_vector: Vector2):
-	if input_vector.x > 0:
-		anim.play("walk_right")
-	elif input_vector.x < 0:
-		anim.play("walk_left")
-	elif input_vector.y < 0:
-		anim.play("walk_up")
-	else:
-		anim.play("walk_down")
+#func play_idle_animation():
+	#if last_dir.x > 0:
+		#anim.play("idle_right")
+		#anim.flip_h = false
+		#
+	#elif last_dir.x < 0:
+		#anim.play("idle_right")
+		#anim.flip_h = true
+	#elif last_dir.y < 0:
+		#anim.play("idle_up")
+	#else:
+		#anim.play("idle_down")
+#
+#func play_walk_animation(input_vector: Vector2):
+	#if input_vector.x > 0:
+		#anim.play("walk_right")
+	#elif input_vector.x < 0:
+		#anim.play("walk_left")
+	#elif input_vector.y < 0:
+		#anim.play("walk_up")
+	#else:
+		#anim.play("walk_down")
 
 ## Save points
 
