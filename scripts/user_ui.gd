@@ -2,7 +2,7 @@ extends Control
 
 @onready var pause_menu: Control = $"Pause Menu"
 @onready var health_bar = $"Health Bar"
-@onready var tween = get_tree().create_tween()
+#@onready var tween = get_tree().create_tween()
 
 @export var tween_speed = 0.3
 

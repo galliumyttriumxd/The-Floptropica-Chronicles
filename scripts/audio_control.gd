@@ -6,12 +6,12 @@ var audio_bus_id
 
 func _ready():
 	audio_bus_id = AudioServer.get_bus_index(audio_bus_name)
-	var db = linear_to_db( SaveManager.load_volume())
+	#var db = linear_to_db( SaveManager.load_volume())
 	
-	AudioServer.set_bus_volume_db(audio_bus_id, db)
+	#AudioServer.set_bus_volume_db(audio_bus_id, db)
 	
 
-func _on_value_changed(value: float) -> void:
-	var db = linear_to_db(value)
+func _on_value_changed(v: float) -> void:
+	var db = linear_to_db(v)
 	AudioServer.set_bus_volume_db(audio_bus_id, db)
-	#SaveManager.save_volume(value)
+	#SaveManager.save_volume(v)

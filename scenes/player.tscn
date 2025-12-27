@@ -1,23 +1,48 @@
-[gd_scene load_steps=14 format=3 uid="uid://blrtdpjy8cmrn"]
+[gd_scene load_steps=25 format=3 uid="uid://blrtdpjy8cmrn"]
 
 [ext_resource type="Texture2D" uid="uid://b661pqdqfiwfh" path="res://assets/player assets/Avacado.webp" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bnq5u5my3wv88" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://b52uafdp2nis3" path="res://scenes/user_ui.tscn" id="3_qhqgy"]
-[ext_resource type="Texture2D" uid="uid://bdue7wyf3now3" path="res://scenes/animations/idle1.png" id="4_dqkch"]
-[ext_resource type="Texture2D" uid="uid://dvg1oh0o1p2xh" path="res://scenes/animations/idle2.png" id="4_tuyoq"]
-[ext_resource type="Texture2D" uid="uid://bsdaud420w4gs" path="res://scenes/animations/idle1_z.png" id="6_fjrip"]
-[ext_resource type="Texture2D" uid="uid://babmsropihqjt" path="res://scenes/animations/side_idle2.png" id="7_ur7pv"]
-[ext_resource type="Texture2D" uid="uid://dcw6dq51sdoa1" path="res://scenes/animations/side_idle1.png" id="8_y4r1p"]
-[ext_resource type="Texture2D" uid="uid://dhxccr6bfq041" path="res://scenes/animations/side_idle1_z.png" id="9_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://bp603nwfx1dx3" path="res://assets/player assets/idle1.png" id="4_dqkch"]
+[ext_resource type="Texture2D" uid="uid://djl21ntbps2dr" path="res://assets/player assets/idle2.png" id="4_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://ia0fj7n08hm" path="res://assets/player assets/dance2.png" id="5_4r5pv"]
+[ext_resource type="Texture2D" uid="uid://dyi4yjdomfism" path="res://assets/player assets/idle1_z.png" id="6_fjrip"]
+[ext_resource type="Texture2D" uid="uid://cloqbqvykefj7" path="res://assets/player assets/side_idle2.png" id="7_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://b2hxxa1tmupwn" path="res://assets/player assets/side_idle1.png" id="8_y4r1p"]
+[ext_resource type="Texture2D" uid="uid://bclg1e6xcur4m" path="res://assets/player assets/side_idle1_z.png" id="9_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://dcy27pgdbdr6" path="res://assets/player assets/walk_side1.png" id="10_d2wvv"]
+[ext_resource type="Texture2D" uid="uid://danqgoia5j5an" path="res://assets/player assets/walk_side2.png" id="11_3v2ag"]
+[ext_resource type="Texture2D" uid="uid://dd4ofvxrmdkvy" path="res://assets/player assets/idle_back2.png" id="11_f1ej7"]
+[ext_resource type="Texture2D" uid="uid://cqlex885amg7u" path="res://assets/player assets/walk_down1.png" id="12_oprun"]
+[ext_resource type="Texture2D" uid="uid://clp5vvtk28kuh" path="res://assets/player assets/walk_down2.png" id="13_a8ls1"]
+[ext_resource type="Texture2D" uid="uid://br6cfpouaym0g" path="res://assets/player assets/walk_side2_alt.png" id="16_60mlk"]
+[ext_resource type="Texture2D" uid="uid://i06s5k7o4tk2" path="res://assets/player assets/walk_up1.png" id="16_qfm1y"]
+[ext_resource type="Texture2D" uid="uid://b4rgiq5frifx6" path="res://assets/player assets/walk_up2.png" id="17_fulsm"]
+[ext_resource type="Texture2D" uid="uid://csynly2i1fyib" path="res://assets/player assets/walk_side1_alt.png" id="17_i4ail"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
 radius = 98.387
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
-height = 30.0339
+radius = 6.82278
+height = 17.771
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a8ls1"]
+load_path = "res://.godot/imported/idle_back1.png-2baef9cb34e204f3a087fa13820a3bc1.ctex"
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_qlg0r"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_3v2ag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_4r5pv")
+}],
+"loop": true,
+"name": &"dance",
+"speed": 10.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("4_tuyoq")
@@ -88,9 +113,59 @@ animations = [{
 "name": &"idle_right",
 "speed": 1.0
 }, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("CompressedTexture2D_a8ls1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_f1ej7")
+}],
 "loop": true,
 "name": &"idle_up",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("12_oprun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_a8ls1")
+}],
+"loop": true,
+"name": &"walk_down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_3v2ag")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_d2wvv")
+}],
+"loop": true,
+"name": &"walk_side",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_60mlk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_i4ail")
+}],
+"loop": true,
+"name": &"walk_side_alt",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_qfm1y")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_fulsm")
+}],
+"loop": true,
+"name": &"walk_up",
 "speed": 5.0
 }]
 
@@ -116,16 +191,16 @@ position_smoothing_enabled = true
 position_smoothing_speed = 3.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-scale = Vector2(6.24727, 6.9255)
+position = Vector2(-1, 91)
+scale = Vector2(6.30241, 1.5422)
 shape = SubResource("CapsuleShape2D_tuyoq")
 
 [node name="Label" type="Label" parent="."]
-visible = false
-offset_left = -19.0
-offset_top = -204.0
-offset_right = -14.0
-offset_bottom = -181.0
-scale = Vector2(6.30547, 7.09867)
+offset_left = -3.0
+offset_top = -202.0
+offset_right = 22.0
+offset_bottom = -116.0
+theme_override_font_sizes/font_size = 100
 text = "!"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -160,11 +235,10 @@ text = "load
 "
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-visible = false
 texture_filter = 1
 scale = Vector2(3.84, 3.84)
 sprite_frames = SubResource("SpriteFrames_qlg0r")
-animation = &"idle_right"
+animation = &"idle_down"
 autoplay = "idle_down"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]

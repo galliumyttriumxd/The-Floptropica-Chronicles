@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://b7d1m7ojltf5k"]
+
+[ext_resource type="Texture2D" uid="uid://td0514ke1eea" path="res://assets/props/kamen.png" id="1_3c7yy"]
+
+[node name="StoneProp" type="StaticBody2D"]
+z_index = -1
+scale = Vector2(5, 5)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_3c7yy")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-8.8, -2.8, -5, -8, -1.8, -11.2, 4.8, -11.2, 9, -7, 12, 0, 12, 5, 2, 12, -12, 8, -12, 1)

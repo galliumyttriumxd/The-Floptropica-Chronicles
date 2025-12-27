@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://ducyglsfotsj7"]
+[gd_scene load_steps=7 format=3 uid="uid://ducyglsfotsj7"]
 
 [ext_resource type="Script" uid="uid://dhhe6njp5scrh" path="res://scripts/pause_menu.gd" id="1_n87rw"]
 [ext_resource type="PackedScene" uid="uid://ca0d5k6662eor" path="res://scenes/settings.tscn" id="2_myx47"]
@@ -11,13 +11,16 @@ keycode = 4194305
 [sub_resource type="Shortcut" id="Shortcut_kukqi"]
 events = [SubResource("InputEventKey_myx47")]
 
+[sub_resource type="InputEventKey" id="InputEventKey_kukqi"]
+device = -1
+keycode = 4194305
+
+[sub_resource type="Shortcut" id="Shortcut_5d2l8"]
+events = [SubResource("InputEventKey_kukqi")]
+
 [node name="Pause Menu" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = 0
 script = ExtResource("1_n87rw")
 
 [node name="Panel" type="Panel" parent="."]
@@ -27,10 +30,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -405.0
-offset_top = -329.5
-offset_right = 405.0
-offset_bottom = 329.5
+offset_left = -205.0
+offset_top = -229.0
+offset_right = 205.0
+offset_bottom = 225.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -77,15 +80,29 @@ text = "Quit"
 process_mode = 3
 visible = false
 layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Back" type="Button" parent="Settings"]
 layout_mode = 1
-anchors_preset = -1
-offset_left = 364.0
-offset_top = 211.0
-offset_right = 515.0
-offset_bottom = 288.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.5
+offset_top = 293.0
+offset_right = 75.5
+offset_bottom = 370.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_font_sizes/font_size = 50
+shortcut = SubResource("Shortcut_5d2l8")
 text = "Back
 "
 

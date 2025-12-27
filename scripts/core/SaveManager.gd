@@ -44,15 +44,15 @@ func save_volume(v_music, v_sfx):
 	save_data.volume_sfx = v_sfx
 	
 	ResourceSaver.save(save_data, SETTINGS_FILE_PATH)
-func load_volume():
-	if not ResourceLoader.exists(SETTINGS_FILE_PATH):
-		return 1.0  # default volume
-
-	var save_data: SaveSettings = ResourceLoader.load(SETTINGS_FILE_PATH)
-	if save_data == null:
-		return 1.0
-
-	return save_data.volume_music
+#func load_volume():
+	#if not ResourceLoader.exists(SETTINGS_FILE_PATH):
+		#return 1.0  # default volume
+#
+	#var save_data: SaveSettings = ResourceLoader.load(SETTINGS_FILE_PATH)
+	#if save_data == null:
+		#return 1.0
+#
+	#return save_data.volume_music
 func load_game(player: Node) -> void:
 	if not ResourceLoader.exists(PLAYER_DATA_FILE_PATH) and not ResourceLoader.exists(LEVEL_DATA_FILE_PATH) :
 		print("No save found")

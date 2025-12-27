@@ -45,7 +45,7 @@ func _on_new_game_pressed() -> void:
 		Transition.change_scene(SaveManager.load_scene(), true)
 		
 	else:
-		$"AreYouSure Prompt".visible = true
+		$PanelContainer.visible = true
 		$"Main Buttons".visible = false
 
 
@@ -55,5 +55,5 @@ func _on_proceed_pressed() -> void:
 
 
 func _on_cancel_pressed() -> void:
-	$"AreYouSure Prompt".visible = false
+	$PanelContainer.visible = false
 	$"Main Buttons".visible = true
