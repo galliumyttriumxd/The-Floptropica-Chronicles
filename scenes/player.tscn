@@ -1,6 +1,5 @@
-[gd_scene load_steps=25 format=3 uid="uid://blrtdpjy8cmrn"]
+[gd_scene load_steps=24 format=3 uid="uid://blrtdpjy8cmrn"]
 
-[ext_resource type="Texture2D" uid="uid://b661pqdqfiwfh" path="res://assets/player assets/Avacado.webp" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://bnq5u5my3wv88" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://b52uafdp2nis3" path="res://scenes/user_ui.tscn" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://bp603nwfx1dx3" path="res://assets/player assets/idle1.png" id="4_dqkch"]
@@ -19,13 +18,6 @@
 [ext_resource type="Texture2D" uid="uid://i06s5k7o4tk2" path="res://assets/player assets/walk_up1.png" id="16_qfm1y"]
 [ext_resource type="Texture2D" uid="uid://b4rgiq5frifx6" path="res://assets/player assets/walk_up2.png" id="17_fulsm"]
 [ext_resource type="Texture2D" uid="uid://csynly2i1fyib" path="res://assets/player assets/walk_side1_alt.png" id="17_i4ail"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_g2els"]
-radius = 98.387
-
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
-radius = 6.82278
-height = 17.771
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a8ls1"]
 load_path = "res://.godot/imported/idle_back1.png-2baef9cb34e204f3a087fa13820a3bc1.ctex"
@@ -169,37 +161,51 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 6.82278
+height = 17.771
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fulsm"]
+radius = 34.0
+height = 124.0
+
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ur7pv"]
 
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_g2els")
 movement_speed = 300.0
 
-[node name="Interact Radius" type="Area2D" parent="."]
-
-[node name="Radius" type="CollisionShape2D" parent="Interact Radius"]
-shape = SubResource("CircleShape2D_g2els")
-
-[node name="Sprite2D" type="Sprite2D" parent="."]
-visible = false
-position = Vector2(0, 1)
-scale = Vector2(0.130469, 0.130469)
-texture = ExtResource("1_3vyb7")
-
-[node name="Camera2D" type="Camera2D" parent="."]
-position_smoothing_enabled = true
-position_smoothing_speed = 3.0
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+scale = Vector2(3.84, 3.84)
+sprite_frames = SubResource("SpriteFrames_qlg0r")
+animation = &"idle_down"
+autoplay = "idle_down"
+offset = Vector2(0, -25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(-1, 91)
+position = Vector2(0, -4)
 scale = Vector2(6.30241, 1.5422)
 shape = SubResource("CapsuleShape2D_tuyoq")
 
+[node name="Interact Radius" type="Area2D" parent="."]
+
+[node name="Radius" type="CollisionShape2D" parent="Interact Radius"]
+position = Vector2(-1, -28)
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_fulsm")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(10, -91)
+position_smoothing_enabled = true
+position_smoothing_speed = 3.0
+
 [node name="Label" type="Label" parent="."]
-offset_left = -3.0
-offset_top = -202.0
-offset_right = 22.0
-offset_bottom = -116.0
+z_index = 5
+z_as_relative = false
+offset_top = -276.0
+offset_right = 25.0
+offset_bottom = -190.0
 theme_override_font_sizes/font_size = 100
 text = "!"
 
@@ -233,13 +239,6 @@ offset_right = 557.0
 offset_bottom = 81.0
 text = "load
 "
-
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-texture_filter = 1
-scale = Vector2(3.84, 3.84)
-sprite_frames = SubResource("SpriteFrames_qlg0r")
-animation = &"idle_down"
-autoplay = "idle_down"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../AnimationTree")

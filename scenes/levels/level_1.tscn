@@ -6,10 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://cxwb70kc5bnew" path="res://scenes/save_point.tscn" id="4_x42e6"]
 
 [node name="Game" type="Node2D"]
+y_sort_enabled = true
 script = ExtResource("1_m7ahb")
 
 [node name="Player" parent="." instance=ExtResource("2_dwgg1")]
-position = Vector2(308, 339)
+y_sort_enabled = true
+position = Vector2(762, 780)
 
 [node name="Label2" type="Label" parent="Player"]
 visible = false
@@ -20,12 +22,6 @@ offset_bottom = -53.0
 theme_override_font_sizes/font_size = 60
 text = "!"
 
-[node name="EnemySpawnTimer" type="Timer" parent="."]
-autostart = true
-
-[node name="Line2D" type="Line2D" parent="."]
-points = PackedVector2Array(483, 184, 616, 17, 627, 514)
-
 [node name="Save Point" parent="." instance=ExtResource("4_x42e6")]
 position = Vector2(536, 631)
 
@@ -34,7 +30,8 @@ position = Vector2(1602, 294)
 
 [node name="StoneProp" parent="." instance=ExtResource("4_6761a")]
 position = Vector2(904, 777)
-scale = Vector2(-5, 5)
+rotation = -3.14159
+scale = Vector2(5, -5)
 
 [node name="StoneProp2" parent="." instance=ExtResource("4_6761a")]
 position = Vector2(1513, 912)
@@ -44,6 +41,16 @@ position = Vector2(998, 428)
 
 [node name="StoneProp4" parent="." instance=ExtResource("4_6761a")]
 position = Vector2(1401, 533)
-scale = Vector2(-5, 5)
+rotation = -3.14159
+scale = Vector2(5, -5)
+
+[node name="Enviroment Objects" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="EnemySpawnTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="Line2D" type="Line2D" parent="."]
+points = PackedVector2Array(483, 184, 616, 17, 627, 514)
 
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_timer_timeout"]

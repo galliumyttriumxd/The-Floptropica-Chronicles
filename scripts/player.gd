@@ -1,7 +1,6 @@
 extends CharacterBody2D
 
 @export var movement_speed: float
-@onready var sprite_2d: Sprite2D = $Sprite2D
 
 @export var max_health := 100
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
@@ -20,7 +19,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	var input_vector = Vector2.ZERO
-	sprite_2d.rotation += 5 * delta
 
 	if can_move:
 		input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
@@ -33,14 +31,12 @@ func _physics_process(delta: float) -> void:
 		velocity = input_vector * movement_speed
 		move_and_slide()
 
-	# 🔥 animácie podľa smeru
 	if input_vector == Vector2.ZERO:
 		play_idle_animation()
 	else:
 		play_walk_animation(input_vector)
 		pass
 
-	# zvyšok tvojho kódu ↓↓↓
 	if Input.is_action_just_pressed("interact") and current_save_point:
 		if current_save_point.can_save:
 			SaveManager.save_game(self)

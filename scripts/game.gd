@@ -5,7 +5,7 @@ extends Node2D
 @export var EnemySpawnChance := 0.8
 
 func _ready():
-	var player = $Player
+	var player = $"Player"
 	var ui = $"Player/CanvasLayer/User UI"
 	
 	#ui.set_max_health(player.max_health)
