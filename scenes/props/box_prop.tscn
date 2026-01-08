@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://dcpteowjntbn5"]
+
+[ext_resource type="Script" uid="uid://caxj7kqxn5v6y" path="res://scripts/box_prop.gd" id="1_i35p6"]
+[ext_resource type="Texture2D" uid="uid://lrr6ylvat6he" path="res://assets/props/box.png" id="1_oufnu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_oufnu"]
+size = Vector2(56, 16.6171)
+
+[node name="Box prop" type="CharacterBody2D" groups=["pushable"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_i35p6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 19.6358)
+scale = Vector2(2.48368, 2.48368)
+shape = SubResource("RectangleShape2D_oufnu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -24)
+scale = Vector2(2.48368, 2.48368)
+texture = ExtResource("1_oufnu")

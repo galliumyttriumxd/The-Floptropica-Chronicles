@@ -4,6 +4,8 @@ extends CharacterBody2D
 
 @export var max_health := 100
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
+@onready var shadow: ColorRect = $ColorRect
+
 var last_dir := Vector2.DOWN
 
 var can_move := true
@@ -29,13 +31,30 @@ func _physics_process(delta: float) -> void:
 
 		input_vector = input_vector.normalized()
 		velocity = input_vector * movement_speed
-		move_and_slide()
 
 	if input_vector == Vector2.ZERO:
 		play_idle_animation()
 	else:
 		play_walk_animation(input_vector)
 		pass
+
+	move_and_slide()
+	
+	for i in get_slide_collision_count():
+		var col = get_slide_collision(i)
+		if col.get_collider().is_in_group("pushable"):
+			var dir = velocity
+			if abs(dir.x) > abs(dir.y):
+				dir.y = 0
+			else:
+				dir.x = 0
+			dir = dir.sign()
+			push_chain(col.get_collider(), dir)
+
+
+
+
+	
 
 	if Input.is_action_just_pressed("interact") and current_save_point:
 		if current_save_point.can_save:
@@ -49,6 +68,27 @@ func _physics_process(delta: float) -> void:
 
 	if Input.is_action_just_pressed("ui_accept"):
 		print(Globals.player_health)
+		
+	
+	
+	
+	
+# reťazenie viacerých boxov
+func push_chain(box: CharacterBody2D, dir: Vector2, pushed_boxes := []) -> void:
+	if box == null:
+		return
+	if box in pushed_boxes:
+		return  # už pushnuté → stop
+	pushed_boxes.append(box)
+	
+	box.push(dir)
+	
+	for i in box.get_slide_collision_count():
+		var col = box.get_slide_collision(i)
+		var other = col.get_collider()
+		if other.is_in_group("pushable") and other != box:
+			push_chain(other, dir, pushed_boxes)
+
 
 func play_idle_animation():
 	if last_dir.x > 0:
@@ -56,6 +96,7 @@ func play_idle_animation():
 		anim.flip_h = false
 	elif last_dir.x < 0:
 		anim.play("idle_right")
+		
 		anim.flip_h = true
 	elif last_dir.y < 0:
 		anim.play("idle_up")
@@ -65,16 +106,23 @@ func play_idle_animation():
 func play_walk_animation(input_vector: Vector2):
 	if input_vector.x > 0:
 		anim.play("walk_side")
+		# Move the whole shadow right
+		#shadow.position.x = -50
 		anim.flip_h = false
 	elif input_vector.x < 0:
 		anim.play("walk_side")
+		# Move the whole shadow left
+		#shadow.position.x = -60
 		anim.flip_h = true
 	elif input_vector.y < 0:
 		anim.play("walk_up")
+		#shadow.position.x = -45-10 # Center it when walking up
 	else:
 		anim.play("walk_down")
+		#shadow.position.x = -45-10 # Center it when walking down
 
 ## Save points
+
 
 func _on_interact_radius_area_entered(area: Area2D) -> void:
 	if area.is_in_group("save points"):
