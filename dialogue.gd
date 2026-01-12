@@ -1,0 +1,52 @@
+extends Control
+@onready var pozadie: Panel = $ColorRect
+
+@onready var label: RichTextLabel = $RichTextLabel
+@onready var timer: Timer = $Timer
+@onready var audio: AudioStreamPlayer = $AudioStreamPlayer2D
+
+@onready var player = get_tree().get_first_node_in_group("player")
+
+var dialogue_lines: Array
+var current_line_index: int = 0
+
+func _ready() -> void:
+	set_process_input(false)
+
+
+func show_text():
+	if current_line_index < dialogue_lines.size():
+		set_process_input(true)
+		pozadie.visible = true
+		label.visible = true
+		player.velocity = Vector2.ZERO
+		player.can_move = false
+		label.text = dialogue_lines[current_line_index]
+		label.visible_ratio = 0.0
+		timer.start()
+	else:
+		player.can_move = true
+		if player.interact_cooldown.is_stopped():
+			player.interact_cooldown.start()
+		pozadie.visible = false
+		label.visible = false
+		timer.stop()
+		current_line_index = 0
+		set_process_input(false) # 🔥 toto je kľúč
+
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("interact") and pozadie.visible:
+		if label.visible_ratio < 1.0:
+			label.visible_ratio = 1.0
+			timer.stop()
+		else:
+			current_line_index += 1
+			show_text()
+
+func _on_timer_timeout():
+	if label.visible_ratio < 1.0:
+		label.visible_characters += 1
+		audio.play()
+	else:
+		timer.stop()

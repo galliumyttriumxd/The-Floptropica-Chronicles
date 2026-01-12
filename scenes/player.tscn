@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3 uid="uid://blrtdpjy8cmrn"]
+[gd_scene load_steps=27 format=3 uid="uid://blrtdpjy8cmrn"]
 
 [ext_resource type="Script" uid="uid://bnq5u5my3wv88" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Shader" uid="uid://bgpd6sb0kisde" path="res://scripts/shadow.gdshader" id="2_4r5pv"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://i06s5k7o4tk2" path="res://assets/player assets/walk_up1.png" id="16_qfm1y"]
 [ext_resource type="Texture2D" uid="uid://b4rgiq5frifx6" path="res://assets/player assets/walk_up2.png" id="17_fulsm"]
 [ext_resource type="Texture2D" uid="uid://csynly2i1fyib" path="res://assets/player assets/walk_side1_alt.png" id="17_i4ail"]
+[ext_resource type="PackedScene" uid="uid://do7jvjokf1bou" path="res://scenes/dialogue_box.tscn" id="20_60mlk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_60mlk"]
 shader = ExtResource("2_4r5pv")
@@ -177,7 +178,7 @@ height = 124.0
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ur7pv"]
 
-[node name="Player" type="CharacterBody2D"]
+[node name="Player" type="CharacterBody2D" groups=["player"]]
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("1_g2els")
@@ -263,6 +264,8 @@ offset_bottom = 81.0
 text = "load
 "
 
+[node name="DialogueBox" parent="CanvasLayer" instance=ExtResource("20_60mlk")]
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../AnimationTree")
 
@@ -270,5 +273,9 @@ root_node = NodePath("../AnimationTree")
 tree_root = SubResource("AnimationNodeBlendSpace2D_ur7pv")
 parameters/blend_position = Vector2(0, 0)
 
+[node name="Interact Cooldown" type="Timer" parent="."]
+one_shot = true
+
 [connection signal="area_entered" from="Interact Radius" to="." method="_on_interact_radius_area_entered"]
 [connection signal="area_exited" from="Interact Radius" to="." method="_on_interact_radius_area_exited"]
+[connection signal="timeout" from="Interact Cooldown" to="." method="_on_interact_cooldown_timeout"]

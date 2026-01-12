@@ -1,17 +1,17 @@
 extends HSlider
 
 @export var audio_bus_name: String
-
-var audio_bus_id
+var audio_bus_id := -1
 
 func _ready():
 	audio_bus_id = AudioServer.get_bus_index(audio_bus_name)
-	#var db = linear_to_db( SaveManager.load_volume())
-	
-	#AudioServer.set_bus_volume_db(audio_bus_id, db)
-	
+	if audio_bus_id == -1:
+		push_error("Bus not found: " + audio_bus_name)
+		return
 
-func _on_value_changed(v: float) -> void:
-	var db = linear_to_db(v)
+	value_changed.connect(_on_value_changed)
+	_on_value_changed(value)
+
+func _on_value_changed(v: float):
+	var db = linear_to_db(max(v, 0.001))
 	AudioServer.set_bus_volume_db(audio_bus_id, db)
-	#SaveManager.save_volume(v)

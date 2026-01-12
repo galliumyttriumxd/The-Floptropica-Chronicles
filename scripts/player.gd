@@ -5,11 +5,13 @@ extends CharacterBody2D
 @export var max_health := 100
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var shadow: ColorRect = $ColorRect
+@onready var dialogue_box: Control = $CanvasLayer/DialogueBox
+@onready var interact_cooldown: Timer = $"Interact Cooldown"
 
 var last_dir := Vector2.DOWN
 
 var can_move := true
-
+var can_interact := true
 var enemySpawn := 0
 var current_save_point: Area2D = null
 
@@ -19,12 +21,12 @@ func _ready() -> void:
 	self.emit_signal("health_changed", Globals.player_health)
 
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	var input_vector = Vector2.ZERO
 
 	if can_move:
-		input_vector.x = Input.get_action_strength("ui_right") - Input.get_action_strength("ui_left")
-		input_vector.y = Input.get_action_strength("ui_down") - Input.get_action_strength("ui_up")
+		input_vector.x = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
+		input_vector.y = Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
 
 		if input_vector != Vector2.ZERO:
 			last_dir = input_vector.normalized()
@@ -52,13 +54,16 @@ func _physics_process(delta: float) -> void:
 			push_chain(col.get_collider(), dir)
 
 
-
-
-	
-
 	if Input.is_action_just_pressed("interact") and current_save_point:
+		
 		if current_save_point.can_save:
-			SaveManager.save_game(self)
+			
+			if not dialogue_box.pozadie.visible and can_interact:
+				can_interact = false
+				print("slay")
+				dialogue_box.dialogue_lines = ["Your progress has been saved."]
+				dialogue_box.show_text()
+				SaveManager.save_game(self)
 
 	if Input.is_action_just_pressed("debug_damage"):
 		take_damage(10)
@@ -169,3 +174,8 @@ func remove_item(item_name: String, amount: int = 1):
 		Globals.inventory[item_name] -= amount
 		if Globals.inventory[item_name] <= 0:
 			Globals.inventory.erase(item_name)
+
+
+func _on_interact_cooldown_timeout() -> void:
+	can_interact = true
+	print("slayaaaa")

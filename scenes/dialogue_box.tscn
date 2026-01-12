@@ -1,0 +1,53 @@
+[gd_scene load_steps=3 format=3 uid="uid://do7jvjokf1bou"]
+
+[ext_resource type="Script" uid="uid://c7q0t7fhcy05q" path="res://dialogue.gd" id="1_c4rma"]
+[ext_resource type="AudioStream" uid="uid://63djjpes0vr" path="res://sfx/type.sfxr" id="2_ghj5q"]
+
+[node name="DialogueBox" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_c4rma")
+
+[node name="ColorRect" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 193.0
+offset_top = 742.0
+offset_right = 1745.0
+offset_bottom = 1016.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 278.0
+offset_top = 769.0
+offset_right = 1674.0
+offset_bottom = 1006.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/bold_italics_font_size = 6
+theme_override_font_sizes/normal_font_size = 80
+bbcode_enabled = true
+scroll_active = false
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.01
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_ghj5q")
+bus = &"SFX"
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
