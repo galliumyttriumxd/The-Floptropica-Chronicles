@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6brvubu5pw16"]
+
+[ext_resource type="Texture2D" uid="uid://b21dj874j5oyp" path="res://assets/npcs/onion_happy_1.png" id="1_4dvvg"]
+[ext_resource type="Texture2D" uid="uid://c2m1h8lvtuaew" path="res://assets/npcs/onion_happy_2.png" id="2_rnjyy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4dvvg"]
+size = Vector2(20.4019, 14.5728)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_04qyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_4dvvg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rnjyy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 3.0
+}]
+
+[node name="Onion" type="StaticBody2D"]
+scale = Vector2(2.05863, 2.05863)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2.31628e-07, 9.71518)
+shape = SubResource("RectangleShape2D_4dvvg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.485759, -5.82911)
+sprite_frames = SubResource("SpriteFrames_04qyp")
+autoplay = "default"
+frame_progress = 0.851302

@@ -1,6 +1,7 @@
-[gd_scene load_steps=24 format=3 uid="uid://blrtdpjy8cmrn"]
+[gd_scene load_steps=26 format=3 uid="uid://blrtdpjy8cmrn"]
 
 [ext_resource type="Script" uid="uid://bnq5u5my3wv88" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Shader" uid="uid://bgpd6sb0kisde" path="res://scripts/shadow.gdshader" id="2_4r5pv"]
 [ext_resource type="PackedScene" uid="uid://b52uafdp2nis3" path="res://scenes/user_ui.tscn" id="3_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://bp603nwfx1dx3" path="res://assets/player assets/idle1.png" id="4_dqkch"]
 [ext_resource type="Texture2D" uid="uid://djl21ntbps2dr" path="res://assets/player assets/idle2.png" id="4_tuyoq"]
@@ -18,6 +19,11 @@
 [ext_resource type="Texture2D" uid="uid://i06s5k7o4tk2" path="res://assets/player assets/walk_up1.png" id="16_qfm1y"]
 [ext_resource type="Texture2D" uid="uid://b4rgiq5frifx6" path="res://assets/player assets/walk_up2.png" id="17_fulsm"]
 [ext_resource type="Texture2D" uid="uid://csynly2i1fyib" path="res://assets/player assets/walk_side1_alt.png" id="17_i4ail"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_60mlk"]
+shader = ExtResource("2_4r5pv")
+shader_parameter/pixel_size = 10.0
+shader_parameter/opacity = 0.4
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a8ls1"]
 load_path = "res://.godot/imported/idle_back1.png-2baef9cb34e204f3a087fa13820a3bc1.ctex"
@@ -162,7 +168,7 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
-radius = 6.82278
+radius = 6.50545
 height = 17.771
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fulsm"]
@@ -172,8 +178,25 @@ height = 124.0
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ur7pv"]
 
 [node name="Player" type="CharacterBody2D"]
+collision_mask = 3
+motion_mode = 1
 script = ExtResource("1_g2els")
 movement_speed = 300.0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_60mlk")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -47.0
+offset_top = -23.0
+offset_right = 46.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1

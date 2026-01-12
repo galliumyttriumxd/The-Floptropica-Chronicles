@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://2s07m2snkx7q"]
+
+[ext_resource type="Texture2D" uid="uid://c347yrok5yy8y" path="res://assets/props/tree.png" id="1_cw7nd"]
+[ext_resource type="Shader" uid="uid://bgpd6sb0kisde" path="res://scripts/shadow.gdshader" id="1_rqps2"]
+[ext_resource type="Script" uid="uid://bmjmorpp8jrh" path="res://scripts/shadow.gd" id="2_mbi8v"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mbi8v"]
+shader = ExtResource("1_rqps2")
+shader_parameter/pixel_size = 10.0
+shader_parameter/opacity = 0.4
+
+[node name="tree prop" type="StaticBody2D"]
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_mbi8v")
+offset_left = -123.0
+offset_top = -20.0
+offset_right = 82.0
+offset_bottom = 55.0
+script = ExtResource("2_mbi8v")
+shadow_opacity = 4.0
+
+[node name="Tree" type="Sprite2D" parent="."]
+scale = Vector2(6, 6)
+texture = ExtResource("1_cw7nd")
+offset = Vector2(0, -26)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0, 0.0374994)
+scale = Vector2(6, 6.02083)
+polygon = PackedVector2Array(-13, 4, -7, 6, 7, 6, 9, 5, 3, 0, -8, 0, -13, 3)
