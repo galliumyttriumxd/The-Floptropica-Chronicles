@@ -1,0 +1,92 @@
+[gd_resource type="Resource" script_class="DialogicStyle" load_steps=21 format=3 uid="uid://dkrx13vr3lnp0"]
+
+[ext_resource type="PackedScene" uid="uid://cqpb3ie51rwl5" path="res://addons/dialogic/Modules/DefaultLayoutParts/Base_Default/default_layout_base.tscn" id="1_emuaa"]
+[ext_resource type="Script" uid="uid://bwg6yncmh2cml" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="2_c51qj"]
+[ext_resource type="PackedScene" uid="uid://c1k5m0w3r40xf" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_FullBackground/full_background_layer.tscn" id="3_0leuw"]
+[ext_resource type="PackedScene" uid="uid://cy1y14inwkplb" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Portraits/vn_portrait_layer.tscn" id="4_p3kad"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="5_tmroo"]
+[ext_resource type="PackedScene" uid="uid://bquja8jyk8kbr" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Textbox/vn_textbox_layer.tscn" id="6_qddi5"]
+[ext_resource type="PackedScene" uid="uid://dsbwnp5hegnu3" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Glossary/glossary_popup_layer.tscn" id="7_kyrmf"]
+[ext_resource type="PackedScene" uid="uid://dhk6j6eb6e3q" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_VN_Choices/vn_choice_layer.tscn" id="8_q7igm"]
+[ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="9_2get0"]
+[ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="10_1m4pg"]
+[ext_resource type="Script" uid="uid://dv08k6ljua6fm" path="res://addons/dialogic/Resources/dialogic_style.gd" id="11_76vfo"]
+
+[sub_resource type="Resource" id="Resource_16jan"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("1_emuaa")
+overrides = {
+"follow_viewport": "true",
+"global_bg_color": "Color(0, 0, 0, 1)",
+"global_font_size": "30.0"
+}
+
+[sub_resource type="Resource" id="Resource_50uso"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("3_0leuw")
+overrides = {
+"disabled": "true"
+}
+
+[sub_resource type="Resource" id="Resource_c6r05"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("4_p3kad")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_o7clb"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("5_tmroo")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_7sheq"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("6_qddi5")
+overrides = {
+"autoadvance_progressbar": "false",
+"box_animation_in": "0",
+"box_animation_out": "0",
+"box_color_use_global": "false",
+"box_size": "Vector2(1000, 300)",
+"next_indicator_animation": "2",
+"text_size": "50.0",
+"text_use_global_size": "false"
+}
+
+[sub_resource type="Resource" id="Resource_diw6f"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("7_kyrmf")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_v6oq3"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("8_q7igm")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_2t66l"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("9_2get0")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_bc50c"]
+script = ExtResource("2_c51qj")
+scene = ExtResource("10_1m4pg")
+overrides = {}
+
+[resource]
+script = ExtResource("11_76vfo")
+name = "test 2"
+layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16", "17"])
+layer_info = {
+"": SubResource("Resource_16jan"),
+"10": SubResource("Resource_50uso"),
+"11": SubResource("Resource_c6r05"),
+"12": SubResource("Resource_o7clb"),
+"13": SubResource("Resource_7sheq"),
+"14": SubResource("Resource_diw6f"),
+"15": SubResource("Resource_v6oq3"),
+"16": SubResource("Resource_2t66l"),
+"17": SubResource("Resource_bc50c")
+}
+base_overrides = {}
+layers = Array[ExtResource("2_c51qj")]([])
+metadata/_latest_layer = "13"
