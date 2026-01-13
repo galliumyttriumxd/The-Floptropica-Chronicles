@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://do7jvjokf1bou"]
 
-[ext_resource type="Script" uid="uid://c7q0t7fhcy05q" path="res://dialogue.gd" id="1_c4rma"]
+[ext_resource type="Script" uid="uid://c7q0t7fhcy05q" path="res://scripts/dialogue.gd" id="1_c4rma"]
 [ext_resource type="AudioStream" uid="uid://63djjpes0vr" path="res://sfx/type.sfxr" id="2_ghj5q"]
 
 [node name="DialogueBox" type="Control"]
@@ -33,9 +33,9 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = 278.0
-offset_top = 769.0
+offset_top = 792.0
 offset_right = 1674.0
-offset_bottom = 1006.0
+offset_bottom = 963.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/bold_italics_font_size = 6

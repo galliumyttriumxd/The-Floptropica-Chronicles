@@ -13,7 +13,7 @@ var last_dir := Vector2.DOWN
 var can_move := true
 var can_interact := true
 var enemySpawn := 0
-var current_save_point: Area2D = null
+var current_interaction: Area2D = null
 
 @onready var current_level = get_tree().current_scene.scene_file_path
 
@@ -54,16 +54,28 @@ func _physics_process(_delta: float) -> void:
 			push_chain(col.get_collider(), dir)
 
 
-	if Input.is_action_just_pressed("interact") and current_save_point:
+	if Input.is_action_just_pressed("interact") and can_interact and current_interaction:
+		can_interact = false
 		
-		if current_save_point.can_save:
+
+		if current_interaction.is_in_group("save points"):
+			dialogue_box.dialogue_lines = [
+				"* This project fills you with determination.",
+				"* Your progress has been saved."
+			]
+			dialogue_box.show_text()
 			
-			if not dialogue_box.pozadie.visible and can_interact:
-				can_interact = false
-				print("slay")
-				dialogue_box.dialogue_lines = ["Your progress has been saved."]
-				dialogue_box.show_text()
-				SaveManager.save_game(self)
+			SaveManager.save_game(self)
+
+		elif current_interaction.is_in_group("onion"):
+			dialogue_box.dialogue_lines = [
+				"The Daboysian empire...",
+				"[color=red][wave amp=50.0 freq=5.0 connected=1]THEY ARE HERE!",
+				"Save us.. [color=pink]Queen Jiafei[/color]!"
+			]
+			
+			dialogue_box.show_text()
+
 
 	if Input.is_action_just_pressed("debug_damage"):
 		take_damage(10)
@@ -78,7 +90,7 @@ func _physics_process(_delta: float) -> void:
 	
 	
 	
-# reťazenie viacerých boxov
+
 func push_chain(box: CharacterBody2D, dir: Vector2, pushed_boxes := []) -> void:
 	if box == null:
 		return
@@ -130,17 +142,15 @@ func play_walk_animation(input_vector: Vector2):
 
 
 func _on_interact_radius_area_entered(area: Area2D) -> void:
-	if area.is_in_group("save points"):
-		current_save_point = area
-		$Label.visible = true
-		add_item("Bubble")
-		 #print("Entered save point!")
+	$Label.visible = true
+	current_interaction = area
+		
+	
+	
 
 func _on_interact_radius_area_exited(area: Area2D) -> void:
-	if area == current_save_point:
-		current_save_point = null
-		$Label.visible = false
-		# print("Left save point!")
+	$Label.visible = false
+	current_interaction = null
 
 ## Health a zivoty
 
@@ -178,4 +188,3 @@ func remove_item(item_name: String, amount: int = 1):
 
 func _on_interact_cooldown_timeout() -> void:
 	can_interact = true
-	print("slayaaaa")

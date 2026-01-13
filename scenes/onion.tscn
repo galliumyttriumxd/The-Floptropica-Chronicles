@@ -1,7 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://b6brvubu5pw16"]
+[gd_scene load_steps=6 format=3 uid="uid://b6brvubu5pw16"]
 
 [ext_resource type="Texture2D" uid="uid://b21dj874j5oyp" path="res://assets/npcs/onion_happy_1.png" id="1_4dvvg"]
 [ext_resource type="Texture2D" uid="uid://c2m1h8lvtuaew" path="res://assets/npcs/onion_happy_2.png" id="2_rnjyy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xonrn"]
+radius = 13.6791
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4dvvg"]
 size = Vector2(20.4019, 14.5728)
@@ -22,6 +25,12 @@ animations = [{
 
 [node name="Onion" type="StaticBody2D"]
 scale = Vector2(2.05863, 2.05863)
+
+[node name="Area2D" type="Area2D" parent="." groups=["onion"]]
+
+[node name="AreaShape" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(0, 4.8576)
+shape = SubResource("CircleShape2D_xonrn")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(2.31628e-07, 9.71518)

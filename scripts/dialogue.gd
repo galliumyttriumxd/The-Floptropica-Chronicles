@@ -32,17 +32,24 @@ func show_text():
 		label.visible = false
 		timer.stop()
 		current_line_index = 0
-		set_process_input(false) # 🔥 toto je kľúč
+		set_process_input(false)
 
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") and pozadie.visible:
+	if not pozadie.visible:
+		return
+		
+	if event.is_action_pressed("skip dialogue"):
 		if label.visible_ratio < 1.0:
 			label.visible_ratio = 1.0
 			timer.stop()
-		else:
+		return
+
+	if event.is_action_pressed("interact"):
+		if label.visible_ratio >= 1.0:
 			current_line_index += 1
 			show_text()
+
 
 func _on_timer_timeout():
 	if label.visible_ratio < 1.0:
