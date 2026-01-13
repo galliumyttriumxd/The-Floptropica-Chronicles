@@ -179,7 +179,7 @@ height = 124.0
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ur7pv"]
 
 [node name="Player" type="CharacterBody2D" groups=["player"]]
-collision_mask = 3
+collision_mask = 11
 motion_mode = 1
 script = ExtResource("1_g2els")
 movement_speed = 300.0

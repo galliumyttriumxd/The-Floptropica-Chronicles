@@ -111,7 +111,7 @@ theme_override_font_sizes/font_size = 60
 text = "!"
 
 [node name="Save Point" parent="." instance=ExtResource("4_x42e6")]
-position = Vector2(505, 666)
+position = Vector2(513, 696)
 
 [node name="Save Point2" parent="." instance=ExtResource("4_x42e6")]
 position = Vector2(1525, 1033)
@@ -144,6 +144,15 @@ scale = Vector2(3.85991, 3.85991)
 position = Vector2(1016, 881)
 
 [node name="Motyl" parent="." instance=ExtResource("9_dga24")]
-position = Vector2(1016, 1116)
+position = Vector2(359, 806)
+
+[node name="Motyl2" parent="." instance=ExtResource("9_dga24")]
+position = Vector2(517, 832)
+
+[node name="Motyl3" parent="." instance=ExtResource("9_dga24")]
+position = Vector2(1329, 1047)
+
+[node name="Motyl4" parent="." instance=ExtResource("9_dga24")]
+position = Vector2(1443, 1125)
 
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_timer_timeout"]
