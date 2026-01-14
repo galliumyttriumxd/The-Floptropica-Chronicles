@@ -9,7 +9,6 @@ anchors_preset = 0
 script = ExtResource("1_c4rma")
 
 [node name="ColorRect" type="Panel" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
@@ -25,7 +24,6 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
-visible = false
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

@@ -11,7 +11,7 @@ func push(dir: Vector2) -> void:
 	dir = dir.sign()
 	velocity = dir * speed  # používa natívnu velocity
 
-func _physics_process(delta):
+func _physics_process(_delta):
 	if velocity != Vector2.ZERO:
 		move_and_slide()
 	velocity = Vector2.ZERO

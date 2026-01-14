@@ -29,7 +29,7 @@ func _on_back_pressed() -> void:
 	$"Main Buttons".visible = true
 	$Settings.visible = false
 	
-	$Title.text = "The Floptropica Chronicles"
+	$Title.text = "[wave amp=50][rainbow freq=0.2 sat=0.5]The Floptropica Chronicles[/rainbow][/wave]"
 
 
 func _on_continue_pressed() -> void:

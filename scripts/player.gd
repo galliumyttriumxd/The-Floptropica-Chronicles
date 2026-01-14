@@ -85,11 +85,6 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("ui_accept"):
 		print(Globals.player_health)
-		
-	
-	
-	
-	
 
 func push_chain(box: CharacterBody2D, dir: Vector2, pushed_boxes := []) -> void:
 	if box == null:
@@ -144,11 +139,9 @@ func play_walk_animation(input_vector: Vector2):
 func _on_interact_radius_area_entered(area: Area2D) -> void:
 	$Label.visible = true
 	current_interaction = area
-		
-	
-	
 
-func _on_interact_radius_area_exited(area: Area2D) -> void:
+
+func _on_interact_radius_area_exited(_area: Area2D) -> void:
 	$Label.visible = false
 	current_interaction = null
 

@@ -9,7 +9,7 @@ func _ready():
 		push_error("Bus not found: " + audio_bus_name)
 		return
 
-	value_changed.connect(_on_value_changed)
+	#value_changed.connect(_on_value_changed)
 	_on_value_changed(value)
 
 func _on_value_changed(v: float):

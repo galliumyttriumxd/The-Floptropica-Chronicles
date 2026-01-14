@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b21dj874j5oyp"
-path="res://.godot/imported/onion_happy_1.png-9980b5117d64750a76b3252cf6d6d39c.ctex"
+uid="uid://tqi0p2uvm4rb"
+path="res://.godot/imported/onion_D2.png-c5600c642d2883d2594e9c940f8ed673.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/npcs/onion_happy_1.png"
-dest_files=["res://.godot/imported/onion_happy_1.png-9980b5117d64750a76b3252cf6d6d39c.ctex"]
+source_file="res://assets/npcs/onion_D2.png"
+dest_files=["res://.godot/imported/onion_D2.png-c5600c642d2883d2594e9c940f8ed673.ctex"]
 
 [params]
 

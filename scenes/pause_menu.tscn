@@ -21,6 +21,8 @@ events = [SubResource("InputEventKey_kukqi")]
 [node name="Pause Menu" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_n87rw")
 
 [node name="Panel" type="Panel" parent="."]

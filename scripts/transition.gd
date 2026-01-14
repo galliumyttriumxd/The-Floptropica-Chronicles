@@ -20,13 +20,17 @@ func play_fade(is_death: bool, is_in: bool):
 
 
 
-func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, death_screen := false):
+func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, death_screen := false, enemy = null):
 
 	await play_fade(death_screen, false)
 
 	await get_tree().create_timer(black_screen_time).timeout
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
+
+	if enemy != null:
+		pass
+
 
 	if has_to_load:
 		await get_tree().create_timer(0.1).timeout
@@ -62,6 +66,5 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 
 		if camera:
 			camera.position_smoothing_enabled = true
-
 	else:
 		await play_fade(false, true)
