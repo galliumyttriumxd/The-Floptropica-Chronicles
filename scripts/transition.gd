@@ -2,6 +2,8 @@ extends CanvasLayer
 
 @onready var rect: ColorRect = $ColorRect
 @onready var anim: AnimationPlayer = $AnimationPlayer
+@onready var time_offset_timer: Timer = $"Time Offset"
+var player: Node = null
 
 
 func play_fade(is_death: bool, is_in: bool):
@@ -20,36 +22,31 @@ func play_fade(is_death: bool, is_in: bool):
 
 
 
-func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, death_screen := false, enemy = null):
+func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, time_offset := 0.0, death_screen := false, flee := false):
 
+	await get_tree().create_timer(time_offset).timeout
+	await get_tree().process_frame
 	await play_fade(death_screen, false)
 
 	await get_tree().create_timer(black_screen_time).timeout
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
-
-	if enemy != null:
-		pass
-
+	
+	player = get_tree().current_scene.get_node_or_null("Player")
+	
+	if flee and player:
+		player.position = Globals.last_pos
 
 	if has_to_load:
 		await get_tree().create_timer(0.1).timeout
-
-		var player: Node = get_tree().current_scene.get_node_or_null("Player")
-		#var pause_button: Node = get_tree().current_scene.get_node_or_null("User UI")
-		
-		
-		
+	
 		if player == null:
 			print("No player found in scene to load position!")
 			await play_fade(death_screen, true)
 			return
 
 		var camera: Camera2D = player.get_node_or_null("Camera2D")
-		#var pause_button: Button = player.get_node_or_null("Pause Button")
-		
 
-		
 		if camera:
 			camera.position_smoothing_enabled = false
 
@@ -62,9 +59,9 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 
 		await play_fade(death_screen, true)
 
-		
-
 		if camera:
 			camera.position_smoothing_enabled = true
 	else:
 		await play_fade(false, true)
+
+	

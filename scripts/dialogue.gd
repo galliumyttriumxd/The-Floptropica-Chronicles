@@ -7,6 +7,9 @@ extends Control
 
 @onready var player = get_tree().get_first_node_in_group("player")
 
+signal dialogue_started
+signal dialogue_finished
+
 var dialogue_lines: Array
 var current_line_index: int = 0
 
@@ -16,21 +19,18 @@ func _ready() -> void:
 
 func show_text():
 	if current_line_index < dialogue_lines.size():
+		emit_signal("dialogue_started")
 		set_process_input(true)
 		pozadie.visible = true
 		label.visible = true
-		player.velocity = Vector2.ZERO
-		player.can_move = false
 		label.text = dialogue_lines[current_line_index]
 		label.visible_ratio = 0.0
 		timer.start()
 	else:
-		player.can_move = true
-		if player.interact_cooldown.is_stopped():
-			player.interact_cooldown.start()
 		pozadie.visible = false
 		label.visible = false
 		timer.stop()
+		emit_signal("dialogue_finished")
 		current_line_index = 0
 		set_process_input(false)
 

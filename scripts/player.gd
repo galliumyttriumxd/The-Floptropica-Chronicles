@@ -12,13 +12,21 @@ var last_dir := Vector2.DOWN
 
 var can_move := true
 var can_interact := true
-var enemySpawn := 0
 var current_interaction: Area2D = null
+
+var encounter_points := 0
+@export var encounter_points_needed := 300
+@export var enemy_spawn_rate := 0.8
 
 @onready var current_level = get_tree().current_scene.scene_file_path
 
+
 func _ready() -> void:
 	self.emit_signal("health_changed", Globals.player_health)
+	
+	if dialogue_box:
+		dialogue_box.dialogue_started.connect(_on_dialogue_started)
+		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
 
 
 func _physics_process(_delta: float) -> void:
@@ -29,6 +37,8 @@ func _physics_process(_delta: float) -> void:
 		input_vector.y = Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
 
 		if input_vector != Vector2.ZERO:
+			encounter_points = encounter_points + 1
+			print(encounter_points)
 			last_dir = input_vector.normalized()
 
 		input_vector = input_vector.normalized()
@@ -85,6 +95,15 @@ func _physics_process(_delta: float) -> void:
 
 	if Input.is_action_just_pressed("ui_accept"):
 		print(Globals.player_health)
+		
+	if encounter_points > encounter_points_needed:
+		print("Enemy Spawned")
+		can_move = false
+		velocity = Vector2.ZERO
+		#enemy_hint.visible = true
+		encounter_points = 0
+		Globals.last_pos = Vector2(self.position.x,self.position.y)
+		Transition.change_scene("res://scenes/battle.tscn", false, 0.1, 2)
 
 func push_chain(box: CharacterBody2D, dir: Vector2, pushed_boxes := []) -> void:
 	if box == null:
@@ -137,12 +156,12 @@ func play_walk_animation(input_vector: Vector2):
 
 
 func _on_interact_radius_area_entered(area: Area2D) -> void:
-	$Label.visible = true
+	#$Label.visible = true
 	current_interaction = area
 
 
 func _on_interact_radius_area_exited(_area: Area2D) -> void:
-	$Label.visible = false
+	#$Label.visible = false
 	current_interaction = null
 
 ## Health a zivoty
@@ -179,5 +198,15 @@ func remove_item(item_name: String, amount: int = 1):
 			Globals.inventory.erase(item_name)
 
 
+func _on_dialogue_started():
+	velocity = Vector2.ZERO
+	can_move = false
+
+func _on_dialogue_finished():
+	interact_cooldown.start()
+	can_move = true
+
+
 func _on_interact_cooldown_timeout() -> void:
 	can_interact = true
+	print("You can interact now!")

@@ -172,3 +172,5 @@ root_node = NodePath("../ColorRect")
 libraries = {
 &"": SubResource("AnimationLibrary_duvg6")
 }
+
+[node name="Time Offset" type="Timer" parent="."]

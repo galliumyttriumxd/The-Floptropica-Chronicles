@@ -225,6 +225,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 3.0
 
 [node name="Label" type="Label" parent="."]
+visible = false
 z_index = 5
 z_as_relative = false
 offset_top = -276.0
