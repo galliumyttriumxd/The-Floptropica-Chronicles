@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://cxwb70kc5bnew" path="res://scenes/save_point.tscn" id="4_x42e6"]
 [ext_resource type="PackedScene" uid="uid://dcpteowjntbn5" path="res://scenes/props/box_prop.tscn" id="5_6761a"]
 [ext_resource type="Texture2D" uid="uid://dtcsfduygnsy1" path="res://assets/tileset.png" id="6_sk5k4"]
-[ext_resource type="PackedScene" uid="uid://b6brvubu5pw16" path="res://scenes/npcs/onion.tscn" id="7_oc4kc"]
+[ext_resource type="PackedScene" uid="uid://b6brvubu5pw16" path="res://scenes/npcs/battle/onion.tscn" id="7_oc4kc"]
 [ext_resource type="PackedScene" uid="uid://2s07m2snkx7q" path="res://scenes/props/tree_prop.tscn" id="8_s8va5"]
 [ext_resource type="PackedScene" uid="uid://bsmwelwuhs8rx" path="res://scenes/npcs/motyl.tscn" id="9_dga24"]
 

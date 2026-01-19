@@ -82,5 +82,6 @@ shape = SubResource("RectangleShape2D_4dvvg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-0.485759, -5.82911)
 sprite_frames = SubResource("SpriteFrames_04qyp")
-animation = &"angry_1"
+animation = &"happy"
 autoplay = "angry_2"
+frame_progress = 0.431353

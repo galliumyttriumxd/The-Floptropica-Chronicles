@@ -32,7 +32,7 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
 	
-	player = get_tree().current_scene.get_node_or_null("Player")
+	#player = get_tree().current_scene.get_node_or_null("Player")
 	
 	if flee and player:
 		player.position = Globals.last_pos
