@@ -2,10 +2,15 @@
 
 [ext_resource type="Script" uid="uid://usf6p2u0jbde" path="res://scripts/attack_minigame.gd" id="1_lcwsc"]
 
-[node name="Attack Minigame" type="Node2D"]
+[node name="Attack Minigame" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 4
+size_flags_vertical = 4
 script = ExtResource("1_lcwsc")
 
 [node name="Bar" type="ColorRect" parent="."]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -19,9 +24,9 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-metadata/_edit_use_anchors_ = true
 
 [node name="Marker" type="ColorRect" parent="."]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -35,9 +40,9 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
-metadata/_edit_use_anchors_ = true
 
 [node name="PerfectZone" type="ColorRect" parent="."]
+layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -52,4 +57,3 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 color = Color(1, 0.470588, 1, 1)
-metadata/_edit_use_anchors_ = true

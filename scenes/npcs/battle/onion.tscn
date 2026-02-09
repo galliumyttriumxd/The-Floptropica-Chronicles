@@ -1,5 +1,6 @@
-[gd_scene load_steps=13 format=3 uid="uid://b6brvubu5pw16"]
+[gd_scene load_steps=14 format=3 uid="uid://b6brvubu5pw16"]
 
+[ext_resource type="Script" uid="uid://bein7ik3sn3e5" path="res://scripts/battle npc/onion.gd" id="1_3cj6c"]
 [ext_resource type="Texture2D" uid="uid://krisoho35x3b" path="res://assets/npcs/onion_A1.png" id="1_ixe4n"]
 [ext_resource type="Texture2D" uid="uid://cj116msiaxp6x" path="res://assets/npcs/onion_A2.png" id="2_lmwce"]
 [ext_resource type="Texture2D" uid="uid://wnhtbf8ef4ec" path="res://assets/npcs/onion_F1.png" id="3_c45da"]
@@ -68,6 +69,7 @@ animations = [{
 
 [node name="Onion" type="StaticBody2D"]
 scale = Vector2(2.05863, 2.05863)
+script = ExtResource("1_3cj6c")
 
 [node name="Area2D" type="Area2D" parent="." groups=["onion"]]
 
@@ -82,6 +84,6 @@ shape = SubResource("RectangleShape2D_4dvvg")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(-0.485759, -5.82911)
 sprite_frames = SubResource("SpriteFrames_04qyp")
-animation = &"happy"
+animation = &"angry_2"
 autoplay = "angry_2"
-frame_progress = 0.431353
+frame_progress = 0.418135

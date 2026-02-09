@@ -1,10 +1,69 @@
-[gd_scene load_steps=11 format=3 uid="uid://cwttmbvrcnlb3"]
+[gd_scene load_steps=9 format=3 uid="uid://cwttmbvrcnlb3"]
 
 [ext_resource type="PackedScene" uid="uid://b52uafdp2nis3" path="res://scenes/user_ui.tscn" id="1_dn72j"]
 [ext_resource type="Script" uid="uid://dv47nlm7egj2f" path="res://scripts/battle.gd" id="1_th188"]
-[ext_resource type="PackedScene" uid="uid://b6brvubu5pw16" path="res://scenes/npcs/battle/onion.tscn" id="2_a12nh"]
 [ext_resource type="PackedScene" uid="uid://dfmaotmgesm2l" path="res://scenes/attack_minigame.tscn" id="2_lpir7"]
 [ext_resource type="PackedScene" uid="uid://do7jvjokf1bou" path="res://scenes/dialogue_box.tscn" id="3_p1qf1"]
+
+[sub_resource type="Animation" id="Animation_f4pi3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(990, 450)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_a12nh"]
+resource_name = "damage"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 0
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.07, 0.13, 0.206667, 0.266667, 0.333333, 0.393333, 0.466667, 0.566667, 0.666667, 0.766667, 0.866667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(990, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(990, 450)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:modulate")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.109809, 0.233333, 0.333333, 0.4, 0.466667, 0.566667, 0.666667, 0.766667, 0.866667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yahae"]
+_data = {
+&"RESET": SubResource("Animation_f4pi3"),
+&"damage": SubResource("Animation_a12nh")
+}
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lpir7"]
 bg_color = Color(0, 0, 0, 0)
@@ -14,66 +73,15 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(1, 1, 1, 1)
 
-[sub_resource type="Animation" id="Animation_lpir7"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/UI/Enemies/Onion:position")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Vector2(970, 405)]
-}
-
-[sub_resource type="Animation" id="Animation_a12nh"]
-resource_name = "enemy_move"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/UI/Enemies/Onion:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.287175, 5.09824),
-"update": 0,
-"values": [Vector2(970, 405), Vector2(1442, 405)]
-}
-
-[sub_resource type="Animation" id="Animation_6vh42"]
-resource_name = "enemy_move_back"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("CanvasLayer/UI/Enemies/Onion:position")
-tracks/0/interp = 2
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.5),
-"transitions": PackedFloat32Array(0.287175, 5.09824),
-"update": 0,
-"values": [Vector2(1442, 405), Vector2(970, 405)]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_6vh42"]
-_data = {
-&"RESET": SubResource("Animation_lpir7"),
-&"enemy_move": SubResource("Animation_a12nh"),
-&"enemy_move_back": SubResource("Animation_6vh42")
-}
-
 [node name="Battle" type="Node2D"]
+visible = false
 script = ExtResource("1_th188")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer"]
+z_index = -5
+z_as_relative = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -91,22 +99,49 @@ grow_vertical = 2
 
 [node name="Attack Minigame" parent="CanvasLayer/UI" instance=ExtResource("2_lpir7")]
 visible = false
-position = Vector2(684, 500)
-
-[node name="Enemies" type="Control" parent="CanvasLayer/UI"]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -593.0
+offset_top = 356.0
+offset_right = -593.0
+offset_bottom = 356.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Onion" parent="CanvasLayer/UI/Enemies" instance=ExtResource("2_a12nh")]
-position = Vector2(970, 405)
-scale = Vector2(10, 10)
+scale = Vector2(2, 2)
 metadata/_edit_lock_ = true
 
+[node name="Enemies" type="Control" parent="CanvasLayer/UI"]
+z_index = -1
+z_as_relative = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_top = -90.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(6, 6)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/Enemies"]
+libraries = {
+&"": SubResource("AnimationLibrary_yahae")
+}
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/UI/Enemies"]
+visible = false
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
 [node name="DialogueBox" parent="CanvasLayer/UI" instance=ExtResource("3_p1qf1")]
+metadata/_edit_lock_ = true
 
 [node name="Buttons" type="HBoxContainer" parent="CanvasLayer/UI"]
 layout_mode = 1
@@ -130,10 +165,10 @@ theme_override_font_sizes/font_size = 100
 text = "Flop
 "
 
-[node name="Flopnergy" type="Button" parent="CanvasLayer/UI/Buttons"]
+[node name="Info" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 100
-text = "Flopnergy"
+text = "Info"
 
 [node name="Inventory" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
@@ -150,6 +185,10 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -6.0
+offset_top = 2.0
+offset_right = -6.0
+offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -161,10 +200,6 @@ offset_right = 687.0
 offset_bottom = 622.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lpir7")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_6vh42")
-}
-
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/Flop" to="." method="_on_flop_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/Info" to="." method="_on_info_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/Flee" to="." method="_on_flee_pressed"]

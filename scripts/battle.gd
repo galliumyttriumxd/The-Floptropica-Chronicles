@@ -2,16 +2,27 @@ extends Node2D
 
 @onready var dialogue_box: Control = $CanvasLayer/UI/DialogueBox
 @onready var buttons: HBoxContainer = $CanvasLayer/UI/Buttons
-@onready var attack_minigame: Node2D = $"CanvasLayer/UI/Attack Minigame"
-@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var attack_minigame: Control = $"CanvasLayer/UI/Attack Minigame"
 @onready var ui: Control = $"CanvasLayer/UI/User UI"
+@onready var enemies_container: Control = $CanvasLayer/UI/Enemies
+@onready var animation_player: AnimationPlayer = $CanvasLayer/UI/Enemies/AnimationPlayer
 
+var enemy_scenes = {
+	"onion": preload("res://scenes/npcs/battle/onion.tscn"),
+	"banana": preload("res://scenes/npcs/battle/banana.tscn"),
+	"blob": preload("res://scenes/npcs/battle/blob.tscn")
+}
+@onready var chosen = ["onion", "blob"].pick_random()
+#@onready var chosen = ["blob"].pick_random()
 
-var enemies = ["Onion", "Xenomorph", "Houndmaster"]
+@onready var enemy = enemy_scenes[chosen].instantiate()
+
 
 var health = randf_range(1.0, 50.0)
 signal health_changed(value: int)
 func _ready() -> void:
+	
+	enemies_container.add_child(enemy)
 	
 	ui.update_health(Globals.player_health)
 	if dialogue_box:
@@ -21,12 +32,8 @@ func _ready() -> void:
 	if attack_minigame:
 		attack_minigame.attack_done.connect(_on_attack_done)
 	
-	var current_enemy = enemies.pick_random()
-	current_enemy = "Onion" ## debug
 	#print(current_enemy, health)
-	dialogue_box.dialogue_lines = [
-		"* A wild {n} has appeared!".format({"n": current_enemy})
-		]
+	dialogue_box.dialogue_lines = enemy.entry_dialogue()
 	dialogue_box.show_text()
 
 func _on_dialogue_started():
@@ -37,19 +44,36 @@ func _on_dialogue_finished():
 
 func _on_attack_done(damage):
 	print(damage)
+	
+	health = health - damage
+	if health <= 0:
+		print("dead!")
+	
 	attack_minigame.visible = false
 	attack_minigame.damage = 0
 	attack_minigame.turns = attack_minigame.base_turns
-	animation_player.play("enemy_move_back")
-	buttons.visible = true
+
+	dialogue_box.dialogue_lines = enemy.damage_dialogue()
+	dialogue_box.show_text()
+	
+	enemy.damage_anim()
+	animation_player.play("damage")
+	await dialogue_box.dialogue_finished
+	enemy.idle_anim()
+
 	
 
 func _on_flop_pressed() -> void:
-	animation_player.play("enemy_move")
+
 	attack_minigame.visible = true
 	attack_minigame.active = true
 	buttons.visible = false
 
 func _on_flee_pressed() -> void:
-	#Transition.change_scene("")
+	Transition.change_scene(Globals.current_level,false,0.1,0.0,false,true)
 	pass
+
+func _on_info_pressed() -> void:
+	
+	dialogue_box.dialogue_lines = enemy.info_dialogue()
+	dialogue_box.show_text()

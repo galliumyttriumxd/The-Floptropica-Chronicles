@@ -22,6 +22,7 @@ var encounter_points := 0
 
 
 func _ready() -> void:
+	Globals.player = self
 	self.emit_signal("health_changed", Globals.player_health)
 	
 	if dialogue_box:
@@ -38,7 +39,7 @@ func _physics_process(_delta: float) -> void:
 
 		if input_vector != Vector2.ZERO:
 			encounter_points = encounter_points + 1
-			print(encounter_points)
+			#print(encounter_points)
 			last_dir = input_vector.normalized()
 
 		input_vector = input_vector.normalized()
@@ -93,17 +94,18 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("debug_continue_scene"):
 		Transition.change_scene("res://scenes/levels/level_2.tscn")
 
-	if Input.is_action_just_pressed("ui_accept"):
-		print(Globals.player_health)
+	#if Input.is_action_just_pressed("ui_accept"):
+		#print(Globals.player_health)
 		
 	if encounter_points > encounter_points_needed:
-		print("Enemy Spawned")
+		#print("Enemy Spawned")
 		can_move = false
 		velocity = Vector2.ZERO
 		#enemy_hint.visible = true
 		encounter_points = 0
 		Globals.last_pos = Vector2(self.position.x,self.position.y)
-		Transition.change_scene("res://scenes/battle.tscn", false, 0.1, 2)
+		Globals.current_level = get_tree().current_scene.scene_file_path
+		Transition.change_scene("res://scenes/battle.tscn", false, 0.1, 1)
 
 func push_chain(box: CharacterBody2D, dir: Vector2, pushed_boxes := []) -> void:
 	if box == null:
@@ -179,7 +181,7 @@ func heal(amount: int):
 	emit_signal("health_changed", Globals.player_health)
 
 func die():
-	print("Player died, loading file...")
+	#print("Player died, loading file...")
 	Globals.is_dead = true
 	Transition.change_scene(SaveManager.load_scene(), true, 1.0, true)
 	Globals.is_dead = false
@@ -209,4 +211,3 @@ func _on_dialogue_finished():
 
 func _on_interact_cooldown_timeout() -> void:
 	can_interact = true
-	print("You can interact now!")

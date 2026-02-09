@@ -31,11 +31,20 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 	await get_tree().create_timer(black_screen_time).timeout
 	get_tree().change_scene_to_file(path)
 	await get_tree().process_frame
-	
-	#player = get_tree().current_scene.get_node_or_null("Player")
+	await get_tree().process_frame
+	player = get_tree().get_first_node_in_group("player")
+
 	
 	if flee and player:
 		player.position = Globals.last_pos
+		var camera: Camera2D = player.get_node_or_null("Camera2D")
+		
+		if camera:
+			camera.position_smoothing_enabled = false
+			await get_tree().process_frame
+			camera.position_smoothing_enabled = true
+			
+		
 
 	if has_to_load:
 		await get_tree().create_timer(0.1).timeout
@@ -46,7 +55,7 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 			return
 
 		var camera: Camera2D = player.get_node_or_null("Camera2D")
-
+		
 		if camera:
 			camera.position_smoothing_enabled = false
 
@@ -55,10 +64,13 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 		if !death_screen:
 			SaveManager.load_game(player)
 		SaveManager.load_game(player)
-		player.can_move = true
+		
 
 		await play_fade(death_screen, true)
-
+		await get_tree().process_frame
+		
+		player.can_move = true
+		
 		if camera:
 			camera.position_smoothing_enabled = true
 	else:

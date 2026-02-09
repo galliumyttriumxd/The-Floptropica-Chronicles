@@ -1,8 +1,8 @@
-extends Node2D
+extends Control
 
 @export var speed := 600.0
 @export var max_damage := 20
-@export var base_turns := 3
+@export var base_turns := 1
 
 var turns = base_turns
 var direction := 1
@@ -40,6 +40,7 @@ func _process(delta):
 		
 	if turns == 0:
 		emit_signal("attack_done", damage)
+		active = false
 
 
 func confirm_attack():

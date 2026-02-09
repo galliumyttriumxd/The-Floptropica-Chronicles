@@ -32,16 +32,17 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = 278.0
-offset_top = 792.0
-offset_right = 1674.0
-offset_bottom = 963.0
+offset_left = 254.0
+offset_top = 773.0
+offset_right = 1695.0
+offset_bottom = 1008.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_font_sizes/bold_italics_font_size = 6
 theme_override_font_sizes/normal_font_size = 80
 bbcode_enabled = true
 scroll_active = false
+autowrap_mode = 2
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.01
