@@ -68,7 +68,6 @@ animations = [{
 }]
 
 [node name="Onion" type="StaticBody2D"]
-scale = Vector2(2.05863, 2.05863)
 script = ExtResource("1_3cj6c")
 
 [node name="Area2D" type="Area2D" parent="." groups=["onion"]]

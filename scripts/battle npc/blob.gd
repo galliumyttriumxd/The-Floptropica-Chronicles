@@ -36,11 +36,34 @@ func idle_dialogue():
 	]
 	return [lines.pick_random()]
 	
-func info_dialogue():
-	return ["* A sentient splash of buttermilk and bad decisions.",
+func info_dialogue(health):
+	return ["* HP: [color=yellow]{hp}[/color]".format({"hp":health}),
+			"* A sentient splash of buttermilk and bad decisions.",
 			"* Technically 'Best Before 2014,' but he's still manifesting a comeback.",
 			"* [shake]May cause mild existential dread and indigestion."
 			]
+	
+func attacks():
+	var roll = randf()
+	var result = {"text": [], "damage": 0}
+	
+	if roll < 0.5: 
+		result.text = ["* Buttermilk Backlash: Glup sneezes a glob of expired dairy at you."]
+		result.damage = 5
+	
+	elif roll < 0.8:
+		result.text = ["* Salmonell-Ya: Glup releases a cloud of 2014 energy. It's giving... biological hazard."]
+		result.damage = 12
+	
+	elif roll < 0.95:
+		result.text = ["* The Big Drip: Glup jumps up and lands with a heavy 'SPLUT'. Your outfit is ruined!"]
+		result.damage = 25
+	
+	else:
+		result.text = ["* Curdle of Doom: Glup vibrates so hard he turns into chunky cheese. The cringe is lethal!"]
+		result.damage = 50
+		
+	return result
 	
 func damage_anim():
 	animated_sprite_2d.play("damage")

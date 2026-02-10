@@ -5,42 +5,53 @@
 
 [node name="DialogueBox" type="Control"]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -148.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
 script = ExtResource("1_c4rma")
 
 [node name="ColorRect" type="Panel" parent="."]
 visible = false
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 193.0
-offset_top = 742.0
-offset_right = 1745.0
-offset_bottom = 1016.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -272.0
+offset_top = -45.0
+offset_right = 272.0
+offset_bottom = 45.0
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+mouse_filter = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="."]
 visible = false
+texture_filter = 3
 layout_mode = 1
-anchors_preset = 7
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 254.0
-offset_top = 773.0
-offset_right = 1695.0
-offset_bottom = 1008.0
+anchor_bottom = 0.5
+offset_left = -252.5
+offset_top = -33.0
+offset_right = 252.5
+offset_bottom = 33.0
 grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/bold_italics_font_size = 6
-theme_override_font_sizes/normal_font_size = 80
+grow_vertical = 2
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
+text = "asdasd"
 scroll_active = false
 autowrap_mode = 2
 

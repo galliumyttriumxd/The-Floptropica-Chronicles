@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://cgmp35ukslvbt" path="res://assets/props/save_point.png" id="2_xvfwu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mk2f7"]
-radius = 100.722
+radius = 32.0624
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xvfwu"]
-size = Vector2(146, 73)
+size = Vector2(32, 14)
 
 [node name="Save Point" type="Area2D" groups=["save points"]]
 y_sort_enabled = true
@@ -21,14 +21,13 @@ shape = SubResource("CircleShape2D_mk2f7")
 
 [node name="SavePoint" type="Sprite2D" parent="."]
 position = Vector2(0, -5.96046e-08)
-scale = Vector2(3.9375, 3.9375)
 texture = ExtResource("2_xvfwu")
 offset = Vector2(0, -25)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
-position = Vector2(0, 6)
+position = Vector2(0, 2)
 shape = SubResource("RectangleShape2D_xvfwu")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

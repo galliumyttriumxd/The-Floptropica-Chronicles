@@ -24,11 +24,11 @@ script = ExtResource("2_mbi8v")
 shadow_opacity = 4.0
 
 [node name="Tree" type="Sprite2D" parent="."]
-scale = Vector2(6, 6)
+scale = Vector2(2, 2)
 texture = ExtResource("1_cw7nd")
 offset = Vector2(0, -26)
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
-position = Vector2(0, 0.0374994)
-scale = Vector2(6, 6.02083)
+position = Vector2(0, -2)
+scale = Vector2(2, 2)
 polygon = PackedVector2Array(-13, 4, -7, 6, 7, 6, 9, 5, 3, 0, -8, 0, -13, 3)

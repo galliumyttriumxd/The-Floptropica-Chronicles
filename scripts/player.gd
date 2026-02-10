@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var max_health := 100
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 @onready var shadow: ColorRect = $ColorRect
-@onready var dialogue_box: Control = $CanvasLayer/DialogueBox
+@onready var dialogue_box: Control = $"CanvasLayer/User UI/DialogueBox"
 @onready var interact_cooldown: Timer = $"Interact Cooldown"
 
 var last_dir := Vector2.DOWN

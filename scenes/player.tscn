@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://blrtdpjy8cmrn"]
+[gd_scene load_steps=26 format=3 uid="uid://blrtdpjy8cmrn"]
 
 [ext_resource type="Script" uid="uid://bnq5u5my3wv88" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Shader" uid="uid://bgpd6sb0kisde" path="res://scripts/shadow.gdshader" id="2_4r5pv"]
@@ -19,7 +19,6 @@
 [ext_resource type="Texture2D" uid="uid://i06s5k7o4tk2" path="res://assets/player assets/walk_up1.png" id="16_qfm1y"]
 [ext_resource type="Texture2D" uid="uid://b4rgiq5frifx6" path="res://assets/player assets/walk_up2.png" id="17_fulsm"]
 [ext_resource type="Texture2D" uid="uid://csynly2i1fyib" path="res://assets/player assets/walk_side1_alt.png" id="17_i4ail"]
-[ext_resource type="PackedScene" uid="uid://do7jvjokf1bou" path="res://scenes/dialogue_box.tscn" id="20_60mlk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_60mlk"]
 shader = ExtResource("2_4r5pv")
@@ -174,7 +173,7 @@ height = 17.771
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fulsm"]
 radius = 34.0
-height = 124.0
+height = 114.836
 
 [sub_resource type="AnimationNodeBlendSpace2D" id="AnimationNodeBlendSpace2D_ur7pv"]
 
@@ -182,8 +181,8 @@ height = 124.0
 collision_mask = 11
 motion_mode = 1
 script = ExtResource("1_g2els")
-movement_speed = 300.0
-encounter_points_needed = 30000
+movement_speed = 100.0
+encounter_points_needed = 10
 
 [node name="ColorRect" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_60mlk")
@@ -192,17 +191,17 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -47.0
-offset_top = -23.0
-offset_right = 46.0
-offset_bottom = 17.0
+offset_left = -12.0
+offset_top = -7.0
+offset_right = 81.0
+offset_bottom = 33.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.277728, 0.277728)
 size_flags_horizontal = 4
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
-scale = Vector2(3.84, 3.84)
 sprite_frames = SubResource("SpriteFrames_qlg0r")
 animation = &"idle_down"
 autoplay = "idle_down"
@@ -210,18 +209,20 @@ offset = Vector2(0, -25)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0, -4)
-scale = Vector2(6.30241, 1.5422)
+scale = Vector2(2.60048, 0.797072)
 shape = SubResource("CapsuleShape2D_tuyoq")
 
 [node name="Interact Radius" type="Area2D" parent="."]
 
 [node name="Radius" type="CollisionShape2D" parent="Interact Radius"]
-position = Vector2(-1, -28)
+position = Vector2(-1, -18)
 rotation = 1.5708
+scale = Vector2(0.557315, 0.557315)
 shape = SubResource("CapsuleShape2D_fulsm")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(10, -91)
+offset = Vector2(0, -20)
+zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 3.0
 
@@ -240,14 +241,12 @@ process_mode = 3
 
 [node name="User UI" parent="CanvasLayer" instance=ExtResource("3_qhqgy")]
 z_index = 1
-anchors_preset = 14
-anchor_top = 0.5
+anchors_preset = -1
 anchor_right = 1.0
-anchor_bottom = 0.5
-offset_top = -538.0
-offset_bottom = 540.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Save" type="Button" parent="CanvasLayer"]
 visible = false
@@ -265,8 +264,6 @@ offset_right = 557.0
 offset_bottom = 81.0
 text = "load
 "
-
-[node name="DialogueBox" parent="CanvasLayer" instance=ExtResource("20_60mlk")]
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 root_node = NodePath("../AnimationTree")

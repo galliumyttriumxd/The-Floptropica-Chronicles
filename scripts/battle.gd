@@ -1,4 +1,4 @@
-extends Node2D
+extends Control
 
 @onready var dialogue_box: Control = $CanvasLayer/UI/DialogueBox
 @onready var buttons: HBoxContainer = $CanvasLayer/UI/Buttons
@@ -18,7 +18,7 @@ var enemy_scenes = {
 @onready var enemy = enemy_scenes[chosen].instantiate()
 
 
-var health = randf_range(1.0, 50.0)
+var health = randi_range(1, 50)
 signal health_changed(value: int)
 func _ready() -> void:
 	
@@ -32,7 +32,6 @@ func _ready() -> void:
 	if attack_minigame:
 		attack_minigame.attack_done.connect(_on_attack_done)
 	
-	#print(current_enemy, health)
 	dialogue_box.dialogue_lines = enemy.entry_dialogue()
 	dialogue_box.show_text()
 
@@ -60,8 +59,18 @@ func _on_attack_done(damage):
 	animation_player.play("damage")
 	await dialogue_box.dialogue_finished
 	enemy.idle_anim()
-
+	enemy_attack()
 	
+func enemy_attack():
+	var attack = enemy.attacks()
+	buttons.visible = false
+	
+	dialogue_box.dialogue_lines = attack.text
+	dialogue_box.show_text()
+	var damage = attack.damage
+	
+	
+	await dialogue_box.dialogue_finished
 
 func _on_flop_pressed() -> void:
 
@@ -75,5 +84,5 @@ func _on_flee_pressed() -> void:
 
 func _on_info_pressed() -> void:
 	
-	dialogue_box.dialogue_lines = enemy.info_dialogue()
+	dialogue_box.dialogue_lines = enemy.info_dialogue(health)
 	dialogue_box.show_text()

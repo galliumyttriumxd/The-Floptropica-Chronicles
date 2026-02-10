@@ -20,4 +20,6 @@ func update_health(value: int):
 func _on_pause_button_pressed() -> void:
 	pause_menu.visible = true
 	$"Pause Button".disabled = true
+	$"Pause Button".visible = false
+	
 	get_tree().paused = true

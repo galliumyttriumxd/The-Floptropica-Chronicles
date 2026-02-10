@@ -15,6 +15,8 @@ func _on_back_pressed() -> void:
 	settings.visible = false
 	buttons_paused.visible = true
 	panel.visible = true
+	$"../Pause Button".visible = false
+	
 
 func _on_quit_pressed() -> void:
 	#get_tree().quit()
@@ -29,5 +31,7 @@ func _on_quit_pressed() -> void:
 func _on_continue_pressed() -> void:
 	$".".visible = false
 	$"../Pause Button".disabled = false
+	$"../Pause Button".visible = true
+
 	get_tree().paused = false
 	

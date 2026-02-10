@@ -79,9 +79,6 @@ save/autosave=false
 
 window/size/viewport_width=640
 window/size/viewport_height=360
-window/size/mode=3
-window/size/window_width_override=1980
-window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 
 [editor_plugins]
@@ -167,5 +164,5 @@ move_right={
 
 [rendering]
 
-textures/canvas_textures/default_texture_filter=0
+textures/canvas_textures/default_texture_filter=3
 renderer/rendering_method="mobile"

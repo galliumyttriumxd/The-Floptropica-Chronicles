@@ -1,35 +1,36 @@
-[gd_scene load_steps=9 format=3 uid="uid://cwttmbvrcnlb3"]
+[gd_scene load_steps=10 format=3 uid="uid://cwttmbvrcnlb3"]
 
 [ext_resource type="PackedScene" uid="uid://b52uafdp2nis3" path="res://scenes/user_ui.tscn" id="1_dn72j"]
 [ext_resource type="Script" uid="uid://dv47nlm7egj2f" path="res://scripts/battle.gd" id="1_th188"]
 [ext_resource type="PackedScene" uid="uid://dfmaotmgesm2l" path="res://scenes/attack_minigame.tscn" id="2_lpir7"]
 [ext_resource type="PackedScene" uid="uid://do7jvjokf1bou" path="res://scenes/dialogue_box.tscn" id="3_p1qf1"]
+[ext_resource type="Theme" uid="uid://dww82j87mfkat" path="res://DefaultTheme.tres" id="4_lpir7"]
 
 [sub_resource type="Animation" id="Animation_f4pi3"]
 length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Vector2(990, 450)]
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:modulate")
+tracks/1/path = NodePath(".:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [Color(1, 1, 1, 1)]
+"values": [0.0]
 }
 
 [sub_resource type="Animation" id="Animation_a12nh"]
@@ -37,26 +38,26 @@ resource_name = "damage"
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath(".:modulate")
 tracks/0/interp = 0
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.07, 0.13, 0.206667, 0.266667, 0.333333, 0.393333, 0.466667, 0.566667, 0.666667, 0.766667, 0.866667, 1),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Vector2(990, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(967, 450), Vector2(1012, 450), Vector2(990, 450)]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".:modulate")
-tracks/1/interp = 0
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(0, 0.109809, 0.233333, 0.333333, 0.4, 0.466667, 0.566667, 0.666667, 0.766667, 0.866667, 1),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
 "values": [Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1), Color(1, 0.572549, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:rotation")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.102632, 0.233333, 0.237919, 0.333333, 0.4, 0.466667, 0.566667, 0.666667, 0.766667, 0.866667, 1),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0349066, 0.0872665, -0.0349066, -0.0872665, 0.0349066, -0.0349066, 0.0349066, -0.0349066, 0.0349066, -0.0349066, 0.0349066, 0.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_yahae"]
@@ -73,8 +74,9 @@ border_width_right = 10
 border_width_bottom = 10
 border_color = Color(1, 1, 1, 1)
 
-[node name="Battle" type="Node2D"]
-visible = false
+[node name="Battle" type="Control"]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_th188")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
@@ -96,6 +98,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_use_anchors_ = true
 
 [node name="Attack Minigame" parent="CanvasLayer/UI" instance=ExtResource("2_lpir7")]
 visible = false
@@ -105,14 +108,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -593.0
-offset_top = 356.0
-offset_right = -593.0
-offset_bottom = 356.0
+offset_left = -139.0
+offset_top = 49.0
+offset_right = -139.0
+offset_bottom = 49.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(2, 2)
-metadata/_edit_lock_ = true
+scale = Vector2(0.457204, 0.457204)
 
 [node name="Enemies" type="Control" parent="CanvasLayer/UI"]
 z_index = -1
@@ -123,11 +125,11 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -90.0
-offset_bottom = -90.0
+offset_top = -48.0
+offset_bottom = -48.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(6, 6)
+scale = Vector2(3.3166, 3.3166)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/UI/Enemies"]
 libraries = {
@@ -141,43 +143,47 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="DialogueBox" parent="CanvasLayer/UI" instance=ExtResource("3_p1qf1")]
+layout_mode = 1
 metadata/_edit_lock_ = true
 
 [node name="Buttons" type="HBoxContainer" parent="CanvasLayer/UI"]
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -528.5
-offset_top = 250.0
-offset_right = 528.5
-offset_bottom = 428.0
+anchor_bottom = 1.0
+offset_left = -167.5
+offset_top = -70.0
+offset_right = 167.5
+offset_bottom = -17.0
 grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 50
+grow_vertical = 0
 alignment = 1
 
 [node name="Flop" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
+theme = ExtResource("4_lpir7")
+theme_override_font_sizes/font_size = 35
 text = "Flop
 "
 
 [node name="Info" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
+theme = ExtResource("4_lpir7")
+theme_override_font_sizes/font_size = 35
 text = "Info"
 
 [node name="Inventory" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
+theme = ExtResource("4_lpir7")
+theme_override_font_sizes/font_size = 35
 text = "Inventory"
 
 [node name="Flee" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 100
+theme = ExtResource("4_lpir7")
+theme_override_font_sizes/font_size = 35
 text = "Flee"
 
 [node name="User UI" parent="CanvasLayer/UI" instance=ExtResource("1_dn72j")]
@@ -185,12 +191,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -6.0
-offset_top = 2.0
-offset_right = -6.0
-offset_bottom = 2.0
 grow_horizontal = 2
 grow_vertical = 2
+metadata/_edit_lock_ = true
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]
 visible = false

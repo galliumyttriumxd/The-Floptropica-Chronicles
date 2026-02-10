@@ -4,21 +4,20 @@
 [ext_resource type="Texture2D" uid="uid://y18aoxvohlpf" path="res://assets/props/house_podlozka.png" id="2_qtlar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d7po0"]
-size = Vector2(1083.5, 228)
+size = Vector2(260, 66)
 
 [node name="House" type="StaticBody2D"]
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
-position = Vector2(4, -191)
-scale = Vector2(7, 7)
+position = Vector2(0, -58)
+scale = Vector2(1.8, 1.8)
 texture = ExtResource("1_d7po0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(4.75, 44)
-scale = Vector2(1, 1)
+position = Vector2(-5.4, -1)
 shape = SubResource("RectangleShape2D_d7po0")
 
 [node name="HousePodlozka" type="Sprite2D" parent="."]
-position = Vector2(-278, 207)
-scale = Vector2(7, 7)
+position = Vector2(-73, 42)
+scale = Vector2(1.8, 1.8)
 texture = ExtResource("2_qtlar")

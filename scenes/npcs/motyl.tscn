@@ -26,15 +26,18 @@ animations = [{
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8wkpt"]
-radius = 19.0263
+radius = 4.0
 
 [node name="Motyl" type="CharacterBody2D"]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_8wkpt")
+speed = 10.0
+flutter_amount = 25.0
+flutter_speed = 5.0
+radius = 10.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-scale = Vector2(5, 5)
 sprite_frames = SubResource("SpriteFrames_01jj4")
 autoplay = "default"
 
@@ -42,6 +45,7 @@ autoplay = "default"
 autostart = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+visible = false
 shape = SubResource("CircleShape2D_8wkpt")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

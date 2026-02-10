@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3 uid="uid://sp2ng8soke6m"]
+
+[ext_resource type="Texture2D" uid="uid://bjt0pgsgkxgmp" path="res://assets/player assets/icon.png" id="1_fortu"]
+[ext_resource type="Script" uid="uid://bg51n4eox2v4g" path="res://scripts/battle_fight_back.gd" id="1_pcjom"]
+[ext_resource type="Script" uid="uid://da2dy4hive5fx" path="res://scenes/player_little.gd" id="2_1i4dq"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_1i4dq"]
+radius = 8.06226
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pcjom"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(1, 1, 1, 1)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_pcjom")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+motion_mode = 1
+script = ExtResource("2_1i4dq")
+movement_speed = 50.0
+
+[node name="Icon" type="Sprite2D" parent="CharacterBody2D"]
+scale = Vector2(2, 2)
+texture = ExtResource("1_fortu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+visible = false
+shape = SubResource("CircleShape2D_1i4dq")
+
+[node name="Panel" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.5
+offset_top = -44.0
+offset_right = 55.5
+offset_bottom = 44.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_pcjom")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="StaticBody2D"]
+build_mode = 1
+polygon = PackedVector2Array(-55, -45, 56, -45, 56, 44, -56, 44, -55, -40, -52, -41, 53, -41, 53, 41, -52, 41, -52, -41)
