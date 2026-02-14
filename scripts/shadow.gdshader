@@ -1,6 +1,6 @@
 shader_type canvas_item;
 
-uniform float pixel_size = 10.0;
+uniform float pixel_size = 5.0;
 uniform float opacity = 0.4; // Controlled by script
 
 void fragment() {

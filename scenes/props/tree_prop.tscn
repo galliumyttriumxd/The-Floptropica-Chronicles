@@ -1,27 +1,55 @@
-[gd_scene load_steps=5 format=3 uid="uid://2s07m2snkx7q"]
+[gd_scene load_steps=9 format=3 uid="uid://2s07m2snkx7q"]
 
 [ext_resource type="Texture2D" uid="uid://c347yrok5yy8y" path="res://assets/props/tree.png" id="1_cw7nd"]
 [ext_resource type="Shader" uid="uid://bgpd6sb0kisde" path="res://scripts/shadow.gdshader" id="1_rqps2"]
 [ext_resource type="Script" uid="uid://bmjmorpp8jrh" path="res://scripts/shadow.gd" id="2_mbi8v"]
+[ext_resource type="Texture2D" uid="uid://bilktgqomo03v" path="res://assets/props/leaf (2).png" id="3_pfwfs"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_mbi8v"]
 shader = ExtResource("1_rqps2")
-shader_parameter/pixel_size = 10.0
+shader_parameter/pixel_size = 15.0
 shader_parameter/opacity = 0.4
+
+[sub_resource type="Gradient" id="Gradient_pfwfs"]
+offsets = PackedFloat32Array(0, 0.00909091, 0.509091, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yn8bl"]
+gradient = SubResource("Gradient_pfwfs")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_yn8bl"]
+particle_flag_align_y = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(35, 1, 1)
+initial_velocity_max = 10.0
+gravity = Vector3(0, 10, 0)
+color_ramp = SubResource("GradientTexture1D_yn8bl")
+turbulence_noise_strength = 0.0
+turbulence_noise_scale = 0.0
+turbulence_noise_speed = Vector3(1, 1, 0)
 
 [node name="tree prop" type="StaticBody2D"]
 collision_layer = 2
 collision_mask = 13
 
 [node name="ColorRect" type="ColorRect" parent="."]
-visible = false
 material = SubResource("ShaderMaterial_mbi8v")
-offset_left = -123.0
-offset_top = -20.0
-offset_right = 82.0
-offset_bottom = 55.0
+offset_left = -46.0
+offset_top = -4.0
+offset_right = 34.0
+offset_bottom = 18.0
 script = ExtResource("2_mbi8v")
-shadow_opacity = 4.0
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+y_sort_enabled = true
+position = Vector2(-2, -58)
+amount = 1
+texture = ExtResource("3_pfwfs")
+lifetime = 3.5
+use_fixed_seed = true
+seed = 2046840482
+process_material = SubResource("ParticleProcessMaterial_yn8bl")
 
 [node name="Tree" type="Sprite2D" parent="."]
 scale = Vector2(2, 2)
@@ -32,3 +60,13 @@ offset = Vector2(0, -26)
 position = Vector2(0, -2)
 scale = Vector2(2, 2)
 polygon = PackedVector2Array(-13, 4, -7, 6, 7, 6, 9, 5, 3, 0, -8, 0, -13, 3)
+
+[node name="GPUParticles2D2" type="GPUParticles2D" parent="."]
+y_sort_enabled = true
+position = Vector2(-2, -58)
+amount = 2
+texture = ExtResource("3_pfwfs")
+lifetime = 3.5
+use_fixed_seed = true
+seed = 2046840482
+process_material = SubResource("ParticleProcessMaterial_yn8bl")
