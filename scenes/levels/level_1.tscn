@@ -4,11 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://blrtdpjy8cmrn" path="res://scenes/player.tscn" id="2_dwgg1"]
 [ext_resource type="PackedScene" uid="uid://b7d1m7ojltf5k" path="res://scenes/props/stone_prop.tscn" id="4_6761a"]
 [ext_resource type="PackedScene" uid="uid://cxwb70kc5bnew" path="res://scenes/save_point.tscn" id="4_x42e6"]
-[ext_resource type="PackedScene" uid="uid://dcpteowjntbn5" path="res://scenes/props/box_prop.tscn" id="5_6761a"]
 [ext_resource type="Texture2D" uid="uid://dtcsfduygnsy1" path="res://assets/tileset.png" id="6_sk5k4"]
 [ext_resource type="PackedScene" uid="uid://2s07m2snkx7q" path="res://scenes/props/tree_prop.tscn" id="8_s8va5"]
 [ext_resource type="PackedScene" uid="uid://bsmwelwuhs8rx" path="res://scenes/npcs/motyl.tscn" id="9_dga24"]
 [ext_resource type="PackedScene" uid="uid://yb6x1x86b2jv" path="res://scenes/house.tscn" id="9_qxy0u"]
+[ext_resource type="PackedScene" uid="uid://dyow5pt6083o5" path="res://scenes/props/boxtest.tscn" id="10_qxy0u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sk5k4"]
 resource_name = "Main Tileset"
@@ -57,6 +57,9 @@ metadata/_edit_lock_ = true
 [node name="Player" parent="." instance=ExtResource("2_dwgg1")]
 y_sort_enabled = true
 position = Vector2(130, 246)
+rotation = 0.00249283
+movement_speed = 80.0
+encounter_points_needed = 30000
 
 [node name="EnemyHint" type="Label" parent="Player"]
 visible = false
@@ -85,10 +88,6 @@ scale = Vector2(5, -5)
 [node name="StoneProp2" parent="." instance=ExtResource("4_6761a")]
 position = Vector2(1581, 1344)
 
-[node name="Box prop2" parent="." instance=ExtResource("5_6761a")]
-position = Vector2(253, 217)
-motion_mode = 1
-
 [node name="tree prop" parent="." instance=ExtResource("8_s8va5")]
 position = Vector2(413, 209)
 
@@ -106,3 +105,8 @@ position = Vector2(456, 133)
 
 [node name="House" parent="." instance=ExtResource("9_qxy0u")]
 position = Vector2(234, 123)
+
+[node name="RigidBody2D" parent="." instance=ExtResource("10_qxy0u")]
+position = Vector2(246, 207)
+motion_mode = 1
+push_speed = 35.0

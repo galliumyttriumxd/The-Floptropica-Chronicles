@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bjt0pgsgkxgmp" path="res://assets/player assets/icon.png" id="1_fortu"]
 [ext_resource type="Script" uid="uid://bg51n4eox2v4g" path="res://scripts/battle_fight_back.gd" id="1_pcjom"]
-[ext_resource type="Script" uid="uid://da2dy4hive5fx" path="res://scenes/player_little.gd" id="2_1i4dq"]
+[ext_resource type="Script" uid="uid://da2dy4hive5fx" path="res://scripts/player_little.gd" id="2_1i4dq"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1i4dq"]
 radius = 8.06226

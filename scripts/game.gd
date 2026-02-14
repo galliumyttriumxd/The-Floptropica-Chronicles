@@ -4,9 +4,6 @@ extends Node2D
 @onready var player: CharacterBody2D = $Player
 @onready var ui: Control = $"Player/CanvasLayer/User UI"
 
-
-
-
 func _ready():
 
 	#ui.set_max_health(player.max_health)

@@ -34,8 +34,7 @@ func _physics_process(_delta: float) -> void:
 	var input_vector = Vector2.ZERO
 
 	if can_move:
-		input_vector.x = Input.get_action_strength("move_right") - Input.get_action_strength("move_left")
-		input_vector.y = Input.get_action_strength("move_down") - Input.get_action_strength("move_up")
+		input_vector = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 		if input_vector != Vector2.ZERO:
 			encounter_points = encounter_points + 1
@@ -54,19 +53,20 @@ func _physics_process(_delta: float) -> void:
 	move_and_slide()
 	
 	for i in get_slide_collision_count():
-		var col = get_slide_collision(i)
-		if col.get_collider().is_in_group("pushable"):
-			var dir = velocity
-			if abs(dir.x) > abs(dir.y):
-				dir.y = 0
-			else:
-				dir.x = 0
-			dir = dir.sign()
-			push_chain(col.get_collider(), dir)
+		var collision = get_slide_collision(i)
+		var collider = collision.get_collider()
+		
+		if collider.has_method("push"):
+			collider.push(velocity.normalized())
 
 
 	if Input.is_action_just_pressed("interact") and can_interact and current_interaction:
+
+		if Globals.using_ability:
+			return
+			
 		can_interact = false
+
 		
 
 		if current_interaction.is_in_group("save points"):
@@ -94,34 +94,16 @@ func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("debug_continue_scene"):
 		Transition.change_scene("res://scenes/levels/level_2.tscn")
 
-	#if Input.is_action_just_pressed("ui_accept"):
-		#print(Globals.player_health)
 		
 	if encounter_points > encounter_points_needed:
-		#print("Enemy Spawned")
+
 		can_move = false
 		velocity = Vector2.ZERO
-		#enemy_hint.visible = true
+
 		encounter_points = 0
 		Globals.last_pos = Vector2(self.position.x,self.position.y)
 		Globals.current_level = get_tree().current_scene.scene_file_path
 		Transition.change_scene("res://scenes/battle.tscn", false, 0.1, 1)
-
-func push_chain(box: CharacterBody2D, dir: Vector2, pushed_boxes := []) -> void:
-	if box == null:
-		return
-	if box in pushed_boxes:
-		return  # už pushnuté → stop
-	pushed_boxes.append(box)
-	
-	box.push(dir)
-	
-	for i in box.get_slide_collision_count():
-		var col = box.get_slide_collision(i)
-		var other = col.get_collider()
-		if other.is_in_group("pushable") and other != box:
-			push_chain(other, dir, pushed_boxes)
-
 
 func play_idle_animation():
 	if last_dir.x > 0:
@@ -139,20 +121,18 @@ func play_idle_animation():
 func play_walk_animation(input_vector: Vector2):
 	if input_vector.x > 0:
 		anim.play("walk_side")
-		# Move the whole shadow right
-		#shadow.position.x = -50
+
 		anim.flip_h = false
 	elif input_vector.x < 0:
 		anim.play("walk_side")
-		# Move the whole shadow left
-		#shadow.position.x = -60
+
 		anim.flip_h = true
 	elif input_vector.y < 0:
 		anim.play("walk_up")
-		#shadow.position.x = -45-10 # Center it when walking up
+
 	else:
 		anim.play("walk_down")
-		#shadow.position.x = -45-10 # Center it when walking down
+
 
 ## Save points
 

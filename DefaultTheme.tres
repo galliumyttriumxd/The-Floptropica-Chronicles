@@ -56,7 +56,7 @@ border_blend = true
 bg_color = Color(0.713158, 0.522929, 0.730296, 1)
 
 [resource]
-Button/font_sizes/font_size = 25
+Button/font_sizes/font_size = 32
 Button/styles/focus = SubResource("StyleBoxTexture_kspi0")
 Button/styles/hover = SubResource("StyleBoxTexture_uvwpq")
 Button/styles/normal = SubResource("StyleBoxTexture_hb58h")
