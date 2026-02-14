@@ -59,33 +59,21 @@ func _physics_process(_delta: float) -> void:
 		if collider.has_method("push"):
 			collider.push(velocity.normalized())
 
-
+func _process(delta: float) -> void:
+	
 	if Input.is_action_just_pressed("interact") and can_interact and current_interaction:
-
 		if Globals.using_ability:
 			return
 			
 		can_interact = false
-
 		
-
-		if current_interaction.is_in_group("save points"):
-			dialogue_box.dialogue_lines = [
-				"* This project fills you with determination.",
-				"* Your progress has been saved."
-			]
-			dialogue_box.show_text()
-			
-			SaveManager.save_game(self)
-
-		elif current_interaction.is_in_group("onion"):
-			dialogue_box.dialogue_lines = [
-				"The Daboysian empire...",
-				"[color=red][wave amp=50.0 freq=5.0 connected=1]THEY ARE HERE!",
-				"Save us.. [color=pink]Queen Jiafei[/color]!"
-			]
-			
-			dialogue_box.show_text()
+		# Try to talk to the object directly, or its parent
+		var target = current_interaction.get_parent() 
+		
+		if target.has_method("interact"):
+			target.interact(self, dialogue_box)
+		elif current_interaction.has_method("interact"):
+			current_interaction.interact(self, dialogue_box)
 
 
 	if Input.is_action_just_pressed("debug_damage"):

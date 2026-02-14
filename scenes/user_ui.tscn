@@ -1,10 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://b52uafdp2nis3"]
+[gd_scene load_steps=15 format=3 uid="uid://b52uafdp2nis3"]
 
 [ext_resource type="Script" uid="uid://ds0l4ka3qhihc" path="res://scripts/user_ui.gd" id="1_gcgur"]
 [ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="2_5movl"]
 [ext_resource type="PackedScene" uid="uid://ducyglsfotsj7" path="res://scenes/pause_menu.tscn" id="3_hb58h"]
 [ext_resource type="Theme" uid="uid://dww82j87mfkat" path="res://DefaultTheme.tres" id="4_5movl"]
 [ext_resource type="PackedScene" uid="uid://do7jvjokf1bou" path="res://scenes/dialogue_box.tscn" id="5_hb58h"]
+[ext_resource type="Texture2D" uid="uid://blemij6c7ewfb" path="res://assets/props/pause (1).png" id="5_vmw5c"]
 
 [sub_resource type="InputEventKey" id="InputEventKey_gcgur"]
 device = -1
@@ -111,15 +112,17 @@ grow_vertical = 2
 [node name="Pause Button" type="Button" parent="."]
 layout_mode = 1
 offset_left = 10.0
-offset_top = 10.0
-offset_right = 78.0
-offset_bottom = 54.0
+offset_top = 12.0
+offset_right = 45.0
+offset_bottom = 49.0
 theme = ExtResource("4_5movl")
-theme_override_font_sizes/font_size = 0
+theme_override_font_sizes/font_size = 21
 shortcut = SubResource("Shortcut_5movl")
-text = "Pause"
+icon = ExtResource("5_vmw5c")
+icon_alignment = 1
 
 [node name="Health Bar" type="ProgressBar" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
