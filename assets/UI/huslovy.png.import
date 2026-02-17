@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cwf5oa5jpqmw1"
-path="res://.godot/imported/button2.png-047cd9d3a58f0683d4782fb059769847.ctex"
+uid="uid://c6mmdmlw3ydeg"
+path="res://.godot/imported/huslovy.png-8cad6e55edb6ae35522c3e0e80248b09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/button2.png"
-dest_files=["res://.godot/imported/button2.png-047cd9d3a58f0683d4782fb059769847.ctex"]
+source_file="res://assets/UI/huslovy.png"
+dest_files=["res://.godot/imported/huslovy.png-8cad6e55edb6ae35522c3e0e80248b09.ctex"]
 
 [params]
 

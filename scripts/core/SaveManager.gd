@@ -12,7 +12,7 @@ func new_game():
 	
 	player_data.player_position = Vector2(0.0, 0.0)
 	player_data.player_health = 100
-	inventory_data.SavedInventory = {}
+	inventory_data.SavedSpells = []
 	
 	level_data.saved_level = "res://scenes/levels/level_1.tscn"
 	
@@ -29,7 +29,7 @@ func save_game(player: Node):
 	
 	player_data.player_position = player.position
 	player_data.player_health = Globals.player_health
-	inventory_data.SavedInventory = Globals.inventory
+	inventory_data.SavedSpells = Globals.unlocked_spells
 	
 	level_data.saved_level = player.current_level
 	
@@ -77,11 +77,11 @@ func load_scene():
 		
 	return level_data.saved_level
 
-func load_inventory():
+func load_spells():
 	var saved_inventory = ResourceLoader.load(INVENTORY_DATA_FILE_PATH)
-	saved_inventory.SavedInventory = Globals.inventory
+	Globals.unlocked_spells = saved_inventory.SavedSpells
 	
-func save_inventory():
+func save_spells():
 	var inventory_data = ResourceLoader.load(INVENTORY_DATA_FILE_PATH)
-	inventory_data.SavedInventory = Globals.inventory
+	inventory_data.SavedSpells = Globals.unlocked_spells
 	ResourceSaver.save(inventory_data, INVENTORY_DATA_FILE_PATH)

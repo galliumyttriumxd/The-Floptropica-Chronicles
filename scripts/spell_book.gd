@@ -1,0 +1,59 @@
+extends Control
+
+@onready var attack_spells: VBoxContainer = $"Attack Spells/MarginContainer/HBoxContainer/ScrollContainer/Left"
+@onready var defense_spells: VBoxContainer = $"Defense Spells/MarginContainer/HBoxContainer/ScrollContainer/Right"
+@onready var heal_spells: VBoxContainer = $"Heal Spells/MarginContainer/HBoxContainer/ScrollContainer/Left"
+
+
+
+
+
+var clef_images = {
+	"TREMBLE": preload("res://assets/UI/huslovy.png"),
+	"BASS": preload("res://assets/UI/basso.png"),
+	"TENOR": preload("res://assets/UI/tretie.png")
+}
+
+func _ready() -> void:
+	SaveManager.load_spells()
+	update_book_visuals()
+	print(Globals.unlocked_spells)
+
+func update_book_visuals():
+	for spell in Globals.unlocked_spells:
+		var new_row = preload("res://scenes/sequence.tscn").instantiate()
+		
+		var type = spell[0]
+		var clef = spell[1]
+		var damage = spell[2]
+		var mana = spell[3]
+		
+		var notes = spell.slice(4, 8)
+		
+		
+		
+		new_row.get_node("HBoxContainer/ClefIcon").texture = clef_images[clef]
+		new_row.update_info(mana, damage)
+		
+		
+		if type == "ATTACK":
+			attack_spells.add_child(new_row)
+		elif type == "DEFENSE":
+			defense_spells.add_child(new_row)
+		elif type == "HEAL":
+			heal_spells.add_child(new_row)
+			
+
+
+func _on_button_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		$"Attack Spells".visible = false
+		$"Defense Spells".visible = false
+		$"Heal Spells".visible = true
+		$Button.text = "ATK/DEF"
+	else:
+		$"Attack Spells".visible = true
+		$"Defense Spells".visible = true
+		$"Heal Spells".visible = false
+		$Button.text = "Heal"
+		

@@ -1,0 +1,183 @@
+[gd_scene load_steps=3 format=3 uid="uid://d1nx8c3kkci4"]
+
+[ext_resource type="Script" uid="uid://gbgeihueds03" path="res://scripts/spell_book.gd" id="1_21scg"]
+[ext_resource type="Texture2D" uid="uid://d1i6gyyxxi5v8" path="res://assets/UI/spellbook.png" id="1_vk067"]
+
+[node name="SpellBook" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_21scg")
+
+[node name="BG" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -284.0
+offset_top = -165.0
+offset_right = 284.0
+offset_bottom = 165.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_vk067")
+metadata/_edit_lock_ = true
+
+[node name="Attack Spells" type="Control" parent="."]
+layout_mode = 2
+anchors_preset = 0
+offset_left = 93.0
+offset_top = 82.0
+offset_right = 316.0
+offset_bottom = 281.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Attack Spells"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.053
+anchor_top = -0.176
+anchor_right = 0.053
+anchor_bottom = -0.165
+offset_left = 0.181
+offset_top = 0.0240021
+offset_right = 192.181
+offset_bottom = 27.835
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[shake rate=10.0 level=1][color=red]Attack Spells[/color]"
+autowrap_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Attack Spells"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.5
+offset_top = -99.5
+offset_right = 111.5
+offset_bottom = 105.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Attack Spells/MarginContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Attack Spells/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Left" type="VBoxContainer" parent="Attack Spells/MarginContainer/HBoxContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="Defense Spells" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 331.0
+offset_top = 84.0
+offset_right = 567.0
+offset_bottom = 283.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Defense Spells"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.053
+anchor_top = -0.176
+anchor_right = 0.053
+anchor_bottom = -0.165
+offset_left = 0.181
+offset_top = 0.0240021
+offset_right = 192.181
+offset_bottom = 27.835
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[wave][color=darkblue]Defense Spells[/color]"
+autowrap_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Defense Spells"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.5
+offset_top = -100.5
+offset_right = 104.5
+offset_bottom = 98.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Defense Spells/MarginContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Defense Spells/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_scroll_mode = 0
+
+[node name="Right" type="VBoxContainer" parent="Defense Spells/MarginContainer/HBoxContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="Heal Spells" type="Control" parent="."]
+visible = false
+layout_mode = 2
+anchors_preset = 0
+offset_left = 93.0
+offset_top = 82.0
+offset_right = 316.0
+offset_bottom = 281.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Heal Spells"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.053
+anchor_top = -0.176
+anchor_right = 0.053
+anchor_bottom = -0.165
+offset_left = 0.181
+offset_top = 0.0240021
+offset_right = 192.181
+offset_bottom = 27.835
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+text = "[rainbow freq=0.1 sat=0.5 val=1.0][wave amp=20.0 freq=2.0]Heal Spells"
+autowrap_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="Heal Spells"]
+layout_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -111.5
+offset_top = -99.5
+offset_right = 111.5
+offset_bottom = 105.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Heal Spells/MarginContainer"]
+layout_mode = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Heal Spells/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Left" type="VBoxContainer" parent="Heal Spells/MarginContainer/HBoxContainer/ScrollContainer"]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 94.0
+offset_right = 73.0
+offset_bottom = 116.0
+toggle_mode = true
+text = "Healing"
+
+[connection signal="toggled" from="Button" to="." method="_on_button_toggled"]
