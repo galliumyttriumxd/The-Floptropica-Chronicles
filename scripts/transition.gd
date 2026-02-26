@@ -59,7 +59,7 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 		if camera:
 			camera.position_smoothing_enabled = false
 
-		player.can_move = false
+		Globals.can_move = false
 
 		if !death_screen:
 			SaveManager.load_game(player)
@@ -69,7 +69,7 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 		await play_fade(death_screen, true)
 		await get_tree().process_frame
 		
-		player.can_move = true
+		Globals.can_move = true
 		
 		if camera:
 			camera.position_smoothing_enabled = true

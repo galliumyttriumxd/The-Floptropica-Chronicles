@@ -10,7 +10,7 @@ extends CharacterBody2D
 
 var last_dir := Vector2.DOWN
 
-var can_move := true
+#var can_move := true
 var can_interact := true
 var current_interaction: Area2D = null
 
@@ -33,17 +33,20 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	var input_vector = Vector2.ZERO
 
-	if can_move:
+	if Globals.can_move:
 		input_vector = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 		if input_vector != Vector2.ZERO:
 			encounter_points = encounter_points + 1
-			#print(encounter_points)
+			print(encounter_points)
 			last_dir = input_vector.normalized()
 
 		input_vector = input_vector.normalized()
 		velocity = input_vector * movement_speed
-
+	else:
+		input_vector = Vector2.ZERO
+		velocity = input_vector
+		
 	if input_vector == Vector2.ZERO:
 		play_idle_animation()
 	else:
@@ -85,7 +88,8 @@ func _process(delta: float) -> void:
 		
 	if encounter_points > encounter_points_needed:
 
-		can_move = false
+		#print("helloa")
+		Globals.can_move = false
 		velocity = Vector2.ZERO
 
 		encounter_points = 0
@@ -170,11 +174,11 @@ func remove_item(item_name: String, amount: int = 1):
 
 func _on_dialogue_started():
 	velocity = Vector2.ZERO
-	can_move = false
+	Globals.can_move = false
 
 func _on_dialogue_finished():
 	interact_cooldown.start()
-	can_move = true
+	Globals.can_move = true
 
 
 func _on_interact_cooldown_timeout() -> void:

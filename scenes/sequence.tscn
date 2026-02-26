@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://cqsd3a45ln7t3"]
+[gd_scene load_steps=5 format=3 uid="uid://cqsd3a45ln7t3"]
 
 [ext_resource type="Script" uid="uid://5lkn36vmessy" path="res://scripts/sequence.gd" id="1_f6ukf"]
 [ext_resource type="Texture2D" uid="uid://c6mmdmlw3ydeg" path="res://assets/UI/huslovy.png" id="2_brx7j"]
 [ext_resource type="Texture2D" uid="uid://om4hu8acplu1" path="res://assets/UI/sequence.png" id="3_drmkf"]
+[ext_resource type="Texture2D" uid="uid://clrpxsoq8eu44" path="res://assets/UI/note.png" id="4_drmkf"]
 
 [node name="HBox" type="VBoxContainer"]
 offset_right = 199.0
@@ -25,8 +26,74 @@ layout_mode = 2
 texture = ExtResource("3_drmkf")
 stretch_mode = 5
 
+[node name="NoteSlot1" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="HBoxContainer/NoteSlot1"]
+layout_mode = 0
+offset_left = -163.0
+offset_top = 43.0
+offset_right = -142.0
+offset_bottom = 57.0
+texture = ExtResource("4_drmkf")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot2" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="HBoxContainer/NoteSlot2"]
+layout_mode = 0
+offset_left = -136.0
+offset_top = 34.0
+offset_right = -115.0
+offset_bottom = 48.0
+texture = ExtResource("4_drmkf")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot3" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="HBoxContainer/NoteSlot3"]
+layout_mode = 0
+offset_left = -108.0
+offset_top = 25.0
+offset_right = -87.0
+offset_bottom = 39.0
+texture = ExtResource("4_drmkf")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot4" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="HBoxContainer/NoteSlot4"]
+layout_mode = 0
+offset_left = -81.0
+offset_top = 16.0
+offset_right = -60.0
+offset_bottom = 30.0
+texture = ExtResource("4_drmkf")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot5" type="Control" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="HBoxContainer/NoteSlot5"]
+layout_mode = 0
+offset_left = -56.0
+offset_top = 8.0
+offset_right = -35.0
+offset_bottom = 22.0
+texture = ExtResource("4_drmkf")
+expand_mode = 3
+stretch_mode = 5
+
 [node name="VBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
+size_flags_horizontal = 0
 alignment = 2
 
 [node name="mana" type="Label" parent="VBoxContainer"]

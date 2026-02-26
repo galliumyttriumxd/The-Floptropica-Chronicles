@@ -4,20 +4,18 @@ extends Control
 @onready var defense_spells: VBoxContainer = $"Defense Spells/MarginContainer/HBoxContainer/ScrollContainer/Right"
 @onready var heal_spells: VBoxContainer = $"Heal Spells/MarginContainer/HBoxContainer/ScrollContainer/Left"
 
-
-
-
-
 var clef_images = {
 	"TREMBLE": preload("res://assets/UI/huslovy.png"),
 	"BASS": preload("res://assets/UI/basso.png"),
 	"TENOR": preload("res://assets/UI/tretie.png")
 }
 
+
+
 func _ready() -> void:
 	SaveManager.load_spells()
 	update_book_visuals()
-	print(Globals.unlocked_spells)
+	#print(Globals.unlocked_spells)
 
 func update_book_visuals():
 	for spell in Globals.unlocked_spells:
@@ -30,7 +28,8 @@ func update_book_visuals():
 		
 		var notes = spell.slice(4, 8)
 		
-		
+		new_row.update_notes(notes)
+			
 		
 		new_row.get_node("HBoxContainer/ClefIcon").texture = clef_images[clef]
 		new_row.update_info(mana, damage)
