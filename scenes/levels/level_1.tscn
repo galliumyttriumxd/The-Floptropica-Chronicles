@@ -94,7 +94,6 @@ y_sort_enabled = true
 position = Vector2(329, 209)
 rotation = 0.00249283
 movement_speed = 80.0
-encounter_points_needed = 300000
 
 [node name="EnemyHint" type="Label" parent="Player"]
 visible = false

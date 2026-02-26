@@ -165,8 +165,7 @@ alignment = 1
 layout_mode = 2
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
-text = "Flop
-"
+text = "ATTACK_BTN"
 
 [node name="Info" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
@@ -178,13 +177,13 @@ text = "Info"
 layout_mode = 2
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
-text = "Inventory"
+text = "SPELL_BTN"
 
 [node name="Flee" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
-text = "Flee"
+text = "FLEE_BTN"
 
 [node name="User UI" parent="CanvasLayer/UI" instance=ExtResource("1_dn72j")]
 layout_mode = 1

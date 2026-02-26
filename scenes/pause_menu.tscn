@@ -66,7 +66,7 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.2, 1)
 theme_override_font_sizes/font_size = 50
-text = "Paused"
+text = "PAUSED_LABEL"
 horizontal_alignment = 1
 
 [node name="Continue" type="Button" parent="Buttons Paused"]
@@ -75,21 +75,21 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource("2_kukqi")
 shortcut = SubResource("Shortcut_kukqi")
-text = "Continue"
+text = "CONTINUE_BTN"
 
 [node name="Settings" type="Button" parent="Buttons Paused"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource("2_kukqi")
-text = "Settings"
+text = "SETTINGS_BTN"
 
 [node name="Quit" type="Button" parent="Buttons Paused"]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource("2_kukqi")
-text = "Quit"
+text = "QUIT_BTN"
 
 [node name="Settings" parent="." instance=ExtResource("2_myx47")]
 process_mode = 3

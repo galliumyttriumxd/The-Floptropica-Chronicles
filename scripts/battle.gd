@@ -80,6 +80,7 @@ func _on_flop_pressed() -> void:
 
 func _on_flee_pressed() -> void:
 	Transition.change_scene(Globals.current_level,false,0.1,0.0,false,true)
+	Globals.can_move = true
 	pass
 
 func _on_info_pressed() -> void:

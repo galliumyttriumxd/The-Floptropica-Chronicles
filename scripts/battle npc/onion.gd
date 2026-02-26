@@ -14,55 +14,44 @@ func _process(delta: float) -> void:
 	
 	
 func entry_dialogue():
-	return ["[wave][color=red]Lady Allium[/color][/wave] appears! You already feel emotional."]
+	return [tr("E_LADY_ALLIUM_ENTRY")]
 
 func damage_dialogue():
-	var chosen = [
-		"[wave]How dare you! This dress is 100% organic silk-peel!",
-		"[wave]You're making me cry, and not in the 'happy wedding' way!",
-		"[wave]Do not peel what is blessed!...",
-		"[wave]My layers! You've reached my inner child! Stop!"
-		].pick_random()
-	var list: Array
-	list.append(chosen)
-	return list
+	var key = ["E_LADY_ALLIUM_DMG_1", "E_LADY_ALLIUM_DMG_2", "E_LADY_ALLIUM_DMG_3", "E_LADY_ALLIUM_DMG_4"]
+	var text = tr(key.pick_random())
+	return [text]
 
 func idle_dialogue():
-	var chosen = [
-		"* Lady Allium stares into your soul. You blink and your eyes start to sting.",
-		"* Lady Allium is sobbing. She says it's 'performance art,' but it smells like soup.",
-		"* Lady Allium is manifesting a world where avocados are out of season.",
-		"* You feel a sudden urge to make a Greek salad. You suppress it out of respect."
-	].pick_random()
-	var list: Array
-	list.append(chosen)
-	return list
+	var key = ["E_LADY_ALLIUM_IDLE_1", "E_LADY_ALLIUM_IDLE_2", "E_LADY_ALLIUM_IDLE_3", "E_LADY_ALLIUM_IDLE_4"]
+	var text = tr(key.pick_random())
+	return [text]
 	
 func info_dialogue(health):
-	return ["* HP: [color=yellow]{hp}".format({"hp":health}),
-			"* A high-society vegetable with a tragic backstory.",
-			"* Her hobby is making strangers]ry in the produce aisle.",
-			"* [wave]Very sensitive about her layers.[/wave]"
-			]
+	return [
+		"* HP: [color=yellow]{hp}[/color]".format({"hp":health}),
+		tr("E_LADY_ALLIUM_INFO_2"),
+		tr("E_LADY_ALLIUM_INFO_3"),
+		tr("E_LADY_ALLIUM_INFO_4")
+	]
 
 func attacks():
 	var roll = randf()
 	var result = {"text": [], "damage": 0}
 	
 	if roll < 0.5: 
-		result.text = ["* Layer Peel: A silk layer flies at you. It's itchy."]
+		result.text = [tr("E_LADY_ALLIUM_ATK_1")]
 		result.damage = 5
 	
 	elif roll < 0.8: 
-		result.text = ["* Daboysian Sob: The smell of onion and pre-workout hits your soul."]
+		result.text = [tr("E_LADY_ALLIUM_ATK_2")]
 		result.damage = 12
 	
 	elif roll < 0.95: 
-		result.text = ["Basso Blast: She hits a low G that shakes your royal crown!"]
+		result.text = [tr("E_LADY_ALLIUM_ATK_3")]
 		result.damage = 25
 	
 	else:
-		result.text = ["The Ultimate Onion Ring: A proposal? In this economy? Emotional damage!"]
+		result.text = [tr("E_LADY_ALLIUM_ATK_4")]
 		result.damage = 50
 		
 	return result

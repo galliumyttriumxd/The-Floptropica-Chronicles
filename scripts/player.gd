@@ -10,12 +10,11 @@ extends CharacterBody2D
 
 var last_dir := Vector2.DOWN
 
-#var can_move := true
 var can_interact := true
 var current_interaction: Area2D = null
 
 var encounter_points := 0
-@export var encounter_points_needed := 300
+var encounter_points_needed := 300
 @export var enemy_spawn_rate := 0.8
 
 @onready var current_level = get_tree().current_scene.scene_file_path
@@ -38,7 +37,7 @@ func _physics_process(_delta: float) -> void:
 
 		if input_vector != Vector2.ZERO:
 			encounter_points = encounter_points + 1
-			print(encounter_points)
+			print(encounter_points," ", encounter_points_needed)
 			last_dir = input_vector.normalized()
 
 		input_vector = input_vector.normalized()

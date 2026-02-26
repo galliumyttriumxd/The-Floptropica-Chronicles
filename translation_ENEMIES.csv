@@ -1,0 +1,35 @@
+﻿id,en,sk
+E_LADY_ALLIUM_ENTRY,[wave][color=red]Lady Allium[/color][/wave] appears! You already feel emotional.,[wave][color=red]Lady Allium[/color][/wave] sa objavila! Už teraz sa cítiš rozcítene.
+E_LADY_ALLIUM_DMG_1,[wave]How dare you! This dress is 100% organic silk-peel!,[wave]Ako sa opovažuješ! Tieto šaty sú 100% organický hodváb zo šupiek!
+E_LADY_ALLIUM_DMG_2,"[wave]You're making me cry, and not in the 'happy wedding' way!","[wave]Rozplakávaš ma, a nie tým spôsobom ako na šťastnej svadbe!"
+E_LADY_ALLIUM_DMG_3,[wave]Do not peel what is blessed!...,"[wave]Nešúp to, čo je požehnané!..."
+E_LADY_ALLIUM_DMG_4,[wave]My layers! You've reached my inner child! Stop!,[wave]Moje vrstvy! Dostal si sa k môjmu vnútornému dieťaťu! Prestaň!
+E_LADY_ALLIUM_IDLE_1,* Lady Allium stares into your soul. You blink and your eyes start to sting.,* Lady Allium ti hľadí do duše. Žmurkneš a začnú ťa štípať oči.
+E_LADY_ALLIUM_IDLE_2,"* Lady Allium is sobbing. She says it's 'performance art,' but it smells like soup.","* Lady Allium vzlyká. Hovorí, že je to „performance art“, ale smrdí to ako polievka."
+E_LADY_ALLIUM_IDLE_3,* Lady Allium is manifesting a world where avocados are out of season.,"* Lady Allium manifestuje svet, kde sú avokáda mimo módy."
+E_LADY_ALLIUM_IDLE_4,* You feel a sudden urge to make a Greek salad. You suppress it out of respect.,* Máš náhlu chuť urobiť si grécky šalát. Zo súcitu to potlačíš.
+E_LADY_ALLIUM_INFO_2,* A high-society vegetable with a tragic backstory.,* Zelenina z vyššej spoločnosti s tragickou minulosťou.
+E_LADY_ALLIUM_INFO_3,* Her hobby is making strangers cry in the produce aisle.,* Jej hobby je rozplakávať ľudí v oddelení zeleniny.
+E_LADY_ALLIUM_INFO_4,* [wave]Very sensitive about her layers.[/wave],* [wave]Veľmi citlivá na svoje vrstvy.[/wave]
+E_LADY_ALLIUM_ATK_1,* Layer Peel: A silk layer flies at you. It's itchy.,* Lúpanie vrstiev: Letí na teba hodvábna vrstva. Svrbí to.
+E_LADY_ALLIUM_ATK_2,* Daboysian Sob: The smell of onion and pre-workout hits your soul.,* Daboysian Sob: Vôňa cibule a predtréningovky ti udrie do duše.
+E_LADY_ALLIUM_ATK_3,Basso Blast: She hits a low G that shakes your royal crown!,"Basso Blast: Zaspievala nízke G, až sa ti zatriasla kráľovská koruna!"
+E_LADY_ALLIUM_ATK_4,The Ultimate Onion Ring: A proposal? In this economy? Emotional damage!,The Ultimate Onion Ring: Žiadosť o ruku? V tejto ekonomike? Emocionálna ujma!
+E_GLUP_ENT_1,* A splash of [color=yellow][wave]Glup[/wave][/color] has been sitting out too long!,* Šplechnutie [color=yellow][wave]Glupa[/wave][/color] tu stálo príliš dlho!
+E_GLUP_ENT_2,* [shake rate=20.0 level=5]The smell is... aggressive.,* [shake rate=20.0 level=5]Ten zápach je... agresívny.
+E_GLUP_DMG_1,[wave]Oop! My structural integrity! It's a flop!,[wave]Ups! Moja štrukturálna integrita! Je to flop!
+E_GLUP_DMG_2,"[wave]Stop, you're making me splash! This is custom-made goo!","[wave]Prestaň, špliechaš ma! Toto je sliz vyrobený na zakázku!"
+E_GLUP_DMG_3,[wave]You're making me lumpy! That's literally assault!,[wave]Robíš mi hrudky! To je doslova napadnutie!
+E_GLUP_DMG_4,[wave]I'm separating! Someone call a whisk!,[wave]Oddeľujem sa! Nech niekto zavolá metličku!
+E_GLUP_IDLE_1,* You feel a sense of dread. Or maybe that’s just the salmonella energy.,* Cítiš hrôzu. Alebo je to len tá salmonelová energia.
+E_GLUP_IDLE_2,* Glup is vibrating at a frequency that suggests he's fermented.,"* Glup vibruje na frekvencii, ktorá naznačuje, že skvasil."
+E_GLUP_IDLE_3,"* Glup tries to form a sentence, but just makes a 'splut' sound.","* Glup sa snaží sformulovať vetu, ale vydá len zvuk „splut“."
+E_GLUP_IDLE_4,* The Blob is thinking about a salad he once knew. He misses the croutons.,"* Sliz premýšľa o šaláte, ktorý kedysi poznal. Chýbajú mu krutóny."
+E_GLUP_IDLE_5,* Glup identifies as a puddle. Please do not step on the drip.,"* Glup sa identifikuje ako kaluž. Prosím, nestúpajte na ten drip."
+E_GLUP_INF_2,* A sentient splash of buttermilk and bad decisions.,* Cítiace šplechnutie cmaru a zlých rozhodnutí.
+E_GLUP_INF_3,"* Technically 'Best Before 2014,' but he's still manifesting a comeback.","* Technicky ""Minimálna trvanlivosť do 2014"", ale stále manifestuje comeback."
+E_GLUP_INF_4,* [shake]May cause mild existential dread and indigestion.,* [shake]Môže spôsobiť miernu existenčnú úzkosť a tráviace ťažkosti.
+E_GLUP_ATK_1,* Buttermilk Backlash: Glup sneezes a glob of expired dairy at you.,* Cmarový protiúder: Glup na teba kýchne hrudu prešlej mliečnej lahôdky.
+E_GLUP_ATK_2,* Salmonell-Ya: Glup releases a cloud of 2014 energy.,* Salmonell-Ya: Glup vypustí oblak energie roku 2014.
+E_GLUP_ATK_3,* The Big Drip: Glup jumps up and lands with a heavy 'SPLUT'.,"* The Big Drip: Glup vyskočí a dopadne s ťažkým ""SPLUT""."
+E_GLUP_ATK_4,* Curdle of Doom: Glup vibrates so hard he turns into chunky cheese.,"* Zrazenina skazy: Glup vibruje tak silno, že sa zmení na hrudkovitý syr."

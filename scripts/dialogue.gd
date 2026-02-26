@@ -18,7 +18,7 @@ func _ready() -> void:
 
 func start_dialogue(lines: Array):
 	dialogue_lines = lines
-	current_line_index = 0 # Reset the index so we start at line 1!
+	current_line_index = 0
 	show_text()
 
 func show_text():

@@ -94,7 +94,7 @@ highlight=""
 [gui]
 
 fonts/dynamic_fonts/use_oversampling=false
-theme/custom_font="uid://caraga8rj83fl"
+theme/custom_font="uid://dkt1pfnyc77kf"
 
 [input]
 
@@ -166,7 +166,7 @@ spellbook={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://TRANSLATIONS.en.translation", "res://TRANSLATIONS.sk.translation")
+locale/translations=PackedStringArray("res://translation_UI.en.translation", "res://translation_UI.sk.translation", "res://translation_ENEMIES.en.translation", "res://translation_ENEMIES.sk.translation")
 locale/test="sk"
 
 [layer_names]
