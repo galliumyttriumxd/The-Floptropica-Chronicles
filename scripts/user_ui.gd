@@ -4,7 +4,10 @@ extends Control
 @onready var health_bar = $"Health Bar"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var spell_book: Control = $SpellBook
+@onready var color_rect: ColorRect = $ColorRect
 
+
+var effect_strength := 0.0
 var vision_enabled = false
 var spellbook_open = false
 
@@ -30,12 +33,15 @@ func _input(event):
 	
 	if event.is_action_pressed("ability") and get_tree().paused == false:
 		
+		vision_enabled = true
 		Globals.using_ability = true
 		animation_player.play("vision_on")
 		Engine.time_scale = slowdown_scale
 		get_tree().call_group("highlight", "_on_ability_started")
 
 	if event.is_action_released("ability") and get_tree().paused == false:
+		
+		vision_enabled = false
 		Globals.using_ability = false
 		animation_player.play("vision_off")
 		Engine.time_scale = 1.0
@@ -51,6 +57,14 @@ func _input(event):
 			spellbook_open = false
 			Globals.can_move = true
 			
-			
+func _process(delta):
+	var target = 0.0
+	
+	if vision_enabled:
+		target = 1.0
+	
+	effect_strength = lerp(effect_strength, target, 5 * delta)
+	
+	color_rect.material.set_shader_parameter("effect_strength", effect_strength)
 		
 		

@@ -1,0 +1,125 @@
+[gd_scene load_steps=9 format=3 uid="uid://iioeclloj50f"]
+
+[ext_resource type="Texture2D" uid="uid://bm8rp63ae88qr" path="res://assets/UI/sequence strip.png" id="1_0iout"]
+[ext_resource type="Script" uid="uid://b8ljla0xbvgfg" path="res://scenes/use_spell.gd" id="1_8bu0r"]
+[ext_resource type="Texture2D" uid="uid://c6mmdmlw3ydeg" path="res://assets/UI/huslovy.png" id="2_ildck"]
+[ext_resource type="Texture2D" uid="uid://om4hu8acplu1" path="res://assets/UI/sequence.png" id="3_8bu0r"]
+[ext_resource type="Texture2D" uid="uid://clrpxsoq8eu44" path="res://assets/UI/note.png" id="4_p1veu"]
+[ext_resource type="Theme" uid="uid://dww82j87mfkat" path="res://DefaultTheme.tres" id="6_p1veu"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_8bu0r"]
+device = -1
+keycode = 67
+unicode = 99
+
+[sub_resource type="Shortcut" id="Shortcut_p1veu"]
+events = [SubResource("InputEventKey_8bu0r")]
+
+[node name="NoteStrip" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_8bu0r")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 2
+offset_right = 281.0
+offset_bottom = 183.0
+mouse_filter = 2
+texture = ExtResource("1_0iout")
+stretch_mode = 5
+
+[node name="sequence" type="HBoxContainer" parent="."]
+offset_left = 35.0
+offset_top = 40.0
+offset_right = 254.0
+offset_bottom = 104.0
+
+[node name="ClefIcon" type="TextureRect" parent="sequence"]
+custom_minimum_size = Vector2(25, 64)
+layout_mode = 2
+texture = ExtResource("2_ildck")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="sequence"]
+custom_minimum_size = Vector2(170, 0)
+layout_mode = 2
+texture = ExtResource("3_8bu0r")
+stretch_mode = 5
+
+[node name="NoteSlot1" type="Control" parent="sequence"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="sequence/NoteSlot1"]
+layout_mode = 0
+offset_left = -163.0
+offset_top = 43.0
+offset_right = -142.0
+offset_bottom = 57.0
+texture = ExtResource("4_p1veu")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot2" type="Control" parent="sequence"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="sequence/NoteSlot2"]
+layout_mode = 0
+offset_left = -136.0
+offset_top = 34.0
+offset_right = -115.0
+offset_bottom = 48.0
+texture = ExtResource("4_p1veu")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot3" type="Control" parent="sequence"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="sequence/NoteSlot3"]
+layout_mode = 0
+offset_left = -108.0
+offset_top = 25.0
+offset_right = -87.0
+offset_bottom = 39.0
+texture = ExtResource("4_p1veu")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot4" type="Control" parent="sequence"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="sequence/NoteSlot4"]
+layout_mode = 0
+offset_left = -81.0
+offset_top = 16.0
+offset_right = -60.0
+offset_bottom = 30.0
+texture = ExtResource("4_p1veu")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot5" type="Control" parent="sequence"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="sequence/NoteSlot5"]
+layout_mode = 0
+offset_left = -56.0
+offset_top = 8.0
+offset_right = -35.0
+offset_bottom = 22.0
+texture = ExtResource("4_p1veu")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 181.0
+offset_right = 66.0
+offset_bottom = 231.0
+theme = ExtResource("6_p1veu")
+shortcut = SubResource("Shortcut_p1veu")
+text = "Clef"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

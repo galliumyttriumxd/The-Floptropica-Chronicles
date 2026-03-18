@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://clrpxsoq8eu44" path="res://assets/UI/note.png" id="4_drmkf"]
 
 [node name="HBox" type="VBoxContainer"]
-offset_right = 199.0
+offset_right = 219.0
 offset_bottom = 96.0
 script = ExtResource("1_f6ukf")
 

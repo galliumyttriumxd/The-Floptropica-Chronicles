@@ -15,7 +15,6 @@ var clef_images = {
 func _ready() -> void:
 	SaveManager.load_spells()
 	update_book_visuals()
-	#print(Globals.unlocked_spells)
 
 func update_book_visuals():
 	for spell in Globals.unlocked_spells:

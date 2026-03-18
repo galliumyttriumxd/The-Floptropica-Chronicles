@@ -1,12 +1,22 @@
-[gd_scene load_steps=16 format=3 uid="uid://b52uafdp2nis3"]
+[gd_scene load_steps=18 format=3 uid="uid://b52uafdp2nis3"]
 
 [ext_resource type="Script" uid="uid://ds0l4ka3qhihc" path="res://scripts/user_ui.gd" id="1_gcgur"]
 [ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="2_5movl"]
+[ext_resource type="Shader" uid="uid://c6p6g7iam86c6" path="res://scenes/ability.gdshader" id="2_rxmga"]
 [ext_resource type="PackedScene" uid="uid://ducyglsfotsj7" path="res://scenes/pause_menu.tscn" id="3_hb58h"]
 [ext_resource type="Theme" uid="uid://dww82j87mfkat" path="res://DefaultTheme.tres" id="4_5movl"]
 [ext_resource type="PackedScene" uid="uid://do7jvjokf1bou" path="res://scenes/dialogue_box.tscn" id="5_hb58h"]
 [ext_resource type="Texture2D" uid="uid://blemij6c7ewfb" path="res://assets/props/pause (1).png" id="5_vmw5c"]
 [ext_resource type="PackedScene" uid="uid://d1nx8c3kkci4" path="res://scenes/spell_book.tscn" id="7_7x5oo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5emg6"]
+shader = ExtResource("2_rxmga")
+shader_parameter/wave_speed = 3.0
+shader_parameter/wave_freq = 10.0
+shader_parameter/wave_width = 0.01
+shader_parameter/tint_color = Vector3(1, 0.3, 0.7)
+shader_parameter/tint_strength = 0.25
+shader_parameter/effect_strength = 0.0
 
 [sub_resource type="InputEventKey" id="InputEventKey_gcgur"]
 device = -1
@@ -85,6 +95,7 @@ slowdown_scale = 0.7
 
 [node name="ColorRect" type="ColorRect" parent="."]
 modulate = Color(1, 1, 1, 0)
+material = SubResource("ShaderMaterial_5emg6")
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -92,7 +103,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.6, 0, 0.662745, 0.235294)
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_5movl")
