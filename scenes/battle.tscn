@@ -161,11 +161,11 @@ grow_horizontal = 2
 grow_vertical = 0
 alignment = 1
 
-[node name="Flop" type="Button" parent="CanvasLayer/UI/Buttons"]
+[node name="Spell" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
-text = "ATTACK_BTN"
+text = "SPELL_BTN"
 
 [node name="Info" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
@@ -173,11 +173,11 @@ theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
 text = "Info"
 
-[node name="Inventory" type="Button" parent="CanvasLayer/UI/Buttons"]
+[node name="SpellBook" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
-text = "SPELL_BTN"
+text = "SPELLBOOK_BTN"
 
 [node name="Flee" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
@@ -202,6 +202,7 @@ offset_right = 687.0
 offset_bottom = 622.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_lpir7")
 
-[connection signal="pressed" from="CanvasLayer/UI/Buttons/Flop" to="." method="_on_flop_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/Spell" to="." method="_on_flop_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/Info" to="." method="_on_info_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/SpellBook" to="." method="_on_spell_book_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/Flee" to="." method="_on_flee_pressed"]

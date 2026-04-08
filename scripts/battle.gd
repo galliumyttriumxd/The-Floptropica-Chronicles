@@ -24,7 +24,7 @@ func _ready() -> void:
 	
 	enemies_container.add_child(enemy)
 	
-	ui.update_health(Globals.player_health)
+	#ui.update_health(Globals.player_health)
 	if dialogue_box:
 		dialogue_box.dialogue_started.connect(_on_dialogue_started)
 		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
@@ -87,3 +87,7 @@ func _on_info_pressed() -> void:
 	
 	dialogue_box.dialogue_lines = enemy.info_dialogue(health)
 	dialogue_box.show_text()
+
+
+func _on_spell_book_pressed() -> void:
+	ui.open_spell_selection()

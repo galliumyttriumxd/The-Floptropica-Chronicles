@@ -3,22 +3,38 @@ extends Control
 @onready var pause_menu: Control = $"Pause Menu"
 @onready var health_bar = $"Health Bar"
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
-@onready var spell_book: Control = $SpellBook
+@onready var spellbook: Control = $SpellBook
 @onready var color_rect: ColorRect = $ColorRect
+@onready var note_strip: Control = $NoteStrip
+@onready var player_stats: RichTextLabel = $"Player Stats"
+
+
 
 
 var effect_strength := 0.0
 var vision_enabled = false
 var spellbook_open = false
+var note_strip_open = false
 
 @export var slowdown_scale = 0.3
+
+func _ready() -> void:
+	#Globals.health_changed.connect(update_stats())
+	Globals.health_changed.connect(update_stats)
+	Globals.mana_changed.connect(update_stats)
+	update_stats()
 
 func set_max_health(max_value: int):
 	health_bar.max_value = max_value
 
-func update_health(value: int):
-	health_bar.value = value
-
+func update_stats():
+	player_stats.text = "LVL: {lvl}   HP: [color=pink]{hp}/{max_hp}[/color]   Mana: [color=cyan]{mana}[/color]   Def: {def}".format({
+		"lvl": Globals.player_level,
+		"hp": Globals.player_health,
+		"max_hp": Globals.player_max_health,
+		"mana": Globals.player_mana,
+		"def": Globals.player_defense
+	})
 func _on_pause_button_pressed() -> void:
 	
 	if Globals.using_ability == false:
@@ -47,16 +63,37 @@ func _input(event):
 		Engine.time_scale = 1.0
 		get_tree().call_group("highlight", "_on_ability_ended")
 		
-	if event.is_action_pressed("spellbook") and get_tree().paused == false:
+	if event.is_action_pressed("spellbook") and get_tree().paused == false and note_strip_open == false:
 		if spellbook_open == false:
-			spell_book.visible = true
+			spellbook.visible = true
 			spellbook_open = true
 			Globals.can_move = false
 		else:
-			spell_book.visible = false
+			spellbook.visible = false
 			spellbook_open = false
 			Globals.can_move = true
+	
+	if event.is_action_pressed("use_spell") and get_tree().paused == false and spellbook_open == false:
+		open_spell_selection()
+		
+	if event.is_action_pressed("view player stats"):
+		player_stats.visible = true
+
+	if event.is_action_released("view player stats"):
+		player_stats.visible = false
 			
+func open_spell_selection():
+	if note_strip_open == false:
+		note_strip.can_interact = true	
+		note_strip.visible = true
+		note_strip_open = true
+		Globals.can_move = false
+	else:
+		note_strip.can_interact = false
+		note_strip.visible = false
+		note_strip_open = false
+		Globals.can_move = true
+
 func _process(delta):
 	var target = 0.0
 	

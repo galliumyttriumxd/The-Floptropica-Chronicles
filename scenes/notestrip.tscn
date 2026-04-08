@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://iioeclloj50f"]
+[gd_scene load_steps=7 format=3 uid="uid://iioeclloj50f"]
 
 [ext_resource type="Texture2D" uid="uid://bm8rp63ae88qr" path="res://assets/UI/sequence strip.png" id="1_0iout"]
 [ext_resource type="Script" uid="uid://b8ljla0xbvgfg" path="res://scenes/use_spell.gd" id="1_8bu0r"]
@@ -7,32 +7,45 @@
 [ext_resource type="Texture2D" uid="uid://clrpxsoq8eu44" path="res://assets/UI/note.png" id="4_p1veu"]
 [ext_resource type="Theme" uid="uid://dww82j87mfkat" path="res://DefaultTheme.tres" id="6_p1veu"]
 
-[sub_resource type="InputEventKey" id="InputEventKey_8bu0r"]
-device = -1
-keycode = 67
-unicode = 99
-
-[sub_resource type="Shortcut" id="Shortcut_p1veu"]
-events = [SubResource("InputEventKey_8bu0r")]
-
 [node name="NoteStrip" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+offset_left = -143.0
+offset_top = -98.0
+offset_right = -143.0
+offset_bottom = -98.0
 script = ExtResource("1_8bu0r")
 
 [node name="TextureRect" type="TextureRect" parent="."]
-layout_mode = 2
-offset_right = 281.0
-offset_bottom = 183.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.5
+offset_top = -91.5
+offset_right = 140.5
+offset_bottom = 91.5
+grow_horizontal = 2
+grow_vertical = 2
 mouse_filter = 2
 texture = ExtResource("1_0iout")
 stretch_mode = 5
 
 [node name="sequence" type="HBoxContainer" parent="."]
-offset_left = 35.0
-offset_top = 40.0
-offset_right = 254.0
-offset_bottom = 104.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -109.5
+offset_top = -32.0
+offset_right = 109.5
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ClefIcon" type="TextureRect" parent="sequence"]
 custom_minimum_size = Vector2(25, 64)
@@ -113,13 +126,17 @@ expand_mode = 3
 stretch_mode = 5
 
 [node name="Button" type="Button" parent="."]
-layout_mode = 0
-offset_left = 2.0
-offset_top = 181.0
-offset_right = 66.0
-offset_bottom = 231.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -34.0
+offset_top = 96.0
+offset_right = 30.0
+offset_bottom = 146.0
+grow_horizontal = 2
+focus_mode = 0
 theme = ExtResource("6_p1veu")
-shortcut = SubResource("Shortcut_p1veu")
 text = "Clef"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

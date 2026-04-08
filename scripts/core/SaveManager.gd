@@ -12,6 +12,10 @@ func new_game():
 	
 	player_data.player_position = Vector2(0.0, 0.0)
 	player_data.player_health = 100
+	player_data.player_mana = 100
+	player_data.player_defense = 0
+	player_data.player_level = 1
+	
 	inventory_data.SavedSpells = []
 	
 	level_data.saved_level = "res://scenes/levels/level_1.tscn"
@@ -29,6 +33,10 @@ func save_game(player: Node):
 	
 	player_data.player_position = player.position
 	player_data.player_health = Globals.player_health
+	player_data.player_mana = Globals.player_mana
+	player_data.player_defense = Globals.player_defense
+	player_data.player_level = Globals.player_level
+	
 	inventory_data.SavedSpells = Globals.unlocked_spells
 	
 	level_data.saved_level = player.current_level
@@ -66,9 +74,12 @@ func load_game(player: Node) -> void:
 	
 	player.position = player_data.player_position
 	Globals.player_health = player_data.player_health
+	Globals.player_defense = player_data.player_defense
+	Globals.player_level = player_data.player_level
+	Globals.player_mana = player_data.player_mana
 	
-	
-	player.emit_signal("health_changed", Globals.player_health)
+	#player.emit_signal("health_changed", Globals.player_health)
+#	
 func load_scene():
 	if not ResourceLoader.exists(LEVEL_DATA_FILE_PATH):
 		print("Loading scene error :c")

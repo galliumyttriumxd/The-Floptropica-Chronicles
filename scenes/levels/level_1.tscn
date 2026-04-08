@@ -91,7 +91,7 @@ metadata/_edit_lock_ = true
 
 [node name="Player" parent="." instance=ExtResource("2_dwgg1")]
 y_sort_enabled = true
-position = Vector2(329, 209)
+position = Vector2(342, 209)
 rotation = 0.00249283
 movement_speed = 80.0
 

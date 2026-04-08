@@ -10,6 +10,6 @@ UI_LANG_EN,English,Angličtina
 UI_LANG_SK,Slovak,Slovenčina
 LANG_SELECT_LABEL,Language:,Jazyk:
 SETTINGS_LABEL,Settings,Nastavenia
-ATTACK_BTN,Attack,Útok
-SPELL_BTN,Spells,Kúzla
+SPELL_BTN,Spell,Útok
+SPELLBOOK_BTN,Spell Book,Kniha kúziel
 FLEE_BTN,Flee,Útek
