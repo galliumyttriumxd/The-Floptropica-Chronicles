@@ -98,3 +98,7 @@ func _on_spell_book_pressed() -> void:
 
 func _on_spell_finished(type, mana, value):
 	print("Kúzlo ", type, " s hodnotou ", value, " bolo úspešne zoslané! Slay.")
+
+
+func _on_skip_pressed() -> void:
+	pass # Replace with function body.

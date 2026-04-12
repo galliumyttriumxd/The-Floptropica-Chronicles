@@ -10,11 +10,12 @@ var clef_images = {
 	"TENOR": preload("res://assets/UI/tretie.png")
 }
 
-
+signal update_spellbook
 
 func _ready() -> void:
 	SaveManager.load_spells()
-	update_book_visuals()
+	update_spellbook.connect(update_book_visuals)
+	update_spellbook.emit()
 
 func update_book_visuals():
 	for spell in Globals.unlocked_spells:

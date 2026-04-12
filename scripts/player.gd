@@ -19,6 +19,7 @@ var encounter_points_needed := 300
 
 @onready var current_level = get_tree().current_scene.scene_file_path
 
+signal update_spellbook
 
 func _ready() -> void:
 	Globals.player = self
@@ -84,7 +85,13 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_continue_scene"):
 		Transition.change_scene("res://scenes/levels/level_2.tscn")
 
-		
+	if Input.is_action_just_pressed("interact"):
+		var spell = generate_spell()
+		print(spell)
+		print(Globals.unlocked_spells)
+		update_spellbook.emit()
+		Globals.unlocked_spells.append(spell)
+	
 	if encounter_points > encounter_points_needed:
 
 		#print("helloa")
@@ -95,6 +102,7 @@ func _process(delta: float) -> void:
 		Globals.last_pos = Vector2(self.position.x,self.position.y)
 		Globals.current_level = get_tree().current_scene.scene_file_path
 		Transition.change_scene("res://scenes/battle.tscn", false, 0.1, 1)
+		
 
 func play_idle_animation():
 	if last_dir.x > 0:
@@ -182,3 +190,22 @@ func _on_dialogue_finished():
 
 func _on_interact_cooldown_timeout() -> void:
 	can_interact = true
+
+func generate_spell() -> Array:
+	
+	var categories = ["ATTACK", "DEFENSE", "HEALING"]
+	var types = ["TREMBLE", "BASS", "TENOR"]
+
+	var list = [
+		categories[randi() % categories.size()],
+		types[randi() % types.size()],
+		randi_range(5, 15),
+		randi_range(5, 15),
+		randi_range(0, 4),
+		randi_range(0, 4),
+		randi_range(0, 4),
+		randi_range(0, 4),
+		randi_range(0, 4)
+	]
+	
+	return list

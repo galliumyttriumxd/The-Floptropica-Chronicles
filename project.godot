@@ -177,7 +177,7 @@ use_spell={
 [internationalization]
 
 locale/translations=PackedStringArray("res://translation_UI.en.translation", "res://translation_UI.sk.translation", "res://translation_ENEMIES.en.translation", "res://translation_ENEMIES.sk.translation")
-locale/test="sk"
+locale/test="en"
 
 [layer_names]
 

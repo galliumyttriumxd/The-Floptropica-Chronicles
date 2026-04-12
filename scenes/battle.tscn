@@ -100,6 +100,15 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
+[node name="User UI" parent="CanvasLayer/UI" instance=ExtResource("1_dn72j")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_lock_ = true
+
 [node name="Attack Minigame" parent="CanvasLayer/UI" instance=ExtResource("2_lpir7")]
 visible = false
 layout_mode = 1
@@ -191,15 +200,6 @@ theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
 text = "FLEE_BTN"
 
-[node name="User UI" parent="CanvasLayer/UI" instance=ExtResource("1_dn72j")]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-metadata/_edit_lock_ = true
-
 [node name="Panel" type="Panel" parent="CanvasLayer"]
 visible = false
 offset_left = 307.0
@@ -211,4 +211,5 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_lpir7")
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/Spell" to="." method="_on_flop_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/Info" to="." method="_on_info_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/SpellBook" to="." method="_on_spell_book_pressed"]
+[connection signal="pressed" from="CanvasLayer/UI/Buttons/Skip" to="." method="_on_skip_pressed"]
 [connection signal="pressed" from="CanvasLayer/UI/Buttons/Flee" to="." method="_on_flee_pressed"]
