@@ -10,6 +10,7 @@ extends Control
 	$sequence/NoteSlot5/Dot
 ]
 
+signal spell_completed(type, mana, value)
 
 var clef_library = {
 	"TREMBLE": preload("res://assets/UI/huslovy.png"),
@@ -28,8 +29,9 @@ func _ready() -> void:
 	SaveManager.load_spells()
 
 func _input(event):
-	##lavo pravo
+
 	if can_interact:
+		##lavo pravo
 		if event.is_action_pressed("move_left"):
 			pos_X = clampi(pos_X - 1, 0, 4)
 			highlight_current_note(pos_X)
@@ -93,7 +95,6 @@ func check_for_spell():
 				print("Slay! Kuzlo: ", spell[0])
 				
 				pass_spell(spell[0], spell[3], spell[2])
-				#print(spell)
 				
 				can_interact = false
 				
@@ -103,16 +104,16 @@ func check_for_spell():
 					highlight_current_note(i)
 					await get_tree().create_timer(0.5).timeout
 				can_interact = true
-					
+				print("SIGNAL")
+				spell_completed.emit(spell[0], spell[3], spell[2])
+				
 				return
 
-func pass_spell(spell, mana, value):
-	#if spell == "ATTACK":
-		#pass
-	if spell == "DEFENSE":
+func pass_spell(type, mana, value):
+	if type == "DEFENSE":
 		Globals.player_defense = Globals.player_defense + value
 		print(Globals.player_defense)
-	elif spell == "HEAL":
+	elif type == "HEAL":
 		Globals.player_health = min(Globals.player_health + value, Globals.player_max_health)
 			
 		

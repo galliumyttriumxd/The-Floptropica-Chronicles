@@ -24,6 +24,7 @@ func _ready() -> void:
 	Globals.mana_changed.connect(update_stats)
 	update_stats()
 
+
 func set_max_health(max_value: int):
 	health_bar.max_value = max_value
 
@@ -74,7 +75,8 @@ func _input(event):
 			Globals.can_move = true
 	
 	if event.is_action_pressed("use_spell") and get_tree().paused == false and spellbook_open == false:
-		open_spell_selection()
+		#open_spell_selection()
+		pass
 		
 	if event.is_action_pressed("view player stats"):
 		player_stats.visible = true

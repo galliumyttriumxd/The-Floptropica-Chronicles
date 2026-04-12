@@ -24,6 +24,9 @@ func _ready() -> void:
 	
 	enemies_container.add_child(enemy)
 	
+	var note_strip_node = ui.get_node("NoteStrip")
+	note_strip_node.spell_completed.connect(_on_spell_finished)
+
 	#ui.update_health(Globals.player_health)
 	if dialogue_box:
 		dialogue_box.dialogue_started.connect(_on_dialogue_started)
@@ -34,6 +37,8 @@ func _ready() -> void:
 	
 	dialogue_box.dialogue_lines = enemy.entry_dialogue()
 	dialogue_box.show_text()
+
+
 
 func _on_dialogue_started():
 	buttons.visible = false
@@ -73,9 +78,8 @@ func enemy_attack():
 	await dialogue_box.dialogue_finished
 
 func _on_flop_pressed() -> void:
-
-	attack_minigame.visible = true
-	attack_minigame.active = true
+	
+	ui.open_spell_selection()
 	buttons.visible = false
 
 func _on_flee_pressed() -> void:
@@ -91,3 +95,6 @@ func _on_info_pressed() -> void:
 
 func _on_spell_book_pressed() -> void:
 	ui.open_spell_selection()
+
+func _on_spell_finished(type, mana, value):
+	print("Kúzlo ", type, " s hodnotou ", value, " bolo úspešne zoslané! Slay.")

@@ -25,8 +25,9 @@ func update_book_visuals():
 		var damage = spell[2]
 		var mana = spell[3]
 		
-		var notes = spell.slice(4, 8)
-		
+		var notes = spell.slice(4, 9)
+		print(notes)
+		print(Globals.unlocked_spells)
 		new_row.update_notes(notes)
 			
 		
