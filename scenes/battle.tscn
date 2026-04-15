@@ -172,32 +172,46 @@ alignment = 1
 
 [node name="Spell" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
+focus_neighbor_right = NodePath("../Info")
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
+disabled = true
 text = "SPELL_BTN"
 
 [node name="Info" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Spell")
+focus_neighbor_right = NodePath("../SpellBook")
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
+disabled = true
 text = "Info"
 
 [node name="SpellBook" type="Button" parent="CanvasLayer/UI/Buttons"]
+visible = false
 layout_mode = 2
+focus_neighbor_left = NodePath("../Info")
+focus_neighbor_right = NodePath("../Skip")
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
+disabled = true
 text = "SPELLBOOK_BTN"
 
 [node name="Skip" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../SpellBook")
+focus_neighbor_right = NodePath("../Flee")
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
+disabled = true
 text = "SKIP_BTN"
 
 [node name="Flee" type="Button" parent="CanvasLayer/UI/Buttons"]
 layout_mode = 2
+focus_neighbor_left = NodePath("../Skip")
 theme = ExtResource("4_lpir7")
 theme_override_font_sizes/font_size = 35
+disabled = true
 text = "FLEE_BTN"
 
 [node name="Panel" type="Panel" parent="CanvasLayer"]

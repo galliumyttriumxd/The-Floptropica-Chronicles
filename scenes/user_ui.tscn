@@ -128,6 +128,7 @@ offset_left = 10.0
 offset_top = 12.0
 offset_right = 45.0
 offset_bottom = 49.0
+focus_mode = 0
 theme = ExtResource("4_5movl")
 theme_override_font_sizes/font_size = 21
 shortcut = SubResource("Shortcut_5movl")
@@ -190,10 +191,12 @@ offset_right = 0.0
 offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="SpellBook" parent="." instance=ExtResource("7_7x5oo")]
 visible = false
 layout_mode = 1
+mouse_filter = 2
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
@@ -210,6 +213,7 @@ offset_top = 4.0
 offset_right = 308.0
 offset_bottom = 63.0
 grow_horizontal = 2
+mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
 horizontal_alignment = 1

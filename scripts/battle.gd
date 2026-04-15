@@ -21,7 +21,7 @@ var enemy_scenes = {
 var health = randi_range(1, 50)
 signal health_changed(value: int)
 func _ready() -> void:
-	
+
 	enemies_container.add_child(enemy)
 	
 	var note_strip_node = ui.get_node("NoteStrip")
@@ -37,14 +37,23 @@ func _ready() -> void:
 	
 	dialogue_box.dialogue_lines = enemy.entry_dialogue()
 	dialogue_box.show_text()
-
+	$CanvasLayer/UI/Buttons/Spell.grab_focus()
 
 
 func _on_dialogue_started():
 	buttons.visible = false
+	for button in buttons.get_children():
+		if button is Button:
+			button.disabled = true
+			button.release_focus()
 
 func _on_dialogue_finished():
 	buttons.visible = true
+	for button in buttons.get_children():
+		if button is Button:
+			button.disabled = false
+	 
+	buttons.get_child(0).grab_focus()
 
 func attack_done(damage):
 	print(damage)
@@ -147,7 +156,7 @@ func _on_skip_pressed() -> void:
 func handle_victory():
 	var exp_gain = randi_range(20, 50) 
 	Globals.player_exp += exp_gain
-
+	ui.open_spell_selection()
 	dialogue_box.dialogue_lines = [
 		"The enemy has been saved!", 
 		"You gained " + str(exp_gain) + " EXP!"
@@ -157,3 +166,9 @@ func handle_victory():
 	await dialogue_box.dialogue_finished
 	Globals.can_move = true
 	Transition.change_scene(Globals.current_level, false, 0.1, 0.0, false, true)
+
+func _input(event):
+	if event.is_action_pressed("ui_accept"):
+		var focused_node = get_viewport().gui_get_focus_owner()
+		if focused_node is Button:
+			focused_node.pressed.emit()

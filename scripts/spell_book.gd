@@ -61,7 +61,7 @@ func update_book_visuals():
 
 func _on_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
-		grab_focus() # Skús pridať toto
+
 		$"Attack Spells".visible = false
 		$"Defense Spells".visible = false
 		$"Heal Spells".visible = true
