@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://iioeclloj50f"]
+[gd_scene load_steps=11 format=3 uid="uid://iioeclloj50f"]
 
 [ext_resource type="Texture2D" uid="uid://bm8rp63ae88qr" path="res://assets/UI/sequence strip.png" id="1_0iout"]
 [ext_resource type="Script" uid="uid://b8ljla0xbvgfg" path="res://scenes/use_spell.gd" id="1_8bu0r"]
@@ -6,6 +6,22 @@
 [ext_resource type="Texture2D" uid="uid://om4hu8acplu1" path="res://assets/UI/sequence.png" id="3_8bu0r"]
 [ext_resource type="Texture2D" uid="uid://clrpxsoq8eu44" path="res://assets/UI/note.png" id="4_p1veu"]
 [ext_resource type="Theme" uid="uid://dww82j87mfkat" path="res://DefaultTheme.tres" id="6_p1veu"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_p1veu"]
+device = -1
+keycode = 74
+unicode = 106
+
+[sub_resource type="Shortcut" id="Shortcut_akycv"]
+events = [SubResource("InputEventKey_p1veu")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_akycv"]
+device = -1
+keycode = 67
+unicode = 99
+
+[sub_resource type="Shortcut" id="Shortcut_dou7a"]
+events = [SubResource("InputEventKey_akycv")]
 
 [node name="NoteStrip" type="Control"]
 layout_mode = 3
@@ -125,18 +141,29 @@ texture = ExtResource("4_p1veu")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Button" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -34.0
-offset_top = 96.0
-offset_right = 30.0
-offset_bottom = 146.0
+[node name="Spell Book" type="Button" parent="."]
+layout_mode = 2
+offset_left = 898.0
+offset_top = -391.0
+offset_right = 980.0
+offset_bottom = -341.0
 grow_horizontal = 2
 focus_mode = 0
 theme = ExtResource("6_p1veu")
+shortcut = SubResource("Shortcut_akycv")
+text = "Spells"
+
+[node name="Clef" type="Button" parent="."]
+layout_mode = 2
+offset_left = -133.0
+offset_top = 101.0
+offset_right = -69.0
+offset_bottom = 151.0
+grow_horizontal = 2
+focus_mode = 0
+theme = ExtResource("6_p1veu")
+shortcut = SubResource("Shortcut_dou7a")
 text = "Clef"
 
-[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Spell Book" to="." method="_on_spell_book_pressed"]
+[connection signal="pressed" from="Clef" to="." method="_on_button_pressed"]

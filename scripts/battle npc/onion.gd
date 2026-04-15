@@ -3,16 +3,6 @@ extends StaticBody2D
 
 @onready var en_name = "Lady Allium"
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
-
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-	
-	
 func entry_dialogue():
 	return [tr("E_LADY_ALLIUM_ENTRY")]
 
@@ -40,7 +30,7 @@ func attacks():
 	
 	if roll < 0.5: 
 		result.text = [tr("E_LADY_ALLIUM_ATK_1")]
-		result.damage = 5
+		result.damage = 10
 	
 	elif roll < 0.8: 
 		result.text = [tr("E_LADY_ALLIUM_ATK_2")]

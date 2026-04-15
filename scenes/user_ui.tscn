@@ -176,10 +176,6 @@ libraries = {
 &"": SubResource("AnimationLibrary_rxmga")
 }
 
-[node name="SpellBook" parent="." instance=ExtResource("7_7x5oo")]
-visible = false
-layout_mode = 1
-
 [node name="NoteStrip" parent="." instance=ExtResource("9_5emg6")]
 visible = false
 layout_mode = 1
@@ -195,6 +191,10 @@ offset_bottom = 0.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="SpellBook" parent="." instance=ExtResource("7_7x5oo")]
+visible = false
+layout_mode = 1
+
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_right = 40.0
@@ -205,9 +205,9 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -238.0
+offset_left = -281.0
 offset_top = 4.0
-offset_right = 239.0
+offset_right = 308.0
 offset_bottom = 63.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 32

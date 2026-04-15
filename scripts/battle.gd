@@ -32,8 +32,8 @@ func _ready() -> void:
 		dialogue_box.dialogue_started.connect(_on_dialogue_started)
 		dialogue_box.dialogue_finished.connect(_on_dialogue_finished)
 	
-	if attack_minigame:
-		attack_minigame.attack_done.connect(_on_attack_done)
+	#if attack_minigame:
+		#attack_minigame.attack_done.connect(_on_attack_done)
 	
 	dialogue_box.dialogue_lines = enemy.entry_dialogue()
 	dialogue_box.show_text()
@@ -46,14 +46,15 @@ func _on_dialogue_started():
 func _on_dialogue_finished():
 	buttons.visible = true
 
-func _on_attack_done(damage):
+func attack_done(damage):
 	print(damage)
 	
 	health = health - damage
 	if health <= 0:
-		print("dead!")
+		return true
 	
 	attack_minigame.visible = false
+	ui.open_spell_selection()
 	attack_minigame.damage = 0
 	attack_minigame.turns = attack_minigame.base_turns
 
@@ -64,7 +65,13 @@ func _on_attack_done(damage):
 	animation_player.play("damage")
 	await dialogue_box.dialogue_finished
 	enemy.idle_anim()
+	#enemy_attack()
+	dialogue_box.dialogue_lines = ["Damage:" + str(damage)]
+	dialogue_box.show_text()
+	await dialogue_box.dialogue_finished
+
 	enemy_attack()
+	
 	
 func enemy_attack():
 	var attack = enemy.attacks()
@@ -73,9 +80,13 @@ func enemy_attack():
 	dialogue_box.dialogue_lines = attack.text
 	dialogue_box.show_text()
 	var damage = attack.damage
+	await dialogue_box.dialogue_finished
 	
+	dialogue_box.dialogue_lines = ["-"+ str(damage)+" HP"]
+	dialogue_box.show_text()
 	
 	await dialogue_box.dialogue_finished
+	Globals.player_health -= damage
 
 func _on_flop_pressed() -> void:
 	
@@ -98,7 +109,51 @@ func _on_spell_book_pressed() -> void:
 
 func _on_spell_finished(type, mana, value):
 	print("Kúzlo ", type, " s hodnotou ", value, " bolo úspešne zoslané! Slay.")
+	
+	Globals.player_mana -= mana
+	
+	if type == "DEFENSE":
+		ui.open_spell_selection()
+		
+		Globals.player_defense = Globals.player_defense + value
+		dialogue_box.dialogue_lines = ["Your defence stat is buffed!", "+" + str(value) + " [color=blue]DEF"]
+		dialogue_box.show_text()
+		await dialogue_box.dialogue_finished
+		
+		enemy_attack()
+	elif type == "HEAL":
+		ui.open_spell_selection()
+		
+		Globals.player_health = min(Globals.player_health + value, Globals.player_max_health)
+		dialogue_box.dialogue_lines = ["You have healed yourself.", "+" + str(value) + " [color=pink]HP"]
+		dialogue_box.show_text()
+		await dialogue_box.dialogue_finished
+		enemy_attack()
+	elif type == "ATTACK":
+		var killed_it = await attack_done(value)
+		if killed_it:
+			handle_victory()
+
 
 
 func _on_skip_pressed() -> void:
-	pass # Replace with function body.
+	dialogue_box.dialogue_lines = ["Skipping your turn..", "Added 10 [color=cyan]MANA"]
+	dialogue_box.show_text()
+	await dialogue_box.dialogue_finished
+	Globals.player_mana += 10
+
+	enemy_attack()
+
+func handle_victory():
+	var exp_gain = randi_range(20, 50) 
+	Globals.player_exp += exp_gain
+
+	dialogue_box.dialogue_lines = [
+		"The enemy has been saved!", 
+		"You gained " + str(exp_gain) + " EXP!"
+	]
+	dialogue_box.show_text()
+	
+	await dialogue_box.dialogue_finished
+	Globals.can_move = true
+	Transition.change_scene(Globals.current_level, false, 0.1, 0.0, false, true)

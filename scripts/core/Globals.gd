@@ -7,6 +7,7 @@ signal mana_changed
 signal defence_changed
 
 var player_level := 1
+var player_exp := 0
 
 var player_max_health := 100
 

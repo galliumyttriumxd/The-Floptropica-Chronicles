@@ -9,7 +9,7 @@ extends Control
 	$sequence/NoteSlot4/Dot, 
 	$sequence/NoteSlot5/Dot
 ]
-
+@onready var ui = get_parent()
 signal spell_completed(type, mana, value)
 
 var clef_library = {
@@ -51,8 +51,8 @@ func _input(event):
 		if event.is_action_pressed("ui_accept"):
 			check_for_spell()
 			
-		if event.is_action_pressed("spellbook"):
-			change_clef()
+		#if event.is_action_pressed("spellbook"):
+			#change_clef()
 
 func update_note_visual(index):
 	dots[index].position.y = y_positions[note_values[index]]
@@ -94,7 +94,6 @@ func check_for_spell():
 			if Array(note_values) == Array(spell_notes) and selected_clef == spell[1]:
 				print("Slay! Kuzlo: ", spell[0])
 				
-				pass_spell(spell[0], spell[3], spell[2])
 				
 				can_interact = false
 				
@@ -109,16 +108,6 @@ func check_for_spell():
 				
 				return
 
-func pass_spell(type, mana, value):
-	if type == "DEFENSE":
-		Globals.player_defense = Globals.player_defense + value
-		print(Globals.player_defense)
-	elif type == "HEAL":
-		Globals.player_health = min(Globals.player_health + value, Globals.player_max_health)
-			
-		
-		
-	Globals.player_mana = Globals.player_mana - mana
 
 func play_note_audio(note_index: int):
 	var asp = AudioStreamPlayer.new()
@@ -128,3 +117,7 @@ func play_note_audio(note_index: int):
 	asp.finished.connect(asp.queue_free)
 	
 	asp.play()
+
+
+func _on_spell_book_pressed() -> void:
+	ui.open_spellbook()

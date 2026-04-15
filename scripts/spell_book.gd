@@ -13,13 +13,25 @@ var clef_images = {
 
 func _ready() -> void:
 	SaveManager.load_spells()
-
 	if Globals.player:
-		Globals.player.update_spellbook.connect(update_book_visuals)
-		
+		Globals.player.update_spellbook.connect(_on_update_book_visuals)
+	else:
+		await get_tree().process_frame 
+		if Globals.player:
+			Globals.player.update_spellbook.connect(_on_update_book_visuals)
 	update_book_visuals()
+
+func _on_update_book_visuals():
+	update_book_visuals()
+
 func update_book_visuals():
 	print("hello world - Spellbook is updating! Slay.")
+	for child in attack_spells.get_children():
+		child.queue_free()
+	for child in defense_spells.get_children():
+		child.queue_free()
+	for child in heal_spells.get_children():
+		child.queue_free()
 	for spell in Globals.unlocked_spells:
 		var new_row = preload("res://scenes/sequence.tscn").instantiate()
 		
@@ -29,8 +41,8 @@ func update_book_visuals():
 		var mana = spell[3]
 		
 		var notes = spell.slice(4, 9)
-		print(notes)
-		print(Globals.unlocked_spells)
+		#print(notes)
+		#print(Globals.unlocked_spells)
 		new_row.update_notes(notes)
 			
 		
@@ -49,6 +61,7 @@ func update_book_visuals():
 
 func _on_button_toggled(toggled_on: bool) -> void:
 	if toggled_on:
+		grab_focus() # Skús pridať toto
 		$"Attack Spells".visible = false
 		$"Defense Spells".visible = false
 		$"Heal Spells".visible = true

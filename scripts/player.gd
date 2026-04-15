@@ -39,7 +39,7 @@ func _physics_process(_delta: float) -> void:
 
 		if input_vector != Vector2.ZERO:
 			encounter_points = encounter_points + 1
-			print(encounter_points," ", encounter_points_needed)
+			#print(encounter_points," ", encounter_points_needed)
 			last_dir = input_vector.normalized()
 
 		input_vector = input_vector.normalized()
@@ -86,17 +86,13 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("debug_continue_scene"):
 		Transition.change_scene("res://scenes/levels/level_2.tscn")
 
-	if Input.is_action_just_pressed("interact"):
+	if Input.is_action_just_pressed("debug add spell"):
 		var spell = generate_spell()
-		print(spell)
-		print(Globals.unlocked_spells)
 		Globals.unlocked_spells.append(spell)
 		update_spellbook.emit()
-		#print(Globals)
 	
 	if encounter_points > encounter_points_needed:
 
-		#print("helloa")
 		Globals.can_move = false
 		velocity = Vector2.ZERO
 
@@ -139,12 +135,10 @@ func play_walk_animation(input_vector: Vector2):
 
 
 func _on_interact_radius_area_entered(area: Area2D) -> void:
-	#$Label.visible = true
 	current_interaction = area
 
 
 func _on_interact_radius_area_exited(_area: Area2D) -> void:
-	#$Label.visible = false
 	current_interaction = null
 
 ## Health a zivoty

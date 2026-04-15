@@ -29,8 +29,9 @@ func set_max_health(max_value: int):
 	health_bar.max_value = max_value
 
 func update_stats():
-	player_stats.text = "LVL: {lvl}   HP: [color=pink]{hp}/{max_hp}[/color]   Mana: [color=cyan]{mana}[/color]   Def: {def}".format({
+	player_stats.text = "LVL: {lvl}   EXP: {exp}   HP: [color=pink]{hp}/{max_hp}[/color]   Mana: [color=cyan]{mana}[/color]   Def: {def}".format({
 		"lvl": Globals.player_level,
+		"exp": Globals.player_exp,
 		"hp": Globals.player_health,
 		"max_hp": Globals.player_max_health,
 		"mana": Globals.player_mana,
@@ -65,14 +66,7 @@ func _input(event):
 		get_tree().call_group("highlight", "_on_ability_ended")
 		
 	if event.is_action_pressed("spellbook") and get_tree().paused == false and note_strip_open == false:
-		if spellbook_open == false:
-			spellbook.visible = true
-			spellbook_open = true
-			Globals.can_move = false
-		else:
-			spellbook.visible = false
-			spellbook_open = false
-			Globals.can_move = true
+		open_spellbook()
 	
 	if event.is_action_pressed("use_spell") and get_tree().paused == false and spellbook_open == false:
 		#open_spell_selection()
@@ -83,7 +77,19 @@ func _input(event):
 
 	if event.is_action_released("view player stats"):
 		player_stats.visible = false
-			
+	
+
+func open_spellbook():
+	if spellbook_open == false:
+		spellbook.visible = true
+		spellbook_open = true
+		Globals.can_move = false
+	else:
+		spellbook.visible = false
+		spellbook_open = false
+		Globals.can_move = true
+
+
 func open_spell_selection():
 	if note_strip_open == false:
 		note_strip.can_interact = true	
