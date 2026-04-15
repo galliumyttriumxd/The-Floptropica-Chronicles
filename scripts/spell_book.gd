@@ -10,14 +10,16 @@ var clef_images = {
 	"TENOR": preload("res://assets/UI/tretie.png")
 }
 
-signal update_spellbook
 
 func _ready() -> void:
 	SaveManager.load_spells()
-	update_spellbook.connect(update_book_visuals)
-	update_spellbook.emit()
 
+	if Globals.player:
+		Globals.player.update_spellbook.connect(update_book_visuals)
+		
+	update_book_visuals()
 func update_book_visuals():
+	print("hello world - Spellbook is updating! Slay.")
 	for spell in Globals.unlocked_spells:
 		var new_row = preload("res://scenes/sequence.tscn").instantiate()
 		

@@ -23,6 +23,7 @@ signal update_spellbook
 
 func _ready() -> void:
 	Globals.player = self
+	
 	self.emit_signal("health_changed", Globals.player_health)
 	
 	if dialogue_box:
@@ -89,8 +90,9 @@ func _process(delta: float) -> void:
 		var spell = generate_spell()
 		print(spell)
 		print(Globals.unlocked_spells)
-		update_spellbook.emit()
 		Globals.unlocked_spells.append(spell)
+		update_spellbook.emit()
+		#print(Globals)
 	
 	if encounter_points > encounter_points_needed:
 
@@ -193,7 +195,7 @@ func _on_interact_cooldown_timeout() -> void:
 
 func generate_spell() -> Array:
 	
-	var categories = ["ATTACK", "DEFENSE", "HEALING"]
+	var categories = ["ATTACK", "DEFENSE", "HEAL"]
 	var types = ["TREMBLE", "BASS", "TENOR"]
 
 	var list = [
