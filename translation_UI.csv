@@ -14,3 +14,7 @@ SPELL_BTN,Spell,Útok
 SPELLBOOK_BTN,Spell Book,Kniha kúziel
 FLEE_BTN,Flee,Útek
 SKIP_BTN,Skip,Preskočiť
+SAVE_DET,* Your goal fills you up with determination.,* Tvoj cieľ ťa napĺňa odhodlaním.
+SAVE_PROG,* Your progress has been saved.,* Tvoj progres bol uložený.
+TORCH_CORE_POWER,* The magic torch draws power from the core of Floptropica.,* Magická pochodeň čerpá silu z jadra Floptropiky.
+TORCH_RESTORED,"* Your health and mana have been restored.""",* Tvoje zdravie a mana boli obnovené.

@@ -64,7 +64,7 @@ func _physics_process(_delta: float) -> void:
 			collider.push(velocity.normalized())
 
 func _process(delta: float) -> void:
-	
+	print(current_interaction)
 	if Input.is_action_just_pressed("interact") and can_interact and current_interaction:
 		if Globals.using_ability:
 			return
@@ -78,13 +78,10 @@ func _process(delta: float) -> void:
 			target.interact(self, dialogue_box)
 		elif current_interaction.has_method("interact"):
 			current_interaction.interact(self, dialogue_box)
-
-
-	if Input.is_action_just_pressed("debug_damage"):
-		take_damage(10)
-
-	if Input.is_action_just_pressed("debug_continue_scene"):
-		Transition.change_scene("res://scenes/levels/level_2.tscn")
+		#await dialogue_box.dialogue_finished
+		#can_interact = true # Teraz už môžeš znova interagovať bez toho, aby si odišla!
+	#if Input.is_action_just_pressed("debug_continue_scene"):
+		#Transition.change_scene("res://scenes/levels/level_2.tscn")
 
 	if Input.is_action_just_pressed("debug add spell"):
 		var spell = generate_spell()
@@ -144,35 +141,6 @@ func _on_interact_radius_area_exited(_area: Area2D) -> void:
 ## Health a zivoty
 
 signal health_changed(value: int)
-
-func take_damage(amount: int):
-	Globals.player_health = clamp(Globals.player_health - amount, 0, max_health)
-	emit_signal("health_changed", Globals.player_health)
-	if Globals.player_health <= 0:
-		die()
-
-func heal(amount: int):
-	Globals.player_health = clamp(Globals.player_health + amount, 0, max_health)
-	emit_signal("health_changed", Globals.player_health)
-
-func die():
-	#print("Player died, loading file...")
-	Globals.is_dead = true
-	Transition.change_scene(SaveManager.load_scene(), true, 1.0, true)
-	Globals.is_dead = false
-	#SaveManager.load_game(self)
-	
-func add_item(item_name: String, amount: int = 1):
-	if item_name in Globals.inventory:
-		Globals.inventory[item_name] += amount
-	else:
-		Globals.inventory[item_name] = amount
-
-func remove_item(item_name: String, amount: int = 1):
-	if item_name in Globals.inventory:
-		Globals.inventory[item_name] -= amount
-		if Globals.inventory[item_name] <= 0:
-			Globals.inventory.erase(item_name)
 
 
 func _on_dialogue_started():

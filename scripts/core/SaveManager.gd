@@ -36,6 +36,7 @@ func save_game(player: Node):
 	player_data.player_mana = Globals.player_mana
 	player_data.player_defense = Globals.player_defense
 	player_data.player_level = Globals.player_level
+	player_data.player_exp = Globals.player_exp
 	
 	inventory_data.SavedSpells = Globals.unlocked_spells
 	
@@ -77,6 +78,7 @@ func load_game(player: Node) -> void:
 	Globals.player_defense = player_data.player_defense
 	Globals.player_level = player_data.player_level
 	Globals.player_mana = player_data.player_mana
+	Globals.player_exp = player_data.player_exp
 	
 	#player.emit_signal("health_changed", Globals.player_health)
 #	

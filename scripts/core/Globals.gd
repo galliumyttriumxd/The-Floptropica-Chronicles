@@ -5,11 +5,15 @@ var player: Node2D
 signal health_changed 
 signal mana_changed
 signal defence_changed
+signal max_health_changed
 
 var player_level := 1
 var player_exp := 0
 
-var player_max_health := 100
+var player_max_health := 100:
+	set(value):
+		player_max_health = value
+		max_health_changed.emit()
 
 var player_health := 100:
 	set(value):

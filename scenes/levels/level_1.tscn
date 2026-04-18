@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=4 uid="uid://bcn84tqobrmm"]
+[gd_scene load_steps=15 format=4 uid="uid://bcn84tqobrmm"]
 
 [ext_resource type="Script" uid="uid://cv0jhq6ita8sk" path="res://scripts/game.gd" id="1_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://blrtdpjy8cmrn" path="res://scenes/player.tscn" id="2_dwgg1"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://yb6x1x86b2jv" path="res://scenes/house.tscn" id="9_qxy0u"]
 [ext_resource type="PackedScene" uid="uid://l5yqbf5phayq" path="res://scenes/props/signs.tscn" id="10_excbq"]
 [ext_resource type="PackedScene" uid="uid://dcpteowjntbn5" path="res://scenes/props/box_prop.tscn" id="10_qxy0u"]
+[ext_resource type="PackedScene" uid="uid://c7tplflwhvuy" path="res://scenes/torch.tscn" id="11_excbq"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dga24"]
 
@@ -112,7 +113,7 @@ text = "!"
 y_sort_enabled = true
 
 [node name="Save Point" parent="Save points" instance=ExtResource("4_x42e6")]
-position = Vector2(52, 208)
+position = Vector2(22, 159)
 
 [node name="Save Point2" parent="Save points" instance=ExtResource("4_x42e6")]
 position = Vector2(419, 268)
@@ -166,10 +167,13 @@ position = Vector2(456, 133)
 position = Vector2(204, 134)
 
 [node name="Node2D" parent="." instance=ExtResource("10_excbq")]
-position = Vector2(145, 243)
+position = Vector2(145, 238)
 dialogue = Array[String](["adasd"])
 
 [node name="Node2D2" parent="." instance=ExtResource("10_excbq")]
-position = Vector2(292, 243)
+position = Vector2(288, 239)
 frame = 4
 dialogue = Array[String](["* Hey!!", "* How are you?"])
+
+[node name="Torch" parent="." instance=ExtResource("11_excbq")]
+position = Vector2(365, 407)

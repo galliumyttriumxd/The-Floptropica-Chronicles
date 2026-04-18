@@ -22,6 +22,7 @@ func _ready() -> void:
 	#Globals.health_changed.connect(update_stats())
 	Globals.health_changed.connect(update_stats)
 	Globals.mana_changed.connect(update_stats)
+	Globals.defence_changed.connect(update_stats)
 	update_stats()
 
 
