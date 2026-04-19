@@ -1,7 +1,7 @@
 extends StaticBody2D
 @onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
 
-@onready var en_name = "LadyShroom"
+@onready var en_name = "Lady Amanita"
 
 func entry_dialogue():
 	return ["E_LSHROOM_ENT_1"]

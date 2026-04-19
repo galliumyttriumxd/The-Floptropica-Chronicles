@@ -33,15 +33,15 @@ E_GLUP_ATK_1,* Buttermilk Backlash: Glup sneezes a glob of expired dairy at you.
 E_GLUP_ATK_2,* Salmonell-Ya: Glup releases a cloud of 2014 energy.,* Salmonell-Ya: Glup vypustí oblak energie roku 2014.
 E_GLUP_ATK_3,* The Big Drip: Glup jumps up and lands with a heavy 'SPLUT'.,"* The Big Drip: Glup vyskočí a dopadne s ťažkým ""SPLUT""."
 E_GLUP_ATK_4,* Curdle of Doom: Glup vibrates so hard he turns into chunky cheese.,"* Zrazenina skazy: Glup vibruje tak silno, že sa zmení na hrudkovitý syr."
-E_LSHROOM_ENT_1,* Lady Shroom appears! The runway is officially mossy.,* Lady Shroom prichádza! Mólo je oficiálne obrastené machom
+E_LSHROOM_ENT_1,* Lady Amanita appears! The runway is officially mossy.,* Lady  Amanita prichádza! Mólo je oficiálne obrastené machom
 E_LSHROOM_DMG_1,"[wave]NOT TODAY, SATAN!","[wave]DNES NIE, SATAN!"
-E_LSHROOM_DMG_2,Is that all? I've had worse fungal infections.,To je všetko? Mala som už aj horšie plesne.
+E_LSHROOM_DMG_2,[wave]Is that all? I've had worse fungal infections.,[wave]To je všetko? Mala som už aj horšie plesne.
 E_LSHROOM_IDLE_1,"Beauty is skin deep, but my mycelium goes for miles, darling.","Krása je len povrchná, ale moje podhubie siaha kilometre ďaleko, miláčik."
 E_LSHROOM_IDLE_2,I'm still wearing the same dress from 1996 and I still look better than you.,Stále nosím tie isté šaty z 96-teho a aj tak vyzerám lepšie ako ty.
 E_LSHROOM_INF_1,A legendary mushroom queen with a Rolodex of Hate.,Legendárna hubová kráľovná so zoznamom plným nenávisti.
 E_LSHROOM_INF_2,"She 's a fun-gi, but she will read you for filth.","Je to proste 'fun-gi', ale znosí ťa pod čiernu zem."
-E_LSHROOM_IDLE_3,* Lady Shroom reads your outfit choice.,Lady Shroom ti totálne skritizovala outfit.
-E_LSHROOM_ATK_1,* The Spore Slap: LadyShroom whips her veil and releases a cloud of glitter.,* Spórová facka: LadyShroom švihne závojom a vypustí oblak trblietok.
+E_LSHROOM_IDLE_3,* Lady Amanita reads your outfit choice.,Lady Amanita ti totálne skritizovala outfit.
+E_LSHROOM_ATK_1,* The Spore Slap: LadyShroom whips her veil and releases a cloud of glitter.,* Spórová facka: Lady Amanita švihne závojom a vypustí oblak trblietok.
 E_LSHROOM_ATK_2,* The Stiletto Stomp: She jumps high and lands with a sharp 'CLACK'.,* Ihličkový dupot: Vyskočí vysoko a dopadne s ostrým 'KLAK'.
 E_LSHROOM_ATK_3,* Toxic Read: She points out your flaws so hard it causes physical pain.,"* Toxický výplach: Poukáže na tvoje chyby tak ostro, až to fyzicky bolí."
-E_LSHROOM_ATK_4,"* NOT TODAY, SATAN: LadyShroom screams with such shade that the ground shakes.","* DNES NIE, SATAN: LadyShroom vykríkne s takým opovrhnutím, až sa trasie zem."
+E_LSHROOM_ATK_4,"* NOT TODAY, SATAN: Lady Amanita screams with such shade that the ground shakes.","* DNES NIE, SATAN: Lady Amanita vykríkne s takým opovrhnutím, až sa trasie zem."

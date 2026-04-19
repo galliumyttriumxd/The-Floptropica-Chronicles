@@ -1,10 +1,37 @@
-[gd_scene load_steps=2 format=3 uid="uid://lu6kwjdj6g57"]
+[gd_scene load_steps=6 format=3 uid="uid://lu6kwjdj6g57"]
+
+[ext_resource type="Script" uid="uid://dtaympy8inqxq" path="res://scripts/pressure_plate.gd" id="1_r34r6"]
+[ext_resource type="Texture2D" uid="uid://dctst6wr6ctfv" path="res://assets/props/ppInactive.png" id="2_gubfq"]
+[ext_resource type="Texture2D" uid="uid://dcsbhx1twbs0c" path="res://assets/props/ppActive.png" id="3_e2cdq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8vubt"]
 radius = 6.0
 
-[node name="PressurePlate" type="Area2D" groups=["pressure_plate"]]
+[sub_resource type="SpriteFrames" id="SpriteFrames_qcdmr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gubfq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_e2cdq")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="PressurePlate" type="Area2D" groups=["pressure_plate_activate"]]
+script = ExtResource("1_r34r6")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 rotation = 1.5708
 shape = SubResource("CapsuleShape2D_8vubt")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_qcdmr")
+autoplay = "default"
+frame_progress = 0.667701
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]
