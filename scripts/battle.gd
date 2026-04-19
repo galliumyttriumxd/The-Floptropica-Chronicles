@@ -114,7 +114,7 @@ func _on_flee_pressed() -> void:
 	pass
 
 func _on_info_pressed() -> void:
-	
+	s
 	dialogue_box.dialogue_lines = enemy.info_dialogue(health)
 	dialogue_box.show_text()
 

@@ -26,10 +26,12 @@ func _ready() -> void:
 	
 	if current_level == "res://scenes/levels/level_1.tscn":
 		camera_2d.limit_bottom = 100
-		camera_2d.limit_left = -200
-		camera_2d.limit_top = -250
+		camera_2d.limit_left = -531
+		camera_2d.limit_top = -727
 		
 		encounters_enabled = false
+		
+		
 	else:
 		encounters_enabled = true
 	Globals.player = self

@@ -4,13 +4,14 @@ const PLAYER_DATA_FILE_PATH := "user://player_data.tres"
 const LEVEL_DATA_FILE_PATH := "user://level_data.tres"
 const INVENTORY_DATA_FILE_PATH := "user://inventory.tres"
 const SETTINGS_FILE_PATH := "user://settings.tres"
+const PROPS_DATA_FILE_PATH := "user://props_data.tres"
 
 func new_game():
 	var player_data := PlayerData.new()
 	var level_data := LevelData.new()
 	var inventory_data := InventoryData.new()
-	
-	player_data.player_position = Vector2(0.0, 0.0)
+	var props_data := PropsData.new()
+	player_data.player_position = Vector2(-298, -513)
 	player_data.player_health = 100
 	player_data.player_mana = 100
 	player_data.player_defense = 0
@@ -19,7 +20,8 @@ func new_game():
 	inventory_data.SavedSpells = []
 	
 	level_data.saved_level = "res://scenes/levels/level_1.tscn"
-	
+	props_data.prop_positions = {}
+	ResourceSaver.save(props_data, PROPS_DATA_FILE_PATH)
 	ResourceSaver.save(player_data, PLAYER_DATA_FILE_PATH)
 	ResourceSaver.save(level_data, LEVEL_DATA_FILE_PATH)
 	ResourceSaver.save(inventory_data, INVENTORY_DATA_FILE_PATH)
@@ -29,6 +31,7 @@ func save_game(player: Node):
 	var player_data := PlayerData.new()
 	var level_data := LevelData.new()
 	var inventory_data := InventoryData.new()
+	var props_data := PropsData.new()
 	
 	
 	player_data.player_position = player.position
@@ -37,11 +40,14 @@ func save_game(player: Node):
 	player_data.player_defense = Globals.player_defense
 	player_data.player_level = Globals.player_level
 	player_data.player_exp = Globals.player_exp
-	
 	inventory_data.SavedSpells = Globals.unlocked_spells
-	
 	level_data.saved_level = player.current_level
 	
+	var boxes = player.get_tree().get_nodes_in_group("box")
+	for box in boxes:
+		props_data.prop_positions[box.name] = box.position
+		
+	ResourceSaver.save(props_data, PROPS_DATA_FILE_PATH)
 	ResourceSaver.save(player_data, PLAYER_DATA_FILE_PATH)
 	ResourceSaver.save(level_data, LEVEL_DATA_FILE_PATH)
 	ResourceSaver.save(inventory_data, INVENTORY_DATA_FILE_PATH)
@@ -79,8 +85,13 @@ func load_game(player: Node) -> void:
 	Globals.player_level = player_data.player_level
 	Globals.player_mana = player_data.player_mana
 	Globals.player_exp = player_data.player_exp
-	
-	#player.emit_signal("health_changed", Globals.player_health)
+	if ResourceLoader.exists(PROPS_DATA_FILE_PATH):
+		var props_data: PropsData = ResourceLoader.load(PROPS_DATA_FILE_PATH)
+		if props_data:
+			var boxes = player.get_tree().get_nodes_in_group("box")
+			for box in boxes:
+				if props_data.prop_positions.has(box.name):
+					box.position = props_data.prop_positions[box.name]
 #	
 func load_scene():
 	if not ResourceLoader.exists(LEVEL_DATA_FILE_PATH):

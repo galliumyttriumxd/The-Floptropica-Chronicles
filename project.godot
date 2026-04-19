@@ -91,6 +91,7 @@ enabled=PackedStringArray("res://addons/gdfxr/plugin.cfg")
 pushable=""
 highlight=""
 pressure_plate_activate=""
+box=""
 
 [gui]
 

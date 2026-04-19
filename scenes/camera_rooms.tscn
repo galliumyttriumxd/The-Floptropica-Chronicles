@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://mx6127g1fms"]
+
+[ext_resource type="Script" uid="uid://be2j8qwco8m0f" path="res://scripts/camera_rooms.gd" id="1_bxjb8"]
+
+[node name="CameraRoom" type="Area2D"]
+script = ExtResource("1_bxjb8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

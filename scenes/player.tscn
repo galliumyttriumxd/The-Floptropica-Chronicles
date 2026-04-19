@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://blrtdpjy8cmrn"]
+[gd_scene load_steps=30 format=3 uid="uid://blrtdpjy8cmrn"]
 
 [ext_resource type="Script" uid="uid://bnq5u5my3wv88" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="Shader" uid="uid://bgpd6sb0kisde" path="res://scripts/shadow.gdshader" id="2_4r5pv"]
@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://i06s5k7o4tk2" path="res://assets/player assets/walk_up1.png" id="16_qfm1y"]
 [ext_resource type="Texture2D" uid="uid://b4rgiq5frifx6" path="res://assets/player assets/walk_up2.png" id="17_fulsm"]
 [ext_resource type="Texture2D" uid="uid://csynly2i1fyib" path="res://assets/player assets/walk_side1_alt.png" id="17_i4ail"]
+[ext_resource type="Script" uid="uid://b450a14fjouyu" path="res://scripts/camera_2d.gd" id="19_60mlk"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_60mlk"]
 shader = ExtResource("2_4r5pv")
@@ -286,6 +287,7 @@ offset = Vector2(0, -20)
 zoom = Vector2(1.5, 1.5)
 position_smoothing_enabled = true
 position_smoothing_speed = 3.0
+script = ExtResource("19_60mlk")
 
 [node name="Label" type="Label" parent="."]
 visible = false

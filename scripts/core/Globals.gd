@@ -1,6 +1,7 @@
 extends Node
 
 var player: Node2D
+var camera: Camera2D
 
 signal health_changed 
 signal mana_changed
@@ -39,3 +40,12 @@ var unlocked_clefs := []
 var last_pos : Vector2
 var current_level : String
 var using_ability := false
+
+func change_camera_limits(left: int, right: int, top: int, bottom: int):
+	if camera:
+		camera.limit_left = left
+		camera.limit_right = right
+		camera.limit_top = top
+		camera.limit_bottom = bottom
+	else:
+		print("Flop! Kamera nie je priradená v Globals.")
