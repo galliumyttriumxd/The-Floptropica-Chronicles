@@ -1,5 +1,7 @@
 ﻿id,en,sk
 PAUSED_LABEL,Paused,Pauza
+OVERWRITE_WARNING,Your current save file will be overwritten.,Tvoj aktuálny postup bude prepísaný.
+CONFIRM_NEW_GAME,Are you sure you want to start a new game?,Naozaj chceš začať novú hru?
 NEW_GAME_BTN,New game,Nová hra
 CONTINUE_BTN,Continue,Pokračovať
 SETTINGS_BTN,Settings,Nastavenia
@@ -14,7 +16,8 @@ SPELL_BTN,Spell,Útok
 SPELLBOOK_BTN,Spell Book,Kniha kúziel
 FLEE_BTN,Flee,Útek
 SKIP_BTN,Skip,Preskočiť
-SAVE_DET,* Your goal fills you up with determination.,* Tvoj cieľ ťa napĺňa odhodlaním.
-SAVE_PROG,* Your progress has been saved.,* Tvoj progres bol uložený.
+SAVE_DET_1,* You played a chord that echoed through eternity.,"* Zahrala si akord, ktorý sa ozval celou večnosťou."
+SAVE_DET_2,* The ancestors have noted your song.,Predkovia si tvoju pieseň zapísali.
+SAVE_PROG,* [color=pink]Your progress has been saved[/color].,* Tvoj progres bol uložený.
 TORCH_CORE_POWER,* The magic torch draws power from the core of Floptropica.,* Magická pochodeň čerpá silu z jadra Floptropiky.
-TORCH_RESTORED,"* Your health and mana have been restored.""",* Tvoje zdravie a mana boli obnovené.
+TORCH_RESTORED,* Your [color=pink]HP[/color] and[color=cyan] MANA[/color] have been restored.,* Tvoje [color=pink]HP[/color] a [color=cyan]MANA[/color] boli obnovené.

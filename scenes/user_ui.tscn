@@ -204,6 +204,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Player Stats" type="RichTextLabel" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5

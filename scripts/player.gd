@@ -7,6 +7,7 @@ extends CharacterBody2D
 @onready var shadow: ColorRect = $ColorRect
 @onready var dialogue_box: Control = $"CanvasLayer/User UI/DialogueBox"
 @onready var interact_cooldown: Timer = $"Interact Cooldown"
+@onready var camera_2d: Camera2D = $Camera2D
 
 var last_dir := Vector2.DOWN
 
@@ -15,13 +16,22 @@ var current_interaction: Area2D = null
 
 var encounter_points := 0
 var encounter_points_needed := 300
-@export var enemy_spawn_rate := 0.8
+var encounters_enabled := true
 
 @onready var current_level = get_tree().current_scene.scene_file_path
 
 signal update_spellbook
 
 func _ready() -> void:
+	
+	if current_level == "res://scenes/levels/level_1.tscn":
+		camera_2d.limit_bottom = 100
+		camera_2d.limit_left = -200
+		camera_2d.limit_top = -250
+		
+		encounters_enabled = false
+	else:
+		encounters_enabled = true
 	Globals.player = self
 	
 	self.emit_signal("health_changed", Globals.player_health)
@@ -33,14 +43,16 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var input_vector = Vector2.ZERO
-
+	
 	if Globals.can_move:
 		input_vector = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
 		if input_vector != Vector2.ZERO:
-			encounter_points = encounter_points + 1
-			#print(encounter_points," ", encounter_points_needed)
 			last_dir = input_vector.normalized()
+			if encounters_enabled:
+				encounter_points = encounter_points + 1
+				
+			
 
 		input_vector = input_vector.normalized()
 		velocity = input_vector * movement_speed
@@ -64,7 +76,7 @@ func _physics_process(_delta: float) -> void:
 			collider.push(velocity.normalized())
 
 func _process(delta: float) -> void:
-	print(current_interaction)
+	#print(current_interaction)dw
 	if Input.is_action_just_pressed("interact") and can_interact and current_interaction:
 		if Globals.using_ability:
 			return

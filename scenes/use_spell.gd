@@ -25,34 +25,43 @@ var note_values = [0, 0, 0, 0, 0]
 
 func _ready() -> void:
 	update_all_visuals()
+	highlight_first_note()
 	Globals.unlocked_clefs = ["TREMBLE", "BASS", "TENOR"]
 	SaveManager.load_spells()
+	
 
 func _input(event):
-
 	if can_interact:
-		##lavo pravo
+		## Lavo / Pravo
 		if event.is_action_pressed("move_left"):
-			pos_X = clampi(pos_X - 1, 0, 4)
+			pos_X -= 1
+			if pos_X < 0:
+				pos_X = 4
 			highlight_current_note(pos_X)
 			
 		if event.is_action_pressed("move_right"):
-			pos_X = clampi(pos_X + 1, 0, 4)
+			pos_X += 1
+			if pos_X > 4:
+				pos_X = 0
 			highlight_current_note(pos_X)
-		##hore dole
+
+		## Hore / Dole
+		var max_y = y_positions.size() - 1
+
 		if event.is_action_pressed("move_up"):
-			note_values[pos_X] = clampi(note_values[pos_X] + 1, 0, y_positions.size() - 1)
+			note_values[pos_X] += 1
+			if note_values[pos_X] > max_y:
+				note_values[pos_X] = 0
 			update_note_visual(pos_X)
 
 		if event.is_action_pressed("move_down"):
-			note_values[pos_X] = clampi(note_values[pos_X] - 1, 0, y_positions.size() - 1)
+			note_values[pos_X] -= 1
+			if note_values[pos_X] < 0:
+				note_values[pos_X] = max_y
 			update_note_visual(pos_X)
 			
 		if event.is_action_pressed("ui_accept"):
 			check_for_spell()
-			
-		#if event.is_action_pressed("spellbook"):
-			#change_clef()
 
 func update_note_visual(index):
 	dots[index].position.y = y_positions[note_values[index]]
@@ -64,10 +73,12 @@ func update_all_visuals():
 func highlight_current_note(index: int):
 	for i in range(dots.size()):
 		if i == index:
-			dots[i].modulate = Color(2.5, 2.5, 2.5) 
+			dots[i].modulate = Color(2.5, 2.5, 2.5)
 		else:
 			dots[i].modulate = Color(1, 1, 1)
 
+func highlight_first_note():
+	dots[0].modulate = Color(2.5, 2.5, 2.5)
 
 func _on_button_pressed() -> void:
 	change_clef()
@@ -92,13 +103,10 @@ func check_for_spell():
 			print(spell_notes)
 			
 			if Array(note_values) == Array(spell_notes) and selected_clef == spell[1]:
-				print("Slay! Kuzlo: ", spell[0])
-				
-				
+
 				can_interact = false
 				
 				for i in range(5):
-					print(note_values)
 					play_note_audio(note_values[i])
 					highlight_current_note(i)
 					await get_tree().create_timer(0.5).timeout
@@ -107,7 +115,6 @@ func check_for_spell():
 				spell_completed.emit(spell[0], spell[3], spell[2])
 				
 				return
-
 
 func play_note_audio(note_index: int):
 	var asp = AudioStreamPlayer.new()

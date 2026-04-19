@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b7d1m7ojltf5k"]
 
-[ext_resource type="Texture2D" uid="uid://td0514ke1eea" path="res://assets/props/kamen.png" id="1_3c7yy"]
+[ext_resource type="Texture2D" uid="uid://td0514ke1eea" path="res://assets/props/stones/kamen.png" id="1_3c7yy"]
 
 [node name="StoneProp" type="StaticBody2D"]
 y_sort_enabled = true

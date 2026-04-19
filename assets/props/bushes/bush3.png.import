@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://td0514ke1eea"
-path="res://.godot/imported/kamen.png-0cfb5f7fd0022a7876eb4d9973566fee.ctex"
+uid="uid://cimyboa7ex0fg"
+path="res://.godot/imported/bush3.png-d163d6a89b0fd6888b7b4345b913a446.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/props/kamen.png"
-dest_files=["res://.godot/imported/kamen.png-0cfb5f7fd0022a7876eb4d9973566fee.ctex"]
+source_file="res://assets/props/bushes/bush3.png"
+dest_files=["res://.godot/imported/bush3.png-d163d6a89b0fd6888b7b4345b913a446.ctex"]
 
 [params]
 

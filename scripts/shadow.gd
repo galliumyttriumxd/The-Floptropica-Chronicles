@@ -1,21 +1,14 @@
 extends ColorRect
 
-@export var shadow_size: Vector2 = Vector2(20, 10) :
-	set(value):
-		shadow_size = value
-		custom_minimum_size = value
-		# This centers the shadow based on its size
-		pivot_offset = value / 2.0
-		position = -pivot_offset 
-
-@export var shadow_opacity: float = 0.4 :
-	set(value):
-		shadow_opacity = value
-		if material:
-			material.set_shader_parameter("opacity", value)
+@onready var gpu_particles_2d: GPUParticles2D = $"../GPUParticles2D"
+@onready var gpu_particles_2d_2: GPUParticles2D = $"../GPUParticles2D2"
+@export var active_particles := true
 
 func _ready():
-	# Initialize settings
-	custom_minimum_size = shadow_size
-	pivot_offset = shadow_size / 2.0
-	position = -pivot_offset
+	if !active_particles:
+		disable_particles()
+
+
+func disable_particles():
+	gpu_particles_2d.disabled = true
+	gpu_particles_2d_2.disabled = true

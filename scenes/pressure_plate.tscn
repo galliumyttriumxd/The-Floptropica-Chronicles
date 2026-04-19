@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://lu6kwjdj6g57"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8vubt"]
+radius = 6.0
+
+[node name="PressurePlate" type="Area2D" groups=["pressure_plate"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5708
+shape = SubResource("CapsuleShape2D_8vubt")

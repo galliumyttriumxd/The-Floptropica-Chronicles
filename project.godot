@@ -90,6 +90,7 @@ enabled=PackedStringArray("res://addons/gdfxr/plugin.cfg")
 
 pushable=""
 highlight=""
+pressure_plate=""
 
 [gui]
 
@@ -186,7 +187,7 @@ esc={
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://translation_UI.en.translation", "res://translation_UI.sk.translation", "res://translation_ENEMIES.en.translation", "res://translation_ENEMIES.sk.translation")
+locale/translations=PackedStringArray("res://translation_UI.en.translation", "res://translation_UI.sk.translation", "res://translation_ENEMIES.en.translation", "res://translation_ENEMIES.sk.translation", "res://translation_SIGNS.en.translation", "res://translation_SIGNS.sk.translation")
 locale/test="en"
 
 [layer_names]

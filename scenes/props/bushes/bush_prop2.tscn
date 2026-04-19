@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3 uid="uid://d3142ywlhd6ge"]
+
+[ext_resource type="Texture2D" uid="uid://cyun4qwysmufn" path="res://assets/props/bushes/bush2.png" id="1_x1ib8"]
+
+[node name="BushProp2" type="StaticBody2D"]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+texture_filter = 1
+position = Vector2(0, 2)
+texture = ExtResource("1_x1ib8")
+offset = Vector2(0, -5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(-0.0200012, -3.8)
+polygon = PackedVector2Array(11.02, 3.8, 9.02, 6.8, -7.98, 6.8, -9.98, 3.8)

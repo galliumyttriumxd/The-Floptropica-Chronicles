@@ -3,7 +3,8 @@ extends Node2D
 
 func interact(player, dialogue_box):
 	dialogue_box.dialogue_lines = [
-		tr("SAVE_DET"), 
+		tr("SAVE_DET_1"),
+		tr("SAVE_DET_2"),
 		tr("SAVE_PROG")
 	]
 	dialogue_box.show_text()

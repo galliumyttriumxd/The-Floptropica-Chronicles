@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=11 format=3 uid="uid://dww82j87mfkat"]
+[gd_resource type="Theme" load_steps=13 format=3 uid="uid://dww82j87mfkat"]
 
 [ext_resource type="Texture2D" uid="uid://cc16sgor5of61" path="res://assets/UI/button.png" id="1_ihngy"]
 [ext_resource type="Texture2D" uid="uid://cwf5oa5jpqmw1" path="res://assets/UI/button2.png" id="1_jnd74"]
@@ -53,6 +53,21 @@ border_width_right = 1
 border_width_bottom = 1
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uvwpq"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1l7gl"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ihngy"]
 bg_color = Color(0.713158, 0.522929, 0.730296, 1)
 
@@ -64,4 +79,6 @@ Button/styles/hover = SubResource("StyleBoxTexture_uvwpq")
 Button/styles/normal = SubResource("StyleBoxTexture_hb58h")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_jnd74")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_kspi0")
+Panel/styles/panel = SubResource("StyleBoxFlat_uvwpq")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_1l7gl")
 VSlider/styles/grabber_area = SubResource("StyleBoxFlat_ihngy")

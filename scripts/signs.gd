@@ -12,7 +12,12 @@ func _ready() -> void:
 	animated_sprite_effect.frame = frame
 	
 func interact(player, dialogue_box):
-	dialogue_box.dialogue_lines = dialogue
+	var translated_dialogue: Array[String] = []
+	
+	for line in dialogue:
+		translated_dialogue.append(tr(line))
+	
+	dialogue_box.dialogue_lines = translated_dialogue
 	dialogue_box.show_text()
 	
 func _on_ability_started():

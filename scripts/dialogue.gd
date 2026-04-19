@@ -1,5 +1,5 @@
 extends Control
-@onready var pozadie: Panel = $ColorRect
+@onready var pozadie: Panel = $Panel
 
 @onready var label: RichTextLabel = $RichTextLabel
 @onready var timer: Timer = $Timer

@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://c58x7vcx2e22k"]
+
+[ext_resource type="Texture2D" uid="uid://5fndhny2n6w7" path="res://assets/props/stones/rock2.png" id="1_53hi1"]
+
+[node name="StoneProp3" type="StaticBody2D"]
+y_sort_enabled = true
+collision_layer = 2
+collision_mask = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+y_sort_enabled = true
+texture_filter = 1
+texture = ExtResource("1_53hi1")
+offset = Vector2(0, -5)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+position = Vector2(0, -3)
+polygon = PackedVector2Array(13, 3, 15, 6, 12, 11, -11, 10, -14, 7, -14, 3)

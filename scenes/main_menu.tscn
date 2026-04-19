@@ -44,7 +44,7 @@ offset_bottom = 130.0
 grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 55
 bbcode_enabled = true
-text = "[wave amp=50][rainbow freq=0.2 sat=0.5]The Floptropica Chronicles[/rainbow][/wave]"
+text = "[wave amp=25][rainbow freq=0.2 sat=0.5]The Floptropica Chronicles[/rainbow][/wave]"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -133,9 +133,11 @@ offset_right = 130.0
 offset_bottom = 51.5
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("5_oa1go")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
 layout_mode = 2
+theme = ExtResource("5_oa1go")
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
@@ -143,12 +145,17 @@ theme_override_constants/margin_bottom = 10
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
 layout_mode = 2
+theme = ExtResource("5_oa1go")
 theme_override_constants/separation = 9
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-text = "Are you sure you want to start a new game?
-Your current save file will be overwritten"
+text = "CONFIRM_NEW_GAME"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "OVERWRITE_WARNING"
 horizontal_alignment = 1
 
 [node name="Proceed" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]

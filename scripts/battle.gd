@@ -57,12 +57,11 @@ func _on_dialogue_finished():
 	buttons.get_child(0).grab_focus()
 
 func attack_done(damage):
-	print(damage)
-	
+
 	health = health - damage
 	if health <= 0:
 		return true
-	ui.open_spell_selection()
+	
 
 	dialogue_box.dialogue_lines = enemy.damage_dialogue()
 	dialogue_box.show_text()
@@ -71,7 +70,6 @@ func attack_done(damage):
 	animation_player.play("damage")
 	await dialogue_box.dialogue_finished
 	enemy.idle_anim()
-	#enemy_attack()
 	dialogue_box.dialogue_lines = ["Damage:" + str(damage)]
 	dialogue_box.show_text()
 	await dialogue_box.dialogue_finished
@@ -81,7 +79,6 @@ func attack_done(damage):
 	
 func enemy_attack():
 	var attack = enemy.attacks()
-	buttons.visible = false
 	
 	dialogue_box.dialogue_lines = attack.text
 	dialogue_box.show_text()
@@ -122,21 +119,16 @@ func _on_info_pressed() -> void:
 	dialogue_box.show_text()
 
 
-func _on_spell_book_pressed() -> void:
-	ui.open_spell_selection()
-
 func _on_spell_finished(type, mana, value):
-	print("Kúzlo ", type, " s hodnotou ", value, " bolo úspešne zoslané! Slay.")
-	
-	if Globals.player_mana < mana:
+	ui.open_spell_selection()
+	if (Globals.player_mana-mana) < 0:
 		dialogue_box.dialogue_lines = ["Not enough mana, queen!", "You need " + str(mana) + " [color=cyan]MANA[/color] for this."]
 		dialogue_box.show_text()
-		# We don't call enemy_attack() here so the player can try a different move
-		return
-	
-	if type == "DEFENSE":
-		ui.open_spell_selection()
 		
+		return
+	else:
+		Globals.player_mana -= mana
+	if type == "DEFENSE":
 		Globals.player_defense = Globals.player_defense + value
 		dialogue_box.dialogue_lines = ["Your defence stat is buffed!", "+" + str(value) + " [color=cyan]DEF"]
 		dialogue_box.show_text()
@@ -144,7 +136,7 @@ func _on_spell_finished(type, mana, value):
 		
 		enemy_attack()
 	elif type == "HEAL":
-		ui.open_spell_selection()
+		
 		
 		Globals.player_health = min(Globals.player_health + value, Globals.player_max_health)
 		dialogue_box.dialogue_lines = ["You have healed yourself.", "+" + str(value) + " [color=pink]HP"]
@@ -167,8 +159,6 @@ func _on_skip_pressed() -> void:
 	enemy_attack()
 
 func handle_victory():
-	
-	ui.open_spell_selection()
 	
 	var exp_gain = randi_range(20, 50)
 	Globals.player_exp += exp_gain
