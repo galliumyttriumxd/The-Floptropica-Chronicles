@@ -16,8 +16,15 @@ SPELL_BTN,Spell,Útok
 SPELLBOOK_BTN,Spell Book,Kniha kúziel
 FLEE_BTN,Flee,Útek
 SKIP_BTN,Skip,Preskočiť
+SPELL_TYPE_ATK,[shake rate=10.0 level=1][color=red]Attack Spells[/color],[shake rate=10.0 level=1][color=red]Útočné Kúzla[/color]
+SPELL_TYPE_DEF,[wave][color=darkblue]Defense Spells[/color],[wave][color=darkblue]Obranné Kúzla[/color]
+SPELL_TYPE_HEAL,[rainbow freq=0.1 sat=0.5 val=1.0][wave amp=20.0 freq=2.0]Healing Spells,[rainbow freq=0.1 sat=0.5 val=1.0][wave amp=20.0 freq=2.0]Liečivé Kúzla
 SAVE_DET_1,* You played a chord that echoed through eternity.,"* Zahrala si akord, ktorý sa ozval celou večnosťou."
 SAVE_DET_2,* The ancestors have noted your song.,Predkovia si tvoju pieseň zapísali.
 SAVE_PROG,* [color=pink]Your progress has been saved[/color].,* Tvoj progres bol uložený.
 TORCH_CORE_POWER,* The magic torch draws power from the core of Floptropica.,* Magická pochodeň čerpá silu z jadra Floptropiky.
 TORCH_RESTORED,* Your [color=pink]HP[/color] and[color=cyan] MANA[/color] have been restored.,* Tvoje [color=pink]HP[/color] a [color=cyan]MANA[/color] boli obnovené.
+SPELL_UNL_HEAL,* You have acquired a new [color=pink]HEALING[/color] spell!,* Získal si nové [color=pink]LIEČIVÉ[/color] kúzlo!
+SPELL_UNL_DEFENSE,* You have acquired a new [color=pink]DEFENCE[/color] spell!,Získala si nové [color=pink]OBRANNÉ[/color] kúzlo!
+SPELL_UNL_ATTACK,* You have acquired a new [color=pink]ATTACK[/color] spell!,* Získal si nové [color=pink]ÚTOČNÉ[/color] kúzlo!
+SPELL_DESC,* The echo of the melody has been saved to your spellbook.,* Ozvena melódie bola uložená do tvojej knihy kúziel.

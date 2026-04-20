@@ -14,9 +14,9 @@ func push(direction: Vector2):
 	
 func _on_ability_started():
 	animation_player.play("aura_on")
-	print("aura on")
+	
 	
 func _on_ability_ended():
 	animation_player.play("aura_off")
-	print("aura off")
+
 	

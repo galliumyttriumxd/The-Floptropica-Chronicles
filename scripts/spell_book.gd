@@ -13,12 +13,7 @@ var clef_images = {
 
 func _ready() -> void:
 	SaveManager.load_spells()
-	if Globals.player:
-		Globals.player.update_spellbook.connect(_on_update_book_visuals)
-	else:
-		await get_tree().process_frame 
-		if Globals.player:
-			Globals.player.update_spellbook.connect(_on_update_book_visuals)
+	Globals.spell_unlocked.connect(_on_update_book_visuals)
 	update_book_visuals()
 
 func _on_update_book_visuals():

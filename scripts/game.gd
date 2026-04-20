@@ -23,19 +23,3 @@ func _check_puzzle_status(_status_from_plate):
 
 func puzzle_solved():
 	print("SLAY! Všetky platne sú stlačené!")
-#
-#func _on_area_2d_body_entered(body: CharacterBody2D) -> void:
-	#Globals.change_camera_limits(-200, 100000, -250, 100)
-	#
-#
-#func _on_area_2d_body_exited(body: CharacterBody2D) -> void:
-	#Globals.change_camera_limits(752, 1000000, -1000000, -250)
-#
-#
-#func _on_area_2_body_entered(body: Node2D) -> void: # 1st save point area
-	#Globals.change_camera_limits(200, 752, -680, -453)
-#
-#
-#func _on_area_2_body_exited(body: Node2D) -> void:
-	#print("hello")
-	#Globals.change_camera_limits(752, 1000000, -1000000, -250)

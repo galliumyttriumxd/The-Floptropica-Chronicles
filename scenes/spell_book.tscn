@@ -48,7 +48,7 @@ offset_right = 192.181
 offset_bottom = 27.835
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "[shake rate=10.0 level=1][color=red]Attack Spells[/color]"
+text = "SPELL_TYPE_ATK"
 autowrap_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="Attack Spells"]
@@ -95,7 +95,7 @@ offset_right = 192.181
 offset_bottom = 27.835
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "[wave][color=darkblue]Defense Spells[/color]"
+text = "SPELL_TYPE_DEF"
 autowrap_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="Defense Spells"]
@@ -144,7 +144,7 @@ offset_right = 192.181
 offset_bottom = 27.835
 theme_override_font_sizes/normal_font_size = 32
 bbcode_enabled = true
-text = "[rainbow freq=0.1 sat=0.5 val=1.0][wave amp=20.0 freq=2.0]Heal Spells"
+text = "SPELL_TYPE_HEAL"
 autowrap_mode = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="Heal Spells"]

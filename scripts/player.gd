@@ -20,7 +20,6 @@ var encounters_enabled := true
 
 @onready var current_level = get_tree().current_scene.scene_file_path
 
-signal update_spellbook
 
 func _ready() -> void:
 	
@@ -78,29 +77,28 @@ func _physics_process(_delta: float) -> void:
 			collider.push(velocity.normalized())
 
 func _process(delta: float) -> void:
-	#print(current_interaction)dw
+	#print(current_interaction, can_interact)
 	if Input.is_action_just_pressed("interact") and can_interact and current_interaction:
-		if Globals.using_ability:
-			return
-			
-		can_interact = false
 		
-		# Try to talk to the object directly, or its parent
-		var target = current_interaction.get_parent() 
+		var target = current_interaction.get_parent()
+		
+		if Globals.using_ability:
+			if current_interaction.has_method("collect_spell"):
+				current_interaction.collect_spell(dialogue_box)
+			return
+		
+		can_interact = false
 		
 		if target.has_method("interact"):
 			target.interact(self, dialogue_box)
 		elif current_interaction.has_method("interact"):
 			current_interaction.interact(self, dialogue_box)
-		#await dialogue_box.dialogue_finished
-		#can_interact = true # Teraz už môžeš znova interagovať bez toho, aby si odišla!
-	#if Input.is_action_just_pressed("debug_continue_scene"):
-		#Transition.change_scene("res://scenes/levels/level_2.tscn")
-
-	if Input.is_action_just_pressed("debug add spell"):
-		var spell = generate_spell()
-		Globals.unlocked_spells.append(spell)
-		update_spellbook.emit()
+		else:
+			print("DEBUG: Cannot Interact with this object!")
+			can_interact = true
+	
+	if Input.is_action_just_pressed("interact"):
+		pass
 	
 	if encounter_points > encounter_points_needed:
 
@@ -168,22 +166,3 @@ func _on_dialogue_finished():
 
 func _on_interact_cooldown_timeout() -> void:
 	can_interact = true
-
-func generate_spell() -> Array:
-	
-	var categories = ["ATTACK", "DEFENSE", "HEAL"]
-	var types = ["TREMBLE", "BASS", "TENOR"]
-
-	var list = [
-		categories[randi() % categories.size()],
-		types[randi() % types.size()],
-		randi_range(5, 15),
-		randi_range(5, 15),
-		randi_range(0, 4),
-		randi_range(0, 4),
-		randi_range(0, 4),
-		randi_range(0, 4),
-		randi_range(0, 4)
-	]
-	
-	return list

@@ -21,6 +21,8 @@ func new_game():
 	
 	level_data.saved_level = "res://scenes/levels/level_1.tscn"
 	props_data.prop_positions = {}
+	props_data.used_torches = {}
+	
 	ResourceSaver.save(props_data, PROPS_DATA_FILE_PATH)
 	ResourceSaver.save(player_data, PLAYER_DATA_FILE_PATH)
 	ResourceSaver.save(level_data, LEVEL_DATA_FILE_PATH)
@@ -46,6 +48,10 @@ func save_game(player: Node):
 	var boxes = player.get_tree().get_nodes_in_group("box")
 	for box in boxes:
 		props_data.prop_positions[box.name] = box.position
+	
+	var torches = player.get_tree().get_nodes_in_group("torches")
+	for torch in torches:
+		props_data.used_torches[torch.name] = torch.is_used
 		
 	ResourceSaver.save(props_data, PROPS_DATA_FILE_PATH)
 	ResourceSaver.save(player_data, PLAYER_DATA_FILE_PATH)
@@ -85,13 +91,20 @@ func load_game(player: Node) -> void:
 	Globals.player_level = player_data.player_level
 	Globals.player_mana = player_data.player_mana
 	Globals.player_exp = player_data.player_exp
-	if ResourceLoader.exists(PROPS_DATA_FILE_PATH):
-		var props_data: PropsData = ResourceLoader.load(PROPS_DATA_FILE_PATH)
-		if props_data:
-			var boxes = player.get_tree().get_nodes_in_group("box")
-			for box in boxes:
-				if props_data.prop_positions.has(box.name):
-					box.position = props_data.prop_positions[box.name]
+	
+	var props_data: PropsData = ResourceLoader.load(PROPS_DATA_FILE_PATH)
+	if props_data:
+		var boxes = player.get_tree().get_nodes_in_group("box")
+		for box in boxes:
+			if props_data.prop_positions.has(box.name):
+				box.position = props_data.prop_positions[box.name]
+	
+	var torches = player.get_tree().get_nodes_in_group("torches")
+	for torch in torches:
+		if props_data.used_torches.has(torch.name):
+			torch.is_used = props_data.used_torches[torch.name]
+			if torch.is_used:
+				torch.sequence_ui.hide()
 #	
 func load_scene():
 	if not ResourceLoader.exists(LEVEL_DATA_FILE_PATH):

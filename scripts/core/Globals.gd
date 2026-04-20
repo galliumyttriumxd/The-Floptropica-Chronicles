@@ -7,6 +7,7 @@ signal health_changed
 signal mana_changed
 signal defence_changed
 signal max_health_changed
+signal spell_unlocked
 
 var player_level := 1
 var player_exp := 0
@@ -39,7 +40,9 @@ var unlocked_spells := []
 var unlocked_clefs := []
 var last_pos : Vector2
 var current_level : String
+
 var using_ability := false
+var force_ability := false
 
 func change_camera_limits(left: int, right: int, top: int, bottom: int):
 	if camera:

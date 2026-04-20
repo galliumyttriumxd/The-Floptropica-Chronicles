@@ -92,6 +92,7 @@ pushable=""
 highlight=""
 pressure_plate_activate=""
 box=""
+torches=""
 
 [gui]
 

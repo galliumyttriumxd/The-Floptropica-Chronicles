@@ -51,20 +51,10 @@ func _on_pause_button_pressed() -> void:
 func _input(event):
 	
 	if event.is_action_pressed("ability") and get_tree().paused == false:
-		
-		vision_enabled = true
-		Globals.using_ability = true
-		animation_player.play("vision_on")
-		Engine.time_scale = slowdown_scale
-		get_tree().call_group("highlight", "_on_ability_started")
+		start_vision()
 
-	if event.is_action_released("ability") and get_tree().paused == false:
-		
-		vision_enabled = false
-		Globals.using_ability = false
-		animation_player.play("vision_off")
-		Engine.time_scale = 1.0
-		get_tree().call_group("highlight", "_on_ability_ended")
+	if event.is_action_released("ability") and !Globals.force_ability:
+		stop_vision()
 		
 	if event.is_action_pressed("spellbook") and get_tree().paused == false and note_strip_open == false:
 		open_spellbook()
@@ -79,6 +69,22 @@ func _input(event):
 	if event.is_action_released("view player stats"):
 		player_stats.visible = false
 	
+
+func start_vision():
+	if vision_enabled: return # Aby sme to nespúšťali stále dokola
+	vision_enabled = true
+	Globals.using_ability = true
+	animation_player.play("vision_on")
+	Engine.time_scale = slowdown_scale
+	get_tree().call_group("highlight", "_on_ability_started")
+
+func stop_vision():
+	if !vision_enabled: return
+	vision_enabled = false
+	Globals.using_ability = false
+	animation_player.play("vision_off")
+	Engine.time_scale = 1.0
+	get_tree().call_group("highlight", "_on_ability_ended")
 
 func open_spellbook():
 	if spellbook_open == false:
@@ -104,13 +110,13 @@ func open_spell_selection():
 		Globals.can_move = true
 
 func _process(delta):
-	var target = 0.0
-	
-	if vision_enabled:
-		target = 1.0
-	
+	# FORCE ABILITY LOGIC
+	if Globals.force_ability and !vision_enabled:
+		start_vision()
+	elif !Globals.force_ability and vision_enabled and !Input.is_action_pressed("ability"):
+
+		stop_vision()
+
+	var target = 1.0 if vision_enabled else 0.0
 	effect_strength = lerp(effect_strength, target, 5 * delta)
-	
 	color_rect.material.set_shader_parameter("effect_strength", effect_strength)
-		
-		

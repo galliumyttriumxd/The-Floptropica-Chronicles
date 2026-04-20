@@ -1,0 +1,136 @@
+[gd_scene load_steps=11 format=3 uid="uid://b8un7mwd3lmhd"]
+
+[ext_resource type="Texture2D" uid="uid://huwidupjc2y0" path="res://assets/props/tree (3).png" id="1_54uie"]
+[ext_resource type="Texture2D" uid="uid://ccps3fa3rk1jw" path="res://assets/props/bushes/bush1.png" id="2_ihlrp"]
+[ext_resource type="Texture2D" uid="uid://cyun4qwysmufn" path="res://assets/props/bushes/bush2.png" id="3_lcbus"]
+[ext_resource type="Texture2D" uid="uid://cimyboa7ex0fg" path="res://assets/props/bushes/bush3.png" id="4_4e5ui"]
+[ext_resource type="Texture2D" uid="uid://vvqm8uch3o3t" path="res://assets/props/bushes/bush4.png" id="5_1vq2p"]
+[ext_resource type="Texture2D" uid="uid://td0514ke1eea" path="res://assets/props/stones/kamen.png" id="6_1vq2p"]
+[ext_resource type="Texture2D" uid="uid://ddrovojfd6p62" path="res://assets/props/stones/rock1.png" id="7_4k3jq"]
+[ext_resource type="Texture2D" uid="uid://5fndhny2n6w7" path="res://assets/props/stones/rock2.png" id="8_vx0jg"]
+[ext_resource type="Texture2D" uid="uid://dc3018tbt0i2o" path="res://assets/props/stones/rock3.png" id="9_4k3jq"]
+[ext_resource type="Texture2D" uid="uid://cpnk8obkuwrc4" path="res://assets/props/stones/rock4.png" id="10_vx0jg"]
+
+[node name="Deep Forest Block" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Tree" type="Sprite2D" parent="."]
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree2" type="Sprite2D" parent="."]
+position = Vector2(35, 11)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree3" type="Sprite2D" parent="."]
+position = Vector2(60, -19)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree4" type="Sprite2D" parent="."]
+position = Vector2(-18, -29)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree5" type="Sprite2D" parent="."]
+position = Vector2(-70, -16)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree6" type="Sprite2D" parent="."]
+position = Vector2(-46, 7)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree7" type="Sprite2D" parent="."]
+position = Vector2(50, -42)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree9" type="Sprite2D" parent="."]
+position = Vector2(96, 6)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree8" type="Sprite2D" parent="."]
+position = Vector2(-76, -40)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Tree10" type="Sprite2D" parent="."]
+position = Vector2(-95, 4)
+texture = ExtResource("1_54uie")
+offset = Vector2(0, -55)
+
+[node name="Bush1" type="Sprite2D" parent="."]
+position = Vector2(-75, -7)
+texture = ExtResource("2_ihlrp")
+offset = Vector2(0, -5)
+
+[node name="Bush2" type="Sprite2D" parent="."]
+position = Vector2(87, 12)
+texture = ExtResource("2_ihlrp")
+offset = Vector2(0, -5)
+
+[node name="Bush3" type="Sprite2D" parent="."]
+position = Vector2(-12, 6)
+texture = ExtResource("3_lcbus")
+offset = Vector2(0, -3)
+
+[node name="Bush4" type="Sprite2D" parent="."]
+position = Vector2(-116, -12)
+texture = ExtResource("3_lcbus")
+offset = Vector2(0, -3)
+
+[node name="Bush5" type="Sprite2D" parent="."]
+position = Vector2(12, -29)
+texture = ExtResource("4_4e5ui")
+offset = Vector2(0, -5)
+
+[node name="Bush6" type="Sprite2D" parent="."]
+position = Vector2(40, -26)
+texture = ExtResource("5_1vq2p")
+offset = Vector2(0, -10)
+
+[node name="Bush7" type="Sprite2D" parent="."]
+position = Vector2(-54, -34)
+texture = ExtResource("5_1vq2p")
+offset = Vector2(0, -10)
+
+[node name="Kamen" type="Sprite2D" parent="."]
+position = Vector2(64, -26)
+texture = ExtResource("6_1vq2p")
+offset = Vector2(0, -4)
+
+[node name="Kamen2" type="Sprite2D" parent="."]
+position = Vector2(-88, -12)
+texture = ExtResource("6_1vq2p")
+offset = Vector2(0, -4)
+
+[node name="Rock1" type="Sprite2D" parent="."]
+position = Vector2(-31, -33)
+texture = ExtResource("7_4k3jq")
+offset = Vector2(0, -4)
+
+[node name="Rock2" type="Sprite2D" parent="."]
+position = Vector2(40, 3)
+texture = ExtResource("7_4k3jq")
+offset = Vector2(0, -4)
+
+[node name="Rock3" type="Sprite2D" parent="."]
+position = Vector2(15, -15)
+texture = ExtResource("8_vx0jg")
+offset = Vector2(0, -4)
+
+[node name="Rock4" type="Sprite2D" parent="."]
+position = Vector2(70, 9)
+texture = ExtResource("9_4k3jq")
+
+[node name="Rock5" type="Sprite2D" parent="."]
+position = Vector2(-44, -8)
+texture = ExtResource("9_4k3jq")
+
+[node name="Rock6" type="Sprite2D" parent="."]
+position = Vector2(75, -11)
+texture = ExtResource("10_vx0jg")

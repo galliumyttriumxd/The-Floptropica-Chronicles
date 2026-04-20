@@ -1,8 +1,242 @@
-[gd_scene load_steps=7 format=3 uid="uid://c7tplflwhvuy"]
+[gd_scene load_steps=17 format=3 uid="uid://c7tplflwhvuy"]
 
 [ext_resource type="Script" uid="uid://ccby65dvpohio" path="res://scripts/torch.gd" id="1_o2tjn"]
 [ext_resource type="Texture2D" uid="uid://ct7blc4u5yeol" path="res://assets/props/torch1.png" id="2_r3k50"]
 [ext_resource type="Texture2D" uid="uid://dmhd2p0h0856d" path="res://assets/props/torch2.png" id="3_ndh0a"]
+[ext_resource type="Script" uid="uid://ce7q4vjyokanf" path="res://scripts/torch_sequence.gd" id="4_gybtl"]
+[ext_resource type="Texture2D" uid="uid://c6mmdmlw3ydeg" path="res://assets/UI/huslovy.png" id="5_21l5o"]
+[ext_resource type="Texture2D" uid="uid://bp20t41u42ixq" path="res://assets/UI/sequence2.png" id="6_gybtl"]
+[ext_resource type="Texture2D" uid="uid://dmsqcbk4746g" path="res://assets/UI/note2.png" id="7_gybtl"]
+
+[sub_resource type="Animation" id="Animation_gybtl"]
+resource_name = "aura_on"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sequence:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0.588235)]
+}
+
+[sub_resource type="Animation" id="Animation_21l5o"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sequence:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sequence:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sequence:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-66, -93)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sequence:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_wjrvc"]
+resource_name = "aura_off"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sequence:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.588235), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_etrdt"]
+resource_name = "collect_spell_2"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sequence:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(0.277393, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.175, 1.175)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sequence:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.588235), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sequence:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.277393, 1),
+"update": 0,
+"values": [Vector2(-66, -93), Vector2(-82.06, -90.645)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sequence:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.277393, 1),
+"update": 0,
+"values": [0.0, -0.113446]
+}
+
+[sub_resource type="Animation" id="Animation_2bkw1"]
+resource_name = "collect_spell_1"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sequence:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.966667),
+"transitions": PackedFloat32Array(0.277393, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.175, 1.175)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sequence:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.588235), Color(1, 1, 1, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sequence:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.277393, 1),
+"update": 0,
+"values": [Vector2(-66, -93), Vector2(-73, -105.3)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sequence:rotation")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.277393, 1),
+"update": 0,
+"values": [0.0, 0.113446]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_21l5o"]
+_data = {
+&"RESET": SubResource("Animation_21l5o"),
+&"aura_off": SubResource("Animation_wjrvc"),
+&"aura_on": SubResource("Animation_gybtl"),
+&"collect_spell_1": SubResource("Animation_2bkw1"),
+&"collect_spell_2": SubResource("Animation_etrdt")
+}
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_d4v33"]
 animations = [{
@@ -24,16 +258,29 @@ radius = 30.1496
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xvfwu"]
 size = Vector2(7, 4)
 
-[node name="Torch" type="Area2D"]
+[node name="Torch" type="Area2D" groups=["highlight", "torches"]]
 y_sort_enabled = true
 collision_layer = 3
 collision_mask = 7
 script = ExtResource("1_o2tjn")
 
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_21l5o")
+}
+
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_d4v33")
 autoplay = "default"
 frame_progress = 0.405911
+offset = Vector2(0, -19)
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+self_modulate = Color(0, 0.837892, 0.751252, 1)
+sprite_frames = SubResource("SpriteFrames_d4v33")
+autoplay = "default"
+frame_progress = 0.193035
 offset = Vector2(0, -19)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
@@ -45,3 +292,101 @@ shape = SubResource("CircleShape2D_mk2f7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(0.5, 2)
 shape = SubResource("RectangleShape2D_xvfwu")
+
+[node name="Sequence" type="VBoxContainer" parent="."]
+modulate = Color(1, 1, 1, 0)
+z_index = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -66.0
+offset_top = -93.0
+offset_right = 73.0
+offset_bottom = -33.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+script = ExtResource("4_gybtl")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Sequence"]
+layout_mode = 2
+
+[node name="ClefIcon" type="TextureRect" parent="Sequence/HBoxContainer"]
+custom_minimum_size = Vector2(15, 60)
+layout_mode = 2
+texture = ExtResource("5_21l5o")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Sequence/HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+texture = ExtResource("6_gybtl")
+stretch_mode = 5
+
+[node name="NoteSlot1" type="Control" parent="Sequence/HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="Sequence/HBoxContainer/NoteSlot1"]
+layout_mode = 0
+offset_left = -99.0
+offset_top = 35.0
+offset_right = -85.0
+offset_bottom = 45.0
+texture = ExtResource("7_gybtl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot2" type="Control" parent="Sequence/HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="Sequence/HBoxContainer/NoteSlot2"]
+layout_mode = 0
+offset_left = -84.0
+offset_top = 30.0
+offset_right = -70.0
+offset_bottom = 40.0
+texture = ExtResource("7_gybtl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot3" type="Control" parent="Sequence/HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="Sequence/HBoxContainer/NoteSlot3"]
+layout_mode = 0
+offset_left = -69.0
+offset_top = 25.0
+offset_right = -55.0
+offset_bottom = 35.0
+texture = ExtResource("7_gybtl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot4" type="Control" parent="Sequence/HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="Sequence/HBoxContainer/NoteSlot4"]
+layout_mode = 0
+offset_left = -55.0
+offset_top = 20.0
+offset_right = -41.0
+offset_bottom = 30.0
+texture = ExtResource("7_gybtl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="NoteSlot5" type="Control" parent="Sequence/HBoxContainer"]
+layout_mode = 2
+
+[node name="Dot" type="TextureRect" parent="Sequence/HBoxContainer/NoteSlot5"]
+layout_mode = 0
+offset_left = -43.0
+offset_top = 15.0
+offset_right = -28.0
+offset_bottom = 25.0
+texture = ExtResource("7_gybtl")
+expand_mode = 3
+stretch_mode = 5
