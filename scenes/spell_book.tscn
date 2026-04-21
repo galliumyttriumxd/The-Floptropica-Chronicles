@@ -1,7 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://d1nx8c3kkci4"]
+[gd_scene load_steps=5 format=3 uid="uid://d1nx8c3kkci4"]
 
 [ext_resource type="Script" uid="uid://gbgeihueds03" path="res://scripts/spell_book.gd" id="1_21scg"]
 [ext_resource type="Texture2D" uid="uid://d1i6gyyxxi5v8" path="res://assets/UI/spellbook.png" id="1_vk067"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_21scg"]
+device = -1
+keycode = 72
+unicode = 72
+
+[sub_resource type="Shortcut" id="Shortcut_a2ots"]
+events = [SubResource("InputEventKey_21scg")]
 
 [node name="SpellBook" type="Control"]
 layout_mode = 3
@@ -177,6 +185,7 @@ offset_top = 94.0
 offset_right = 83.0
 offset_bottom = 116.0
 toggle_mode = true
+shortcut = SubResource("Shortcut_a2ots")
 text = "Healing"
 
 [connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

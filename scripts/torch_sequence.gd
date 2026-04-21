@@ -15,8 +15,13 @@ var clef_images = {
 	"TENOR": preload("res://assets/UI/tretie2.png")
 }
 
-func generate_spell() -> Array:
-	var categories = ["ATTACK", "DEFENSE", "HEAL"]
+func generate_spell(force_cat = null) -> Array:
+	var categories: Array
+	if force_cat != null:
+		categories = [force_cat]
+	else:
+		categories = ["ATTACK", "DEFENSE", "HEAL"]
+		
 	var types = ["TREMBLE", "BASS", "TENOR"]
 
 	var list = [

@@ -1,6 +1,9 @@
 extends Node2D
 
 @onready var player = get_tree().get_first_node_in_group("player")
+@onready var dialogue_box = get_tree().get_first_node_in_group("dialogue_box")
+
+var unlocked :=false
 
 func _ready():
 	var all_plates = get_tree().get_nodes_in_group("plates")
@@ -18,8 +21,13 @@ func _check_puzzle_status(_status_from_plate):
 	
 	print("Aktívne platne: ", active_count, "/", all_plates.size())
 	
-	if active_count == all_plates.size():
-		puzzle_solved()
+	
+	
+	if active_count == all_plates.size() and !unlocked:
+		dialogue_box.dialogue_lines = [
+			tr("MECHANISM_DONE_1"),
+		]
+		unlocked = true
+		dialogue_box.show_text()
 
-func puzzle_solved():
-	print("SLAY! Všetky platne sú stlačené!")
+		Globals.puzzle_solved.emit()

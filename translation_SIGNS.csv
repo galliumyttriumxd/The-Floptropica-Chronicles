@@ -1,6 +1,15 @@
-﻿id,en,sk
-TORCH_LORE1,Legend says the Core's warmth flows through these flames.,"Legenda vraví, že teplo Jadra prúdi týmito plameňmi."
-TORCH_LORE2,It mends the soul and refuels the spirit.,Liečia dušu a dopĺňajú silu ducha.
-SAVE_STATUE_LORE_1,The ancestors speak through the [color=pink]Pipes of time[/color].,Predkovia hovoria cez [color=pink]Píšťaly času[/color].
-SAVE_STATUE_LORE_2,"When you feel lost, let your heart be the bellows.","Keď sa cítiš stratene, nechaj svoje srdce byť mechom."
-SAVE_STATUE_LORE_3,"Call to them, and let their grand resonance guide your path.",Zavolaj ich a dovoľ ich veľkolepej rezonancii viesť tvoje kroky.
+﻿id,en,sk,
+TORCH_LORE1,Legend says the Core's warmth flows through these flames.,"Legenda vraví, že teplo Jadra prúdi týmito plameňmi.",
+TORCH_LORE2,It mends the soul and refuels the spirit.,Liečia dušu a dopĺňajú silu ducha.,
+TORCH_LORE3,Use your [color=purple]Aura[/color] to reveal the [color=pink]hidden melodies[/color] within them.,"Použi svoju [color=purple]Auru[/color], aby si odhalila ich [color=pink]skryté melódie[/color].",
+SAVE_STATUE_LORE_1,The ancestors speak through the [color=pink]Pipes of time[/color].,Predkovia hovoria cez [color=pink]Píšťaly času[/color].,
+SAVE_STATUE_LORE_2,"When you feel lost, let your heart be the bellows.","Keď sa cítiš stratene, nechaj svoje srdce byť mechom.",
+SAVE_STATUE_LORE_3,"Call to them, and let their grand resonance guide your path.",Zavolaj ich a dovoľ ich veľkolepej rezonancii viesť tvoje kroky.,
+AURA_LORE_1,"Beyond the veil of light, the truth remains hidden.",Za závojom svetla ostáva pravda skrytá.,
+AURA_LORE_2,Only those who look [color=cyan]deeper[/color] shall find the way.,"Len tí, ktorí sa pozrú [color=cyan]hlbšie[/color], nájdu cestu.",
+AURA_LORE_3,"Wood and stone may deceive the eye, but the [color=purple]Aura[/color] never lies.","Drevo a kameň môžu oklamať oko, ale [color=purple]Aura[/color] nikdy neklame.",
+AURA_LORE_4,Nothing is as it seems.,"Nič nie je také, akým sa zdá byť.",
+ENEMIES_LORE_1,"In the [color=green]Deep Forest[/color], even the shadows have teeth.",V [color=green]Hlbokom lese[/color] majú aj tiene zuby.,Nenávidia ťa; sú len súčasťou hladu.
+ENEMIES_LORE_2,They do not hate you; they are simply part of the hunger.,Nenávidia ťa; sú len súčasťou hladu.,
+ENEMIES_LORE_3,Every step you take is a [color=pink]note[/color] in a song they want to silence.,"Každý tvoj krok je [color=pink]notou[/color] v piesni, ktorú chcú umlčať.",
+ENEMIES_LORE_4,"The faster you move, the louder they scream.","Čím rýchlejšie sa hýbeš, tým hlasnejšie kričia.",

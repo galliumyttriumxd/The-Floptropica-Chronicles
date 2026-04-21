@@ -25,6 +25,23 @@ SAVE_PROG,* [color=pink]Your progress has been saved[/color].,* Tvoj progres bol
 TORCH_CORE_POWER,* The magic torch draws power from the core of Floptropica.,* Magická pochodeň čerpá silu z jadra Floptropiky.
 TORCH_RESTORED,* Your [color=pink]HP[/color] and[color=cyan] MANA[/color] have been restored.,* Tvoje [color=pink]HP[/color] a [color=cyan]MANA[/color] boli obnovené.
 SPELL_UNL_HEAL,* You have acquired a new [color=pink]HEALING[/color] spell!,* Získal si nové [color=pink]LIEČIVÉ[/color] kúzlo!
-SPELL_UNL_DEFENSE,* You have acquired a new [color=pink]DEFENCE[/color] spell!,Získala si nové [color=pink]OBRANNÉ[/color] kúzlo!
+SPELL_UNL_DEFENSE,* You have acquired a new [color=pink]DEFENCE[/color] spell!,* Získala si nové [color=pink]OBRANNÉ[/color] kúzlo!
 SPELL_UNL_ATTACK,* You have acquired a new [color=pink]ATTACK[/color] spell!,* Získal si nové [color=pink]ÚTOČNÉ[/color] kúzlo!
 SPELL_DESC,* The echo of the melody has been saved to your spellbook.,* Ozvena melódie bola uložená do tvojej knihy kúziel.
+BATTLE_DAMAGE,* Damage: [color=red]%s[/color],* Zranenie: [color=red]%s[/color]
+BATTLE_FULLY_BLOCKED,* The attack has been fully blocked!,* Útok bol plne vyblokovaný!
+BATTLE_NO_MANA,* Not enough [color=cyan]MANA[/color] for this action!,* Nedostatok [color=cyan]MANA[/color] na túto akciu!
+BATTLE_NEED_MANA,* You need [color=cyan]%s MANA[/color] for this.,* Potrebuješ [color=cyan]%s MANA[/color] na toto kúzlo.
+BATTLE_DEF_BUFF,* Your [color=blue]DEF[/color] stat is buffed!,* Tvoja [color=blue]DEF[/color] sa zvýšila!
+BATTLE_HEALED,* You have healed yourself.,* Vyliečila si sa.
+BATTLE_SKIP,* Skipping your turn..,* Vynechávaš ťah..
+BATTLE_ADD_MANA,* Added [color=cyan]10 MANA[/color],* Získala si [color=cyan]10 MANA[/color]
+BATTLE_VICTORY,* The enemy has been defeated!,* Nepriateľ bol porazený!
+BATTLE_EXP_GAIN,* You gained [color=yellow]%s EXP[/color]!,* Získala si [color=yellow]%s EXP[/color]!
+BATTLE_LEVEL_UP,* You have leveled up!,* Postúpila si na nový level!
+BATTLE_DEATH,* You have died.,* Zomrela si.
+BATTLE_LOAD_SAVE,* Loading most recent save point.,* Načítavam posledný save point.
+CONTINUE_LEVEL,* Proceeding to next level.,* Pokračovanie do ďalšieho levela.
+CONTINUE_LOCKED_1,* The stone gate is cold and unyielding.,* Kamenná brána je chladná a nehybná.
+CONTINUE_LOCKED_2,* It seems to be held by a [color=pink]hidden mechanism[/color].,"* Zdá sa, že ju drží [color=pink]skrytý mechanizmus[/color]."
+MECHANISM_DONE_1,* The heavy mechanism grinds and turns.,* Ťažký mechanizmus zaškrípe a otočí sa.

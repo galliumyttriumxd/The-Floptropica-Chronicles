@@ -71,7 +71,7 @@ func _input(event):
 	
 
 func start_vision():
-	if vision_enabled: return # Aby sme to nespúšťali stále dokola
+	if vision_enabled: return
 	vision_enabled = true
 	Globals.using_ability = true
 	animation_player.play("vision_on")
@@ -87,6 +87,7 @@ func stop_vision():
 	get_tree().call_group("highlight", "_on_ability_ended")
 
 func open_spellbook():
+	spellbook.update_book_visuals()
 	if spellbook_open == false:
 		spellbook.visible = true
 		spellbook_open = true

@@ -93,6 +93,7 @@ highlight=""
 pressure_plate_activate=""
 box=""
 torches=""
+dialogue_box=""
 
 [gui]
 

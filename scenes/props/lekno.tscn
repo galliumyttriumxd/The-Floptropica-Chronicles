@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://skvjj74syds2"]
+
+[ext_resource type="Texture2D" uid="uid://k3h6ml7btky7" path="res://assets/props/waterlily_3.png" id="1_b7pa8"]
+
+[node name="Lekno" type="StaticBody2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_b7pa8")

@@ -27,7 +27,7 @@ func _ready() -> void:
 	update_all_visuals()
 	highlight_first_note()
 	Globals.unlocked_clefs = ["TREMBLE", "BASS", "TENOR"]
-	SaveManager.load_spells()
+	#SaveManager.load_spells()
 	
 
 func _input(event):
@@ -107,7 +107,7 @@ func check_for_spell():
 				can_interact = false
 				
 				for i in range(5):
-					play_note_audio(note_values[i])
+					play_note_audio(note_values[i], selected_clef)
 					highlight_current_note(i)
 					await get_tree().create_timer(0.5).timeout
 				can_interact = true
@@ -116,10 +116,11 @@ func check_for_spell():
 				
 				return
 
-func play_note_audio(note_index: int):
+func play_note_audio(note_index: int, selected_clef: String):
 	var asp = AudioStreamPlayer.new()
 	add_child(asp)
-	var sound_path = "res://assets/sounds/note_" + str(note_index+1) + ".wav"
+	var sound_path = "res://assets/sounds/" + selected_clef + "_note_" + str(note_index + 1) + ".wav"
+
 	asp.stream = load(sound_path)
 	asp.finished.connect(asp.queue_free)
 	

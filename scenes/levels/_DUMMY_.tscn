@@ -1,0 +1,226 @@
+[gd_scene load_steps=24 format=3 uid="uid://b80ofpcclekwy"]
+
+[ext_resource type="PackedScene" uid="uid://du8itle1a0hfo" path="res://scenes/door.tscn" id="1_fn3il"]
+[ext_resource type="Texture2D" uid="uid://dtcsfduygnsy1" path="res://assets/tileset.png" id="2_ynf7k"]
+[ext_resource type="PackedScene" uid="uid://blrtdpjy8cmrn" path="res://scenes/player.tscn" id="3_xh0hf"]
+[ext_resource type="PackedScene" uid="uid://cxwb70kc5bnew" path="res://scenes/save_point.tscn" id="4_1urrp"]
+[ext_resource type="PackedScene" uid="uid://b8un7mwd3lmhd" path="res://scenes/deep_forest_block.tscn" id="5_btrtl"]
+[ext_resource type="PackedScene" uid="uid://dcpteowjntbn5" path="res://scenes/props/box_prop.tscn" id="6_60laa"]
+[ext_resource type="PackedScene" uid="uid://l5yqbf5phayq" path="res://scenes/props/signs.tscn" id="7_6qsft"]
+[ext_resource type="PackedScene" uid="uid://lu6kwjdj6g57" path="res://scenes/pressure_plate.tscn" id="8_bqtdj"]
+[ext_resource type="PackedScene" uid="uid://b7d1m7ojltf5k" path="res://scenes/props/rocks/stone_prop1.tscn" id="9_efssr"]
+[ext_resource type="PackedScene" uid="uid://b0ebs2actm8nl" path="res://scenes/props/rocks/stone_prop2.tscn" id="10_8gxn5"]
+[ext_resource type="PackedScene" uid="uid://c58x7vcx2e22k" path="res://scenes/props/rocks/stone_prop3.tscn" id="11_agxyc"]
+[ext_resource type="PackedScene" uid="uid://b33kyedxw7itl" path="res://scenes/props/bushes/bush_prop1.tscn" id="12_ichay"]
+[ext_resource type="PackedScene" uid="uid://d3142ywlhd6ge" path="res://scenes/props/bushes/bush_prop2.tscn" id="13_fdi1t"]
+[ext_resource type="PackedScene" uid="uid://ber5njk3f0trn" path="res://scenes/props/bushes/bush_prop3.tscn" id="14_vgdbq"]
+[ext_resource type="PackedScene" uid="uid://dygp02ht2jtu4" path="res://scenes/props/bushes/bush_prop4.tscn" id="15_d7k32"]
+[ext_resource type="PackedScene" uid="uid://2s07m2snkx7q" path="res://scenes/props/tree_prop.tscn" id="16_005v7"]
+[ext_resource type="PackedScene" uid="uid://c7tplflwhvuy" path="res://scenes/torch.tscn" id="17_bi0h6"]
+[ext_resource type="PackedScene" uid="uid://bsmwelwuhs8rx" path="res://scenes/npcs/motyl.tscn" id="18_tryre"]
+[ext_resource type="PackedScene" uid="uid://mx6127g1fms" path="res://scenes/camera_rooms.tscn" id="19_8ox28"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_u7awu"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_14ldd"]
+resource_name = "Main Tileset"
+texture = ExtResource("2_ynf7k")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+4:0/0 = 0
+5:0/0 = 0
+4:1/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+1:1/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+5:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(4.1422, 16, 4.12849, 1.57382, 4.11178, -16, 16, -16, 16, 16)
+6:3/0 = 0
+6:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+7:3/0 = 0
+7:3/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.1422, -16, -4.12849, -1.57382, -4.11178, 16, -16, 16, -16, -16)
+7:2/0 = 0
+7:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 4.1422, -7.25908, 8.27433, -4.51788, 16, -16, 16)
+4:2/0 = 0
+5:2/0 = 0
+5:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(4.1422, 16, 8.27433, 7.25908, 16, 4.51788, 16, 16)
+6:2/0 = 0
+6:2/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, 4.1422, 16, 4.11178, 16, 16, -16, 16)
+6:1/0 = 0
+5:1/0 = 0
+6:0/0 = 0
+7:0/0 = 0
+5:4/0 = 0
+5:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(16, -4.1422, 7.25908, -8.27433, 4.51788, -16, 16, -16)
+6:4/0 = 0
+6:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -4.1422, -1.57382, -4.12849, 16, -4.11178, 16, -16, -16, -16)
+7:4/0 = 0
+7:4/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4.1422, -16, -8.27433, -7.25908, -16, -4.51788, -16, -16)
+7:5/0 = 0
+7:6/0 = 0
+6:6/0 = 0
+6:5/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_oc4kc"]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+physics_layer_0/physics_material = SubResource("PhysicsMaterial_u7awu")
+sources/0 = SubResource("TileSetAtlasSource_14ldd")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gmpev"]
+size = Vector2(782, 423)
+
+[node name="Level 1" type="Node2D"]
+y_sort_enabled = true
+
+[node name="Door" parent="." instance=ExtResource("1_fn3il")]
+position = Vector2(-12.9999, -646)
+rotation = 0.00249283
+
+[node name="World Border" type="StaticBody2D" parent="."]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+z_index = -2
+tile_set = SubResource("TileSet_oc4kc")
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="." instance=ExtResource("3_xh0hf")]
+y_sort_enabled = true
+position = Vector2(-2, -2)
+rotation = 0.00249283
+movement_speed = 80.0
+
+[node name="EnemyHint" type="Label" parent="Player"]
+visible = false
+z_index = 5
+z_as_relative = false
+offset_top = -276.0
+offset_right = 25.0
+offset_bottom = -190.0
+theme_override_colors/font_color = Color(1, 0, 0.45098, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "!"
+
+[node name="Save points" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Save Point" parent="Save points" instance=ExtResource("4_1urrp")]
+position = Vector2(153, -630)
+
+[node name="Props" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Tree Wall Test" type="Node2D" parent="Props"]
+modulate = Color(0.65, 0.65, 0.65, 1)
+y_sort_enabled = true
+
+[node name="Deep Forest Block 1" parent="Props/Tree Wall Test" instance=ExtResource("5_btrtl")]
+position = Vector2(-254, -662)
+
+[node name="Boxes" type="Node2D" parent="Props"]
+y_sort_enabled = true
+
+[node name="Box" parent="Props/Boxes" instance=ExtResource("6_60laa")]
+position = Vector2(94, -552)
+motion_mode = 1
+
+[node name="signs" type="Node2D" parent="Props"]
+y_sort_enabled = true
+
+[node name="Sign" parent="Props/signs" instance=ExtResource("7_6qsft")]
+position = Vector2(236, -613)
+frame = 1
+dialogue = Array[String](["TORCH_LORE1", "TORCH_LORE2", "TORCH_LORE3"])
+
+[node name="PressurePlate" parent="Props" groups=["plates"] instance=ExtResource("8_bqtdj")]
+position = Vector2(174, -510)
+
+[node name="stones" type="Node2D" parent="Props"]
+y_sort_enabled = true
+
+[node name="StoneProp" parent="Props/stones" instance=ExtResource("9_efssr")]
+position = Vector2(359, -13)
+
+[node name="StoneProp2" parent="Props/stones" instance=ExtResource("10_8gxn5")]
+position = Vector2(334, -22)
+
+[node name="StoneProp3" parent="Props/stones" instance=ExtResource("11_agxyc")]
+position = Vector2(395, -19)
+
+[node name="Bushes" type="Node2D" parent="Props"]
+y_sort_enabled = true
+
+[node name="BushProp1" parent="Props/Bushes" instance=ExtResource("12_ichay")]
+position = Vector2(134, -49)
+
+[node name="BushProp2" parent="Props/Bushes" instance=ExtResource("13_fdi1t")]
+position = Vector2(185, -47)
+
+[node name="BushProp3" parent="Props/Bushes" instance=ExtResource("14_vgdbq")]
+position = Vector2(244, -49)
+
+[node name="BushProp4" parent="Props/Bushes" instance=ExtResource("15_d7k32")]
+position = Vector2(303, -42)
+
+[node name="Trees" type="Node2D" parent="Props"]
+y_sort_enabled = true
+
+[node name="tree prop" parent="Props/Trees" instance=ExtResource("16_005v7")]
+position = Vector2(197, 99)
+
+[node name="Torches" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Torch" parent="Torches" instance=ExtResource("17_bi0h6")]
+position = Vector2(7, -467)
+force_type = "ATTACK"
+
+[node name="Butterflies" type="Node2D" parent="."]
+
+[node name="Motyl" parent="Butterflies" instance=ExtResource("18_tryre")]
+position = Vector2(312, -599)
+
+[node name="Camera Areas" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="Area 1" parent="Camera Areas" instance=ExtResource("19_8ox28")]
+position = Vector2(37, 17)
+r = 237
+b = -300
+
+[node name="CollisionShape2D" parent="Camera Areas/Area 1" index="0"]
+position = Vector2(-153, -518.5)
+shape = SubResource("RectangleShape2D_gmpev")
+debug_color = Color(0.844871, 0.000863851, 0.892447, 0.105882)
+metadata/_edit_lock_ = true
+
+[node name="Polygon2D5" type="Polygon2D" parent="."]
+modulate = Color(0, 0, 0, 0.368627)
+position = Vector2(373, -703)
+scale = Vector2(3.78476, 1.151)
+polygon = PackedVector2Array(-116, 13.8371, -116, -71, 11.9367, -71, 109, -71, 109, 14, -3.01982, 14)
+
+[editable path="Camera Areas/Area 1"]

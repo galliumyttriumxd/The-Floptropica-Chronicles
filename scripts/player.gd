@@ -15,24 +15,14 @@ var can_interact := true
 var current_interaction: Area2D = null
 
 var encounter_points := 0
-var encounter_points_needed := 300
+@export var encounter_points_needed := 300
 var encounters_enabled := true
 
 @onready var current_level = get_tree().current_scene.scene_file_path
 
 
 func _ready() -> void:
-	
-	if current_level == "res://scenes/levels/level_1.tscn":
-		camera_2d.limit_bottom = 100
-		camera_2d.limit_left = -531
-		camera_2d.limit_top = -727
-		
-		encounters_enabled = false
-		
-		
-	else:
-		encounters_enabled = true
+
 	Globals.player = self
 	
 	self.emit_signal("health_changed", Globals.player_health)
@@ -44,7 +34,7 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	var input_vector = Vector2.ZERO
-	
+
 	if Globals.can_move:
 		input_vector = Input.get_vector("move_left", "move_right", "move_up", "move_down")
 
@@ -77,7 +67,11 @@ func _physics_process(_delta: float) -> void:
 			collider.push(velocity.normalized())
 
 func _process(delta: float) -> void:
-	#print(current_interaction, can_interact)
+	#print(encounter_points, Globals.box_positions)
+	if Input.is_action_just_pressed("debug_damage"):
+		encounter_points += 100000
+
+	
 	if Input.is_action_just_pressed("interact") and can_interact and current_interaction:
 		
 		var target = current_interaction.get_parent()
@@ -94,22 +88,23 @@ func _process(delta: float) -> void:
 		elif current_interaction.has_method("interact"):
 			current_interaction.interact(self, dialogue_box)
 		else:
-			print("DEBUG: Cannot Interact with this object!")
+			print("Cannot Interact with this object!")
 			can_interact = true
 	
-	if Input.is_action_just_pressed("interact"):
-		pass
 	
 	if encounter_points > encounter_points_needed:
-
-		Globals.can_move = false
-		velocity = Vector2.ZERO
-
-		encounter_points = 0
-		Globals.last_pos = Vector2(self.position.x,self.position.y)
-		Globals.current_level = get_tree().current_scene.scene_file_path
-		Transition.change_scene("res://scenes/battle.tscn", false, 0.1, 1)
 		
+		encounter_points = 0
+		#get_tree().call_group("box", "update_global_position")
+		if randf() <= 0.5:
+
+			Globals.can_move = false
+			velocity = Vector2.ZERO
+
+			Globals.last_pos = Vector2(self.position.x, self.position.y)
+			Globals.current_level = get_tree().current_scene.scene_file_path
+			Transition.change_scene("res://scenes/battle.tscn", false, 0.1, 1)
+
 
 func play_idle_animation():
 	if last_dir.x > 0:
@@ -139,18 +134,12 @@ func play_walk_animation(input_vector: Vector2):
 	else:
 		anim.play("walk_down")
 
-
-## Save points
-
-
 func _on_interact_radius_area_entered(area: Area2D) -> void:
 	current_interaction = area
 
 
 func _on_interact_radius_area_exited(_area: Area2D) -> void:
 	current_interaction = null
-
-## Health a zivoty
 
 signal health_changed(value: int)
 

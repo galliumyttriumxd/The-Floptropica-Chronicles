@@ -11,10 +11,11 @@ var enemy_scenes = {
 	"onion": preload("res://scenes/npcs/battle/onion.tscn"),
 	"banana": preload("res://scenes/npcs/battle/banana.tscn"),
 	"blob": preload("res://scenes/npcs/battle/blob.tscn"),
-	"ladyshroom": preload("res://scenes/npcs/battle/ladyshroom.tscn")
+	"ladyshroom": preload("res://scenes/npcs/battle/ladyshroom.tscn"),
+	"brocolli": preload("res://scenes/npcs/battle/brocolli.tscn")
 }
-#@onready var chosen = ["onion", "blob","ladyshroom"].pick_random()
-@onready var chosen = "ladyshroom"
+#@onready var chosen = ["onion", "blob","ladyshroom", "brocolli"].pick_random()
+@onready var chosen = "brocolli"
 
 @onready var enemy = enemy_scenes[chosen].instantiate()
 
@@ -22,6 +23,7 @@ var enemy_scenes = {
 var health = randi_range(1, 50)
 signal health_changed(value: int)
 func _ready() -> void:
+	print(Globals.unlocked_spells)
 
 	enemies_container.add_child(enemy)
 	
@@ -70,13 +72,13 @@ func attack_done(damage):
 	animation_player.play("damage")
 	await dialogue_box.dialogue_finished
 	enemy.idle_anim()
-	dialogue_box.dialogue_lines = ["Damage:" + str(damage)]
+	
+	dialogue_box.dialogue_lines = [tr("BATTLE_DAMAGE") % str(damage)]
 	dialogue_box.show_text()
 	await dialogue_box.dialogue_finished
-
 	enemy_attack()
-	
-	
+
+
 func enemy_attack():
 	var attack = enemy.attacks()
 	
@@ -85,13 +87,12 @@ func enemy_attack():
 	
 	var raw_damage = attack.damage
 	var final_damage = max(0, raw_damage - Globals.player_defense)
-	
 	await dialogue_box.dialogue_finished
 	
 	if final_damage == 0 and raw_damage > 0:
-		dialogue_box.dialogue_lines = ["FULLY BLOCKED!", "- 0 HP"]
+		dialogue_box.dialogue_lines = [tr("BATTLE_FULLY_BLOCKED"), "* - 0 [color=pink]HP[/color]"]
 	else:
-		dialogue_box.dialogue_lines = ["-" + str(final_damage) + " HP"]
+		dialogue_box.dialogue_lines = ["* -%s [color=pink]HP[/color]" % str(final_damage)]
 		
 	dialogue_box.show_text()
 	await dialogue_box.dialogue_finished
@@ -121,7 +122,7 @@ func _on_info_pressed() -> void:
 func _on_spell_finished(type, mana, value):
 	ui.open_spell_selection()
 	if (Globals.player_mana-mana) < 0:
-		dialogue_box.dialogue_lines = ["Not enough mana, queen!", "You need " + str(mana) + " [color=cyan]MANA[/color] for this."]
+		dialogue_box.dialogue_lines = [tr("BATTLE_NO_MANA"), tr("BATTLE_NEED_MANA") % str(mana)]
 		dialogue_box.show_text()
 		
 		return
@@ -129,7 +130,7 @@ func _on_spell_finished(type, mana, value):
 		Globals.player_mana -= mana
 	if type == "DEFENSE":
 		Globals.player_defense = Globals.player_defense + value
-		dialogue_box.dialogue_lines = ["Your defence stat is buffed!", "+" + str(value) + " [color=cyan]DEF"]
+		dialogue_box.dialogue_lines = [tr("BATTLE_DEF_BUFF"), "* +%s [color=cyan]DEF[/color]" % str(value)]
 		dialogue_box.show_text()
 		await dialogue_box.dialogue_finished
 		
@@ -138,7 +139,7 @@ func _on_spell_finished(type, mana, value):
 		
 		
 		Globals.player_health = min(Globals.player_health + value, Globals.player_max_health)
-		dialogue_box.dialogue_lines = ["You have healed yourself.", "+" + str(value) + " [color=pink]HP"]
+		dialogue_box.dialogue_lines = [tr("BATTLE_HEALED"), "* +%s [color=pink]HP[/color]" % str(value)]
 		dialogue_box.show_text()
 		await dialogue_box.dialogue_finished
 		enemy_attack()
@@ -150,7 +151,7 @@ func _on_spell_finished(type, mana, value):
 
 
 func _on_skip_pressed() -> void:
-	dialogue_box.dialogue_lines = ["Skipping your turn..", "Added 10 [color=cyan]MANA"]
+	dialogue_box.dialogue_lines = [tr("BATTLE_SKIP"), tr("BATTLE_ADD_MANA")]
 	dialogue_box.show_text()
 	await dialogue_box.dialogue_finished
 	Globals.player_mana += 10
@@ -162,16 +163,13 @@ func handle_victory():
 	var exp_gain = randi_range(20, 50)
 	Globals.player_exp += exp_gain
 	
-		
-	dialogue_box.dialogue_lines = [
-		"The enemy has been saved!", 
-		"You gained " + str(exp_gain) + " EXP!"
-	]
+	dialogue_box.dialogue_lines = [tr("BATTLE_VICTORY"), tr("BATTLE_EXP_GAIN") % str(exp_gain)]
 	dialogue_box.show_text()
+	
 	if Globals.player_exp > 50:
 		Globals.player_exp -= 50
 		Globals.player_level += 1
-		dialogue_box.dialogue_lines.append("You have leveled up!")
+		dialogue_box.dialogue_lines.append(tr("BATTLE_LEVEL_UP"))
 	
 	
 	await dialogue_box.dialogue_finished
@@ -179,7 +177,7 @@ func handle_victory():
 	Transition.change_scene(Globals.current_level, false, 0.1, 0.0, false, true)
 
 func handle_game_over():
-	dialogue_box.dialogue_lines = ["You have died.", "Loading most recent save point."]
+	dialogue_box.dialogue_lines = [tr("BATTLE_DEATH"), tr("BATTLE_LOAD_SAVE")]
 	dialogue_box.show_text()
 	await dialogue_box.dialogue_finished
 	Transition.change_scene(SaveManager.load_scene(), true)

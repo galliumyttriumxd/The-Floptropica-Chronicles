@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c2tlhaqsur5jp"
-path="res://.godot/imported/note_1.wav-22aa2b0495be536ce25849de17ee66bf.sample"
+path="res://.godot/imported/TREMBLE_note_1.wav-8fc13db0b28137f1265d1ce6032abf1a.sample"
 
 [deps]
 
-source_file="res://assets/sounds/note_1.wav"
-dest_files=["res://.godot/imported/note_1.wav-22aa2b0495be536ce25849de17ee66bf.sample"]
+source_file="res://assets/sounds/TREMBLE_note_1.wav"
+dest_files=["res://.godot/imported/TREMBLE_note_1.wav-8fc13db0b28137f1265d1ce6032abf1a.sample"]
 
 [params]
 

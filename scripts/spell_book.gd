@@ -12,7 +12,7 @@ var clef_images = {
 
 
 func _ready() -> void:
-	SaveManager.load_spells()
+	#SaveManager.load_spells()
 	Globals.spell_unlocked.connect(_on_update_book_visuals)
 	update_book_visuals()
 
@@ -21,6 +21,12 @@ func _on_update_book_visuals():
 
 func update_book_visuals():
 	print("hello world - Spellbook is updating! Slay.")
+	var lists = [attack_spells, defense_spells, heal_spells]
+	for list in lists:
+		for child in list.get_children():
+			list.remove_child(child) # Okamžite ho vyhodíme zo stromu
+			child.queue_free()       # A potom ho v kľude necháme zmazať
+	
 	for child in attack_spells.get_children():
 		child.queue_free()
 	for child in defense_spells.get_children():

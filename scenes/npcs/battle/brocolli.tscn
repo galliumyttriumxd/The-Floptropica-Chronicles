@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://b0i4l4cr2046d"]
+
+[ext_resource type="Script" uid="uid://b6uqlcnv2ljgk" path="res://scripts/brocolli.gd" id="1_xm602"]
+[ext_resource type="Texture2D" uid="uid://bgvy1ll6pswpn" path="res://assets/npcs/mushroom1.png" id="2_g2mt3"]
+[ext_resource type="Texture2D" uid="uid://bw84orbkhkp0b" path="res://assets/npcs/brokoliflex1.1.png" id="2_xm602"]
+[ext_resource type="Texture2D" uid="uid://dqc1lreilqtrl" path="res://assets/npcs/brokoliflex2.png" id="3_rs5su"]
+[ext_resource type="Texture2D" uid="uid://cx786wwk52lxc" path="res://assets/npcs/mushroom2.png" id="3_xm602"]
+[ext_resource type="Texture2D" uid="uid://b0im2vhrnvssr" path="res://assets/npcs/brokoli_hurt1.png" id="4_uh62j"]
+[ext_resource type="Texture2D" uid="uid://cle25wisdm1k6" path="res://assets/npcs/brokoli_hurt2.png" id="5_rk6on"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_04qyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_xm602")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_rs5su")
+}],
+"loop": true,
+"name": &"angry",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_uh62j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_rk6on")
+}],
+"loop": true,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_g2mt3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_xm602")
+}],
+"loop": true,
+"name": &"happy",
+"speed": 3.0
+}]
+
+[node name="Brocolli" type="StaticBody2D"]
+script = ExtResource("1_xm602")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.485759, -5.82911)
+sprite_frames = SubResource("SpriteFrames_04qyp")
+animation = &"damage"
+autoplay = "angry"

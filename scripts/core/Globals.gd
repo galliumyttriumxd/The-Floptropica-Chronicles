@@ -8,6 +8,8 @@ signal mana_changed
 signal defence_changed
 signal max_health_changed
 signal spell_unlocked
+signal puzzle_solved
+
 
 var player_level := 1
 var player_exp := 0
@@ -38,8 +40,11 @@ var is_dead := false
 var can_move = true
 var unlocked_spells := []
 var unlocked_clefs := []
+var used_torch := {}
 var last_pos : Vector2
 var current_level : String
+var last_visited_level : String
+var box_positions := {}
 
 var using_ability := false
 var force_ability := false

@@ -45,3 +45,15 @@ E_LSHROOM_ATK_1,* The Spore Slap: LadyShroom whips her veil and releases a cloud
 E_LSHROOM_ATK_2,* The Stiletto Stomp: She jumps high and lands with a sharp 'CLACK'.,* Ihličkový dupot: Vyskočí vysoko a dopadne s ostrým 'KLAK'.
 E_LSHROOM_ATK_3,* Toxic Read: She points out your flaws so hard it causes physical pain.,"* Toxický výplach: Poukáže na tvoje chyby tak ostro, až to fyzicky bolí."
 E_LSHROOM_ATK_4,"* NOT TODAY, SATAN: Lady Amanita screams with such shade that the ground shakes.","* DNES NIE, SATAN: Lady Amanita vykríkne s takým opovrhnutím, až sa trasie zem."
+E_BROCOLLI_ENT_1,Do you even lift? Check these [color=green]veins[/color]!,Dávaš vôbec bench? Pozri na tie [color=green]žily[/color]!
+E_BROCOLLI_DMG_1,[wave]Just a scratch! My [color=pink]pump[/color] is too strong![/wave],[wave]To je len škrabanec! Môj [color=pink]pump[/color] je príliš silný![/wave]
+E_BROCOLLI_DMG_2,[wave]You're killing my gains! Stop it![/wave],[wave]Ničíš mi moje gains! Prestaň![/wave]
+E_BROCOLLI_IDLE_1,One more rep! Focus!,Ešte jedno opakovanie! Sústreď sa!
+E_BROCOLLI_IDLE_2,Flexing is my cardio.,Flexovanie je moje kardio.
+E_BROCOLLI_IDLE_3,* Heavy breathing and protein farts...,* Hlasné dýchanie a proteínové výpary...
+E_BROCOLLI_INF_1,* He never skips [color=green]veggie-day[/color].,* Nikdy nevynecháva [color=green]veggie-day[/color].
+E_BROCOLLI_INF_2,* Weak against actual [color=red]effort[/color].,* Slabý proti skutočnej [color=red]snahe[/color].
+E_BROCOLLI_ATK_1,Bro Colli hits you with a massive [color=red]Bicep Curl[/color]!,Bro Colli ťa udrie masívnym [color=red]Bicepsovým zdvihom[/color]!
+E_BROCOLLI_ATK_2,* Tactical Flex! Your eyes hurt.,* Taktický Flex! Bolia ťa oči.
+E_BROCOLLI_ATK_3,Bro Colli drops a [color=red]20kg Plate[/color] on your toes!,Bro Colli ti pustí [color=red]20kg kotúč[/color] na prsty!
+E_BROCOLLI_ATK_4,[color=red]MAX EFFORT DEADLIFT![/color] Pure chaos!,[color=red]MAXIMÁLNY MRTVÝ ŤAH![/color] Čistý chaos!

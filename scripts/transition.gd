@@ -22,7 +22,7 @@ func play_fade(is_death: bool, is_in: bool):
 
 
 
-func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, time_offset := 0.0, death_screen := false, flee := false):
+func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, time_offset := 0.0, death_screen := false, flee := false, change_level := false):
 
 	await get_tree().create_timer(time_offset).timeout
 	await get_tree().process_frame
@@ -34,6 +34,9 @@ func change_scene(path: String, has_to_load := false, black_screen_time := 0.1, 
 	await get_tree().process_frame
 	player = get_tree().get_first_node_in_group("player")
 
+	if change_level:
+		Globals.used_torch = {}
+		Globals.box_positions = {}
 	
 	if flee and player:
 		player.position = Globals.last_pos

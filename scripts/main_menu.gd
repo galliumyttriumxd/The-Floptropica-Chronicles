@@ -12,8 +12,6 @@ func _ready() -> void:
 	if not FileAccess.file_exists(SaveManager.LEVEL_DATA_FILE_PATH) and not FileAccess.file_exists(SaveManager.PLAYER_DATA_FILE_PATH):
 		$"Main Buttons/Continue".disabled = true
 
-func _process(delta: float) -> void:
-	$Avacado.rotation += speed * delta  # rotate only the icon
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
@@ -21,7 +19,7 @@ func _on_quit_pressed() -> void:
 func _on_settings_pressed() -> void:
 	$"Main Buttons".visible = false
 	$Settings.visible = true
-	$Title.text = "Settings"
+	$Title.text = "."
 
 
 
@@ -57,3 +55,7 @@ func _on_proceed_pressed() -> void:
 func _on_cancel_pressed() -> void:
 	$PanelContainer.visible = false
 	$"Main Buttons".visible = true
+
+
+func _on_demo_pressed() -> void:
+	Transition.change_scene("res://scenes/levels/DEMO1.tscn")
