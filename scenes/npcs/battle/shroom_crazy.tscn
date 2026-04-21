@@ -1,0 +1,83 @@
+[gd_scene load_steps=12 format=3 uid="uid://brubra6mknf7v"]
+
+[ext_resource type="Script" uid="uid://kwxulviru0cv" path="res://scripts/battle npc/shroom_crazy.gd" id="1_uv6mu"]
+[ext_resource type="Texture2D" uid="uid://bpj6khurbtchp" path="res://assets/npcs/diva_shroom_blink_and_move_1.png" id="2_cb0sy"]
+[ext_resource type="Texture2D" uid="uid://vjdosxlwn7nx" path="res://assets/npcs/diva_shroom_blink_and_move_2.png" id="3_6ql77"]
+[ext_resource type="Texture2D" uid="uid://dil33op1j1h1g" path="res://assets/npcs/diva_shroom_blink_and_move_3.png" id="4_0apdp"]
+[ext_resource type="Texture2D" uid="uid://p5u24buvaa7o" path="res://assets/npcs/olkove1.png" id="5_6prhe"]
+[ext_resource type="Texture2D" uid="uid://d03k7tuy7ksws" path="res://assets/npcs/olkove2.png" id="6_hcmep"]
+[ext_resource type="Texture2D" uid="uid://h37eudxc7ddu" path="res://assets/npcs/olkove3.png" id="7_t8rs1"]
+[ext_resource type="Texture2D" uid="uid://cgssyxvwcb324" path="res://assets/npcs/olkove4.png" id="8_2bg8j"]
+[ext_resource type="Texture2D" uid="uid://dbcenjgfnwlk" path="res://assets/npcs/olkove5.png" id="9_58iwa"]
+[ext_resource type="Texture2D" uid="uid://10j61ujl8otv" path="res://assets/npcs/olkove6.png" id="10_3dpee"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_04qyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cb0sy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6ql77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0apdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6ql77")
+}],
+"loop": true,
+"name": &"angry",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_6prhe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_hcmep")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_t8rs1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_2bg8j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_58iwa")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_3dpee")
+}],
+"loop": false,
+"name": &"damage",
+"speed": 7.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_cb0sy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6ql77")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_0apdp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_6ql77")
+}],
+"loop": true,
+"name": &"happy",
+"speed": 3.0
+}]
+
+[node name="Shroomzie" type="StaticBody2D"]
+script = ExtResource("1_uv6mu")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.485759, -5.82911)
+sprite_frames = SubResource("SpriteFrames_04qyp")
+animation = &"damage"
+autoplay = "angry"
+frame = 5
+frame_progress = 1.0

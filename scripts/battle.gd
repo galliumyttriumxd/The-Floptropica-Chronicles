@@ -12,19 +12,38 @@ var enemy_scenes = {
 	"banana": preload("res://scenes/npcs/battle/banana.tscn"),
 	"blob": preload("res://scenes/npcs/battle/blob.tscn"),
 	"ladyshroom": preload("res://scenes/npcs/battle/ladyshroom.tscn"),
-	"brocolli": preload("res://scenes/npcs/battle/brocolli.tscn")
+	"brocolli": preload("res://scenes/npcs/battle/brocolli.tscn"),
+	"shrooms": preload("res://scenes/npcs/battle/brothers.tscn"),
+	"shroomzie": preload("res://scenes/npcs/battle/shroom_crazy.tscn")
 }
-#@onready var chosen = ["onion", "blob","ladyshroom", "brocolli"].pick_random()
-@onready var chosen = "brocolli"
+var level_encounters = {
+	"res://scenes/levels/level_1.tscn": ["onion"],
+	"res://scenes/levels/level_2.tscn": ["onion", "blob"],
+	"res://scenes/levels/level_3.tscn": ["brocolli", "blob"],
+	"res://scenes/levels/level_4.tscn": ["brocolli", "banana"],
+	"res://scenes/levels/level_5.tscn": ["onion", "banana", "blob"],
+	"res://scenes/levels/level_6.tscn": ["brocolli", "banana", "ladyshroom"],
+	"res://scenes/levels/level_7.tscn": ["ladyshroom", "shrooms"],
+	"res://scenes/levels/DEMO1.tscn": ["onion", "blob", "brocolli", "banana"],
+	"res://scenes/levels/DEMO2.tscn": ["ladyshroom", "shrooms", "shroomzie"]
+}
 
-@onready var enemy = enemy_scenes[chosen].instantiate()
-
+var enemy
 
 var health = randi_range(1, 50)
 signal health_changed(value: int)
 func _ready() -> void:
-	print(Globals.unlocked_spells)
 
+	var current_lv_path = Globals.current_level
+	var possible_enemies = []
+
+	if level_encounters.has(current_lv_path):
+		possible_enemies = level_encounters[current_lv_path]
+	else:
+		possible_enemies = ["onion"] 
+
+	var chosen = possible_enemies.pick_random()
+	enemy = enemy_scenes[chosen].instantiate()
 	enemies_container.add_child(enemy)
 	
 	var note_strip_node = ui.get_node("NoteStrip")

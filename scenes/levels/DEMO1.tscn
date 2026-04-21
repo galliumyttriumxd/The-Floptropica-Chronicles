@@ -1,4 +1,4 @@
-[gd_scene load_steps=28 format=4 uid="uid://bb7y6lon3qiae"]
+[gd_scene load_steps=29 format=4 uid="uid://bb7y6lon3qiae"]
 
 [ext_resource type="Script" uid="uid://nhud6e1xb5ne" path="res://scripts/demo.gd" id="1_r274w"]
 [ext_resource type="PackedScene" uid="uid://du8itle1a0hfo" path="res://scenes/door.tscn" id="2_x1sf4"]
@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://dygp02ht2jtu4" path="res://scenes/props/bushes/bush_prop4.tscn" id="16_8c634"]
 [ext_resource type="PackedScene" uid="uid://2s07m2snkx7q" path="res://scenes/props/tree_prop.tscn" id="17_4ws5i"]
 [ext_resource type="PackedScene" uid="uid://c7tplflwhvuy" path="res://scenes/torch.tscn" id="18_eccsr"]
+[ext_resource type="PackedScene" uid="uid://b1lahcsdju2fk" path="res://scenes/npcs/battle/banana.tscn" id="19_88feo"]
 [ext_resource type="PackedScene" uid="uid://bsmwelwuhs8rx" path="res://scenes/npcs/motyl.tscn" id="19_lx5ks"]
 [ext_resource type="PackedScene" uid="uid://mx6127g1fms" path="res://scenes/camera_rooms.tscn" id="20_2jhdu"]
 [ext_resource type="PackedScene" uid="uid://b48w27hub2331" path="res://scenes/npcs/battle/blob.tscn" id="21_v023c"]
@@ -234,7 +235,7 @@ position = Vector2(-209, 39)
 y_sort_enabled = true
 
 [node name="Box" parent="Props/Boxes" instance=ExtResource("7_68p2g")]
-position = Vector2(1088, -34)
+position = Vector2(1128, -71)
 motion_mode = 1
 
 [node name="signs" type="Node2D" parent="Props"]
@@ -291,7 +292,7 @@ position = Vector2(661, -59)
 position = Vector2(311, -15)
 
 [node name="BushProp4" parent="Props/Bushes" instance=ExtResource("16_8c634")]
-position = Vector2(1076, -34)
+position = Vector2(1116, -71)
 
 [node name="Trees" type="Node2D" parent="Props"]
 y_sort_enabled = true
@@ -317,11 +318,14 @@ force_type = "ATTACK"
 
 [node name="Torch2" parent="Torches" instance=ExtResource("18_eccsr")]
 position = Vector2(588, -24)
-force_type = "ATTACK"
+force_type = "DEFENSE"
 
 [node name="Torch3" parent="Torches" instance=ExtResource("18_eccsr")]
 position = Vector2(736, -27)
-force_type = "ATTACK"
+force_type = "HEAL"
+
+[node name="Banana" parent="Torches" instance=ExtResource("19_88feo")]
+position = Vector2(1079, -39)
 
 [node name="Butterflies" type="Node2D" parent="."]
 
@@ -344,10 +348,10 @@ shape = SubResource("RectangleShape2D_ok5l2")
 debug_color = Color(0.844871, 0.000863851, 0.892447, 0.105882)
 
 [node name="Blob" parent="." instance=ExtResource("21_v023c")]
-position = Vector2(910, -31)
+position = Vector2(906, -30)
 
 [node name="Onion" parent="." instance=ExtResource("22_6600j")]
-position = Vector2(972, -36)
+position = Vector2(964, -35)
 
 [node name="Polygon2D5" type="Polygon2D" parent="."]
 modulate = Color(0, 0, 0, 0.368627)
@@ -356,6 +360,6 @@ scale = Vector2(8.28014, 1.151)
 polygon = PackedVector2Array(-116, 13.8371, -116, -71, 11.9367, -71, 109, -71, 109, -34.8282, 109, 14, -3.01982, 14)
 
 [node name="Brocolli" parent="." instance=ExtResource("23_x1sf4")]
-position = Vector2(1030, -45)
+position = Vector2(1023, -44)
 
 [editable path="Camera Areas/Area 1"]

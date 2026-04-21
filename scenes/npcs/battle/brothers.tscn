@@ -1,0 +1,70 @@
+[gd_scene load_steps=9 format=3 uid="uid://ctfa8m6cq53fo"]
+
+[ext_resource type="Script" uid="uid://d4evywriexwmb" path="res://scripts/battle npc/brothers.gd" id="1_gkvy3"]
+[ext_resource type="Texture2D" uid="uid://c6mdwj3x4ts6v" path="res://assets/npcs/shroom_brothers_anim_1.png" id="2_pdp1g"]
+[ext_resource type="Texture2D" uid="uid://ckynitcw3nx4m" path="res://assets/npcs/shroom_brothers_anim_2.png" id="3_30jdo"]
+[ext_resource type="Texture2D" uid="uid://ce64nsikpjbus" path="res://assets/npcs/shroom_brothers_anim_3.png" id="4_ojrap"]
+[ext_resource type="Texture2D" uid="uid://bopsq6hhxg7k" path="res://assets/npcs/shroom_brothers_hurt_3.png" id="5_47crr"]
+[ext_resource type="Texture2D" uid="uid://6gpnoqtoblfb" path="res://assets/npcs/shroom_brothers_hurt_2.png" id="6_pdp1g"]
+[ext_resource type="Texture2D" uid="uid://dy4wjnp2ofgp4" path="res://assets/npcs/shroom_brothers_hurt_1.png" id="7_30jdo"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_04qyp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pdp1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_30jdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ojrap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_30jdo")
+}],
+"loop": true,
+"name": &"angry",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_47crr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_pdp1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_30jdo")
+}],
+"loop": true,
+"name": &"damage",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pdp1g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_30jdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_ojrap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_30jdo")
+}],
+"loop": true,
+"name": &"happy",
+"speed": 3.0
+}]
+
+[node name="Brothers" type="StaticBody2D"]
+script = ExtResource("1_gkvy3")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-0.485759, -5.82911)
+sprite_frames = SubResource("SpriteFrames_04qyp")
+animation = &"happy"
+autoplay = "angry"
+frame_progress = 0.0351038

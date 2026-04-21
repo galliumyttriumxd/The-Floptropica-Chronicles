@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://cnqsms1kok4du"]
+[gd_scene load_steps=26 format=4 uid="uid://cnqsms1kok4du"]
 
 [ext_resource type="PackedScene" uid="uid://du8itle1a0hfo" path="res://scenes/door.tscn" id="1_kkw1a"]
 [ext_resource type="Texture2D" uid="uid://dtcsfduygnsy1" path="res://assets/tileset.png" id="2_42mjn"]
@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://c7tplflwhvuy" path="res://scenes/torch.tscn" id="17_lcj8g"]
 [ext_resource type="PackedScene" uid="uid://bsmwelwuhs8rx" path="res://scenes/npcs/motyl.tscn" id="18_51uq7"]
 [ext_resource type="PackedScene" uid="uid://mx6127g1fms" path="res://scenes/camera_rooms.tscn" id="19_1v0c4"]
+[ext_resource type="PackedScene" uid="uid://ctfa8m6cq53fo" path="res://scenes/npcs/battle/brothers.tscn" id="19_kkw1a"]
+[ext_resource type="PackedScene" uid="uid://brubra6mknf7v" path="res://scenes/npcs/battle/shroom_crazy.tscn" id="20_42mjn"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_dga24"]
 
@@ -364,6 +366,12 @@ scale = Vector2(4.11351, 1.151)
 polygon = PackedVector2Array(-116, 13.8371, -116, -71, 11.9367, -71, 109, -71, 109, 14, -3.01982, 14)
 
 [node name="LadyShroom" parent="." instance=ExtResource("16_38wft")]
-position = Vector2(292, -97)
+position = Vector2(338, -91)
+
+[node name="Brothers" parent="." instance=ExtResource("19_kkw1a")]
+position = Vector2(282, -63)
+
+[node name="Shroomzie" parent="." instance=ExtResource("20_42mjn")]
+position = Vector2(390, -82)
 
 [editable path="Camera Areas/Area 1"]

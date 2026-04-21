@@ -57,3 +57,39 @@ E_BROCOLLI_ATK_1,Bro Colli hits you with a massive [color=red]Bicep Curl[/color]
 E_BROCOLLI_ATK_2,* Tactical Flex! Your eyes hurt.,* Taktický Flex! Bolia ťa oči.
 E_BROCOLLI_ATK_3,Bro Colli drops a [color=red]20kg Plate[/color] on your toes!,Bro Colli ti pustí [color=red]20kg kotúč[/color] na prsty!
 E_BROCOLLI_ATK_4,[color=red]MAX EFFORT DEADLIFT![/color] Pure chaos!,[color=red]MAXIMÁLNY MRTVÝ ŤAH![/color] Čistý chaos!
+E_BANANA_ENT_1,* [color=yellow]Bananarock[/color] slides into the mosh pit!,* [color=yellow]Bananarock[/color] vletel do mosh pitu!
+E_BANANA_DMG_1,[wave]That wasn't very punk rock of you![/wave],[wave]To nebolo veľmi punk-rockové od teba![/wave]
+E_BANANA_DMG_2,[wave]My peel! My beautiful mohawk![/wave],[wave]Moja šupka! Môj krásny číro![/wave]
+E_BANANA_IDLE_1,* Intense air guitar solo!,* Intenzívne sólo na vzdušnú gitaru!
+E_BANANA_IDLE_2,Potasium power!,Draslíková sila!
+E_BANANA_IDLE_3,* He's adjusting his mohawk with a sneer.,* Upravuje si číro s opovrhnutím.
+E_BANANA_INF_1,* A rebel without a peel.,* Rebel bez šupky.
+E_BANANA_INF_2,* Smells like [color=yellow]anarchy[/color] and fruit salad.,* Smrdí ako [color=yellow]anarchia[/color] a ovocný šalát.
+E_BANANA_ATK_1,Bananarock headbangs too hard and hits you!,"Bananarock headbanguje tak silno, až ťa trafí!"
+E_BANANA_ATK_2,* Stage Dive! He lands right on your face.,* Stage Dive! Pristál ti priamo na tvári.
+E_BANANA_ATK_3,* A screeching guitar riff blasts your ears!,* Škrípavý gitarový riff ti trhá uši!
+E_BANANA_ATK_4,[color=red]THE FORBIDDEN SLIP![/color],[color=red]ZAKÁZANÉ POŠMYKNUTIE![/color]
+E_BROTHERS_ENT_1,* [color=pink]Shroomy & Doomy[/color] trip into the battle!,* [color=pink]Shroomy a Doomy[/color] sa dokotúľali do boja!
+E_BROTHERS_DMG_1,[wave]Shroomy: Ouch! Doomy: I felt that too![/wave],[wave]Shroomy: Au! Doomy: Aj ja som to cítil![/wave]
+E_BROTHERS_DMG_2,"[wave]Double the pain, zero the fun![/wave]","[wave]Dvojitá bolesť, nulová sranda![/wave]"
+E_BROTHERS_IDLE_1,* They are arguing about who is taller.,"* Hádajú sa o tom, kto z nich je vyšší."
+E_BROTHERS_IDLE_2,* Shroomy is trying to look tough while Doomy sleeps.,"* Shroomy sa snaží vyzerať drsne, zatiaľ čo Doomy spí."
+E_BROTHERS_IDLE_3,"Two heads, one brain cell.","Dve hlavy, jedna mozgová bunka."
+E_BROTHERS_INF_1,"* They share everything, including a health bar.","* Zdieľajú všetko, vrátane baru so životom."
+E_BROTHERS_INF_2,* Weak against [color=cyan]logical arguments[/color].,* Slabí proti [color=cyan]logickým argumentom[/color].
+E_BROTHERS_ATK_1,Double Headbutt! They both have headaches now.,Dvojitý náraz hlavou! Obaja majú teraz migrénu.
+E_BROTHERS_ATK_2,"* Spore Cloud! It’s just confusing, honestly.",* Oblak spór! Je to úprimne len mätúce.
+E_BROTHERS_ATK_3,* They trip over each other and fall on you!,* Zakopli o seba a spadli priamo na teba!
+E_BROTHERS_ATK_4,[color=red]SYNCHRONIZED SPORE BLAST![/color],[color=red]SYNCHRONIZOVANÝ VÝBUCH SPÓR![/color]
+E_SHROOMZIE_ENT_1,* [color=pink]Shroomzie[/color] clicks her heels. That [color=yellow]giant eye[/color] is judging your outfit.,* [color=pink]Shroomzie[/color] zaklopkala opätkami. Jej [color=yellow]obrie oko[/color] práve skritizovalo tvoj outfit.
+E_SHROOMZIE_DMG_1,[wave]Watch the shoes! These are designer![/wave],[wave]Pozor na tie topánky! Sú od návrhára![/wave]
+E_SHROOMZIE_DMG_2,[wave]You're messing up my eyeliner![/wave],[wave]Rozmazávaš mi linku![/wave]
+E_SHROOMZIE_IDLE_1,* Shroomzie is practicing her runway walk.,* Shroomzie si trénuje svoju chôdzu po móle.
+E_SHROOMZIE_IDLE_2,"* The giant yellow eye blinks slowly, full of sass.","* Obrie žlté oko pomaly žmurká, plné opovrhnutia."
+E_SHROOMZIE_IDLE_3,* She looks expensive and dangerous.,* Vyzerá draho a nebezpečne.
+E_SHROOMZIE_INF_1,"* 100% Fungus, 0% Mercy, 5-inch heels.","* 100% huba, 0% zľutovania, 12-centimetrové štekle."
+E_SHROOMZIE_INF_2,* Her vision is 20/20. Literally. It's just one eye.,* Má zrak ako jastrab. Doslova. Tým jedným okom.
+E_SHROOMZIE_ATK_1,Shroomzie stomps on you with a [color=red]Stiletto Heel[/color]!,Shroomzie ťa prišliapla [color=red]Ihličkovým opätkom[/color]!
+E_SHROOMZIE_ATK_2,* A piercing gaze from the giant eye! You feel exposed.,* Prenikavý pohľad obrieho oka! Cítiš sa odhalená.
+E_SHROOMZIE_ATK_3,* She hits you with her designer handbag! It's full of bricks.,* Udrela ťa svojou kabelkou! Je plná tehál.
+E_SHROOMZIE_ATK_4,[color=red]RUNWAY SASSHOOOM![/color],[color=red]MÓLOVÁ KATASTROFA![/color]

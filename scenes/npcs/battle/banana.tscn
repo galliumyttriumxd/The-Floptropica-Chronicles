@@ -1,54 +1,53 @@
-[gd_scene load_steps=5 format=3 uid="uid://b1lahcsdju2fk"]
+[gd_scene load_steps=8 format=3 uid="uid://b1lahcsdju2fk"]
 
-[ext_resource type="Texture2D" uid="uid://k4aokqfgxdhn" path="res://assets/npcs/banana_H1.png" id="1_7yh3w"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_xonrn"]
-radius = 13.6791
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4dvvg"]
-size = Vector2(20.4019, 14.5728)
+[ext_resource type="Texture2D" uid="uid://xs5xdesdxvkb" path="res://assets/npcs/banana-a1.png" id="1_8rjrd"]
+[ext_resource type="Script" uid="uid://c12xvtofq0k5r" path="res://scripts/battle npc/banana.gd" id="1_cqxdm"]
+[ext_resource type="Texture2D" uid="uid://ytkym6253xe0" path="res://assets/npcs/banana-a2.png" id="2_cqxdm"]
+[ext_resource type="Texture2D" uid="uid://b1uspgmydoq1l" path="res://assets/npcs/banana damage.png" id="3_mne1r"]
+[ext_resource type="Texture2D" uid="uid://cjlx1xr1q8tyj" path="res://assets/npcs/banana-h1.png" id="4_uh2xq"]
+[ext_resource type="Texture2D" uid="uid://cxgt7pnoej0sb" path="res://assets/npcs/banana-h2.png" id="5_wciy4"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_04qyp"]
 animations = [{
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8rjrd")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cqxdm")
+}],
 "loop": true,
-"name": &"angry_1",
+"name": &"angry",
 "speed": 3.0
 }, {
-"frames": [],
-"loop": true,
-"name": &"angry_2",
-"speed": 3.0
-}, {
-"frames": [],
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_mne1r")
+}],
 "loop": false,
 "name": &"damage",
 "speed": 4.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("1_7yh3w")
+"texture": ExtResource("4_uh2xq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wciy4")
 }],
 "loop": true,
 "name": &"happy",
 "speed": 3.0
 }]
 
-[node name="Onion" type="StaticBody2D"]
-
-[node name="Area2D" type="Area2D" parent="." groups=["onion"]]
-
-[node name="AreaShape" type="CollisionShape2D" parent="Area2D"]
-position = Vector2(0, 4.8576)
-shape = SubResource("CircleShape2D_xonrn")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
-position = Vector2(2.31628e-07, 9.71518)
-shape = SubResource("RectangleShape2D_4dvvg")
+[node name="Banana" type="StaticBody2D"]
+script = ExtResource("1_cqxdm")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(3.40032, 2.4288)
 scale = Vector2(0.585008, 0.585008)
 sprite_frames = SubResource("SpriteFrames_04qyp")
-animation = &"happy"
-autoplay = "angry_2"
+animation = &"angry"
+autoplay = "angry"
+frame = 1
+frame_progress = 0.198583
