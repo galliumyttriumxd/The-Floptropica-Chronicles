@@ -54,21 +54,34 @@ func save_game(player: Node):
 	ResourceSaver.save(inventory_data, INVENTORY_DATA_FILE_PATH)
 	
 
-func save_volume(v_music, v_sfx):
+func save_volume(v_master: float, v_music: float, v_sfx: float):
 	var save_data := SaveSettings.new()
+	save_data.volume_master = v_master
 	save_data.volume_music = v_music
 	save_data.volume_sfx = v_sfx
 	
-	ResourceSaver.save(save_data, SETTINGS_FILE_PATH)
-#func load_volume():
-	#if not ResourceLoader.exists(SETTINGS_FILE_PATH):
-		#return 1.0  # default volume
-#
-	#var save_data: SaveSettings = ResourceLoader.load(SETTINGS_FILE_PATH)
-	#if save_data == null:
-		#return 1.0
-#
-	#return save_data.volume_music
+	var error = ResourceSaver.save(save_data, SETTINGS_FILE_PATH)
+
+func load_and_apply_volume():
+	if not ResourceLoader.exists(SETTINGS_FILE_PATH):
+		return 
+
+	var save_data: SaveSettings = ResourceLoader.load(SETTINGS_FILE_PATH)
+	
+	if save_data:
+		_set_bus_vol("Master", save_data.volume_master)
+		_set_bus_vol("Music", save_data.volume_music)
+		_set_bus_vol("SFX", save_data.volume_sfx)
+		
+		return save_data
+
+func _set_bus_vol(bus_name: String, value: float):
+	var bus_id = AudioServer.get_bus_index(bus_name)
+	if bus_id != -1:
+		var db = linear_to_db(max(value, 0.0001))
+		AudioServer.set_bus_volume_db(bus_id, db)
+		
+	
 func load_game(player: Node) -> void:
 	if not ResourceLoader.exists(PLAYER_DATA_FILE_PATH):
 		return
@@ -91,6 +104,8 @@ func load_game(player: Node) -> void:
 		Globals.box_positions = props_data.prop_positions
 	player.get_tree().call_group("torches", "check_if_used")
 	player.get_tree().call_group("box", "load_box_position")
+	
+	
 func load_scene():
 	if not ResourceLoader.exists(LEVEL_DATA_FILE_PATH):
 		print("Loading scene error :c")
@@ -107,38 +122,3 @@ func save_spells():
 	var inventory_data = ResourceLoader.load(INVENTORY_DATA_FILE_PATH)
 	inventory_data.SavedSpells = Globals.unlocked_spells
 	ResourceSaver.save(inventory_data, INVENTORY_DATA_FILE_PATH)
-#
-#func save_props():
-#
-	#var props_data := PropsData.new()
-#
-	#var boxes = get_tree().get_nodes_in_group("box")
-	#for box in boxes:
-		#props_data.prop_positions[box.name] = box.position
-#
-#
-	#var torches = get_tree().get_nodes_in_group("torches")
-	#for torch in torches:
-		#props_data.used_torches[torch.name] = torch.is_used
-		#
-	#ResourceSaver.save(props_data, PROPS_DATA_FILE_PATH)
-	#print("Props saved!")
-#
-
-#func load_props():
-	#if not ResourceLoader.exists(PROPS_DATA_FILE_PATH):
-		#return
-		#
-	#var props_data: PropsData = ResourceLoader.load(PROPS_DATA_FILE_PATH)
-	#if props_data:
-		#var boxes = get_tree().get_nodes_in_group("box")
-		#for box in boxes:
-			#if props_data.prop_positions.has(box.name):
-				#box.position = props_data.prop_positions[box.name]
-#
-		#var torches = get_tree().get_nodes_in_group("torches")
-		#for torch in torches:
-			#if props_data.used_torches.has(torch.name):
-				#torch.is_used = props_data.used_torches[torch.name]
-				#if torch.is_used:
-					#torch.sequence_ui.hide()

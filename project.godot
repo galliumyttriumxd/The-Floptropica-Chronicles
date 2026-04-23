@@ -14,10 +14,14 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 [application]
 
-config/name="Maturitný Projekt"
+config/name="The Floptropica Chronicles"
 run/main_scene="uid://bngfhhhtt1qk6"
 config/features=PackedStringArray("4.6", "Mobile")
-config/icon="res://icon.svg"
+config/icon="uid://bgvy1ll6pswpn"
+
+[audio]
+
+buses/default_bus_layout="uid://doxepelxl6ffv"
 
 [autoload]
 

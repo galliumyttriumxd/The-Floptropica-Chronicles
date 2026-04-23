@@ -4,7 +4,6 @@ extends Control
 
 @onready var main_buttons: VBoxContainer = $"Main Buttons"
 @onready var title: RichTextLabel = $Title
-@onready var avacado: Sprite2D = $Avacado
 
 @export var speed: float  # degrees per second
 
