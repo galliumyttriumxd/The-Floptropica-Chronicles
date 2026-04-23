@@ -1,30 +1,26 @@
-[gd_resource type="Theme" load_steps=13 format=3 uid="uid://dww82j87mfkat"]
+[gd_resource type="Theme" format=3 uid="uid://dww82j87mfkat"]
 
 [ext_resource type="Texture2D" uid="uid://cc16sgor5of61" path="res://assets/UI/button.png" id="1_ihngy"]
 [ext_resource type="Texture2D" uid="uid://cwf5oa5jpqmw1" path="res://assets/UI/button2.png" id="1_jnd74"]
 [ext_resource type="Texture2D" uid="uid://c0p1a6pvxk2w7" path="res://assets/UI/button3.png" id="2_kspi0"]
 [ext_resource type="FontFile" uid="uid://dkt1pfnyc77kf" path="res://assets/fonts/pixelpurl.ttf" id="4_uvwpq"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kspi0"]
-content_margin_left = 0.0
-content_margin_top = 0.0
-content_margin_right = 0.0
-content_margin_bottom = 0.0
-texture = ExtResource("1_jnd74")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 2.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1l7gl"]
+texture = ExtResource("2_kspi0")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uvwpq"]
 content_margin_left = 0.0
 content_margin_top = 0.0
 content_margin_right = 0.0
 texture = ExtResource("2_kspi0")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 2.0
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hb58h"]
 content_margin_left = 10.0
@@ -32,10 +28,17 @@ content_margin_top = 12.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
 texture = ExtResource("1_ihngy")
-texture_margin_left = 2.0
-texture_margin_top = 2.0
-texture_margin_right = 2.0
-texture_margin_bottom = 2.0
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ynn0i"]
+texture = ExtResource("1_jnd74")
+texture_margin_left = 3.0
+texture_margin_top = 3.0
+texture_margin_right = 3.0
+texture_margin_bottom = 3.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jnd74"]
 bg_color = Color(0.686571, 0.438854, 0.650252, 1)
@@ -74,9 +77,10 @@ bg_color = Color(0.713158, 0.522929, 0.730296, 1)
 [resource]
 default_font = ExtResource("4_uvwpq")
 Button/font_sizes/font_size = 32
-Button/styles/focus = SubResource("StyleBoxTexture_kspi0")
+Button/styles/focus = SubResource("StyleBoxTexture_1l7gl")
 Button/styles/hover = SubResource("StyleBoxTexture_uvwpq")
 Button/styles/normal = SubResource("StyleBoxTexture_hb58h")
+Button/styles/pressed = SubResource("StyleBoxTexture_ynn0i")
 HSlider/styles/grabber_area = SubResource("StyleBoxFlat_jnd74")
 HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_kspi0")
 Panel/styles/panel = SubResource("StyleBoxFlat_uvwpq")

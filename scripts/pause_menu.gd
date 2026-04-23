@@ -19,7 +19,7 @@ func _on_back_pressed() -> void:
 	
 
 func _on_quit_pressed() -> void:
-	#get_tree().quit()
+	Globals.reset_values()
 	panel.visible = false
 	buttons_paused.visible = false
 	

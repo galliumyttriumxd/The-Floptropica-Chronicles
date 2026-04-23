@@ -1,4 +1,4 @@
-[gd_scene load_steps=19 format=3 uid="uid://b52uafdp2nis3"]
+[gd_scene format=3 uid="uid://b52uafdp2nis3"]
 
 [ext_resource type="Script" uid="uid://ds0l4ka3qhihc" path="res://scripts/user_ui.gd" id="1_gcgur"]
 [ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="2_5movl"]
@@ -87,7 +87,7 @@ _data = {
 &"vision_on": SubResource("Animation_hb58h")
 }
 
-[node name="User UI" type="Control"]
+[node name="User UI" type="Control" unique_id=831528265]
 z_index = 100
 layout_mode = 3
 anchors_preset = 0
@@ -95,7 +95,7 @@ mouse_filter = 2
 script = ExtResource("1_gcgur")
 slowdown_scale = 0.7
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=697800165]
 modulate = Color(1, 1, 1, 0)
 material = SubResource("ShaderMaterial_5emg6")
 layout_mode = 1
@@ -106,12 +106,12 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=793443366]
 stream = ExtResource("2_5movl")
 autoplay = true
 bus = &"Music"
 
-[node name="Pause Menu" parent="." instance=ExtResource("3_hb58h")]
+[node name="Pause Menu" parent="." unique_id=1241494589 instance=ExtResource("3_hb58h")]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -122,7 +122,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Pause Button" type="Button" parent="."]
+[node name="Pause Button" type="Button" parent="." unique_id=689073908]
 layout_mode = 1
 offset_left = -71.0
 offset_top = 14.0
@@ -135,7 +135,7 @@ shortcut = SubResource("Shortcut_5movl")
 icon = ExtResource("5_vmw5c")
 icon_alignment = 1
 
-[node name="UseSpell Button" type="Button" parent="."]
+[node name="UseSpell Button" type="Button" parent="." unique_id=723688828]
 visible = false
 layout_mode = 1
 anchors_preset = 1
@@ -152,7 +152,7 @@ shortcut = SubResource("Shortcut_5movl")
 text = "Use spell"
 icon_alignment = 1
 
-[node name="Health Bar" type="ProgressBar" parent="."]
+[node name="Health Bar" type="ProgressBar" parent="." unique_id=1235434088]
 visible = false
 layout_mode = 1
 anchors_preset = 1
@@ -169,15 +169,13 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_5movl")
 value = 1.0
 show_percentage = false
 
-[node name="DialogueBox" parent="." instance=ExtResource("5_hb58h")]
+[node name="DialogueBox" parent="." unique_id=1496533347 instance=ExtResource("5_hb58h")]
 layout_mode = 1
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
-libraries = {
-&"": SubResource("AnimationLibrary_rxmga")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=685678065]
+libraries/ = SubResource("AnimationLibrary_rxmga")
 
-[node name="NoteStrip" parent="." instance=ExtResource("9_5emg6")]
+[node name="NoteStrip" parent="." unique_id=1689327473 instance=ExtResource("9_5emg6")]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -193,17 +191,17 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="SpellBook" parent="." instance=ExtResource("7_7x5oo")]
+[node name="SpellBook" parent="." unique_id=1521363872 instance=ExtResource("7_7x5oo")]
 visible = false
 layout_mode = 1
 mouse_filter = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="."]
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=2091354151]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Player Stats" type="RichTextLabel" parent="."]
+[node name="Player Stats" type="RichTextLabel" parent="." unique_id=1330758338]
 visible = false
 layout_mode = 1
 anchors_preset = 5

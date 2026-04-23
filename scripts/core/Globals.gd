@@ -49,11 +49,17 @@ var box_positions := {}
 var using_ability := false
 var force_ability := false
 
+var dialogue_active := false
+
 func change_camera_limits(left: int, right: int, top: int, bottom: int):
 	if camera:
 		camera.limit_left = left
 		camera.limit_right = right
 		camera.limit_top = top
 		camera.limit_bottom = bottom
-	else:
-		print("Flop! Kamera nie je priradená v Globals.")
+
+func reset_values():
+	unlocked_spells = []
+	unlocked_clefs = []
+	used_torch = {}
+	box_positions = {}

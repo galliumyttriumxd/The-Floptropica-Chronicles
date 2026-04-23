@@ -40,7 +40,7 @@ func update_stats():
 	})
 func _on_pause_button_pressed() -> void:
 	
-	if Globals.using_ability == false:
+	if !Globals.using_ability and !spellbook_open and !Globals.dialogue_active:
 		pause_menu.visible = true
 		$"Pause Button".disabled = true
 		$"Pause Button".visible = false
@@ -50,13 +50,13 @@ func _on_pause_button_pressed() -> void:
 
 func _input(event):
 	
-	if event.is_action_pressed("ability") and get_tree().paused == false:
+	if event.is_action_pressed("ability") and get_tree().paused == false and spellbook_open == false:
 		start_vision()
 
 	if event.is_action_released("ability") and !Globals.force_ability:
 		stop_vision()
 		
-	if event.is_action_pressed("spellbook") and get_tree().paused == false and note_strip_open == false:
+	if event.is_action_pressed("spellbook") and get_tree().paused == false and note_strip_open == false and !vision_enabled and !Globals.dialogue_active:
 		open_spellbook()
 	
 	if event.is_action_pressed("use_spell") and get_tree().paused == false and spellbook_open == false:
@@ -68,10 +68,9 @@ func _input(event):
 
 	if event.is_action_released("view player stats"):
 		player_stats.visible = false
-	
 
 func start_vision():
-	if vision_enabled: return
+	if vision_enabled or Globals.dialogue_active: return
 	vision_enabled = true
 	Globals.using_ability = true
 	animation_player.play("vision_on")
@@ -111,7 +110,6 @@ func open_spell_selection():
 		Globals.can_move = true
 
 func _process(delta):
-	# FORCE ABILITY LOGIC
 	if Globals.force_ability and !vision_enabled:
 		start_vision()
 	elif !Globals.force_ability and vision_enabled and !Input.is_action_pressed("ability"):

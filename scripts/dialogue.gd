@@ -22,17 +22,20 @@ func start_dialogue(lines: Array):
 	show_text()
 
 func show_text():
+	
 	if current_line_index < dialogue_lines.size():
 		emit_signal("dialogue_started")
 		set_process_input(true)
 		pozadie.visible = true
 		label.visible = true
+		Globals.dialogue_active = true
 		label.text = dialogue_lines[current_line_index]
 		label.visible_ratio = 0.0
 		timer.start()
 	else:
 		pozadie.visible = false
 		label.visible = false
+		Globals.dialogue_active = false
 		timer.stop()
 		current_line_index = 0
 		set_process_input(false)

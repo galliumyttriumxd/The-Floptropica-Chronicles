@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://ducyglsfotsj7"]
+[gd_scene format=3 uid="uid://ducyglsfotsj7"]
 
 [ext_resource type="Script" uid="uid://dhhe6njp5scrh" path="res://scripts/pause_menu.gd" id="1_n87rw"]
 [ext_resource type="Texture2D" uid="uid://cag534ao2w5fo" path="res://assets/UI/menu settings.png" id="2_5d2l8"]
@@ -23,14 +23,14 @@ keycode = 4194305
 [sub_resource type="Shortcut" id="Shortcut_5d2l8"]
 events = [SubResource("InputEventKey_kukqi")]
 
-[node name="Pause Menu" type="Control"]
+[node name="Pause Menu" type="Control" unique_id=1263517439]
 layout_mode = 3
 anchors_preset = 0
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_n87rw")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=662387631]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -45,7 +45,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_5d2l8")
 
-[node name="Buttons Paused" type="VBoxContainer" parent="."]
+[node name="Buttons Paused" type="VBoxContainer" parent="." unique_id=1984945597]
 process_mode = 3
 layout_mode = 1
 anchors_preset = 8
@@ -62,14 +62,14 @@ grow_vertical = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="Paused" type="Label" parent="Buttons Paused"]
+[node name="Paused" type="Label" parent="Buttons Paused" unique_id=668401917]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 0.2, 1)
 theme_override_font_sizes/font_size = 50
 text = "PAUSED_LABEL"
 horizontal_alignment = 1
 
-[node name="Continue" type="Button" parent="Buttons Paused"]
+[node name="Continue" type="Button" parent="Buttons Paused" unique_id=1841252341]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
@@ -77,21 +77,21 @@ theme = ExtResource("2_kukqi")
 shortcut = SubResource("Shortcut_kukqi")
 text = "CONTINUE_BTN"
 
-[node name="Settings" type="Button" parent="Buttons Paused"]
+[node name="Settings" type="Button" parent="Buttons Paused" unique_id=459645002]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource("2_kukqi")
 text = "SETTINGS_BTN"
 
-[node name="Quit" type="Button" parent="Buttons Paused"]
+[node name="Quit" type="Button" parent="Buttons Paused" unique_id=1163463699]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
 theme = ExtResource("2_kukqi")
 text = "QUIT_BTN"
 
-[node name="Settings" parent="." instance=ExtResource("2_myx47")]
+[node name="Settings" parent="." unique_id=1713699254 instance=ExtResource("2_myx47")]
 process_mode = 3
 visible = false
 layout_mode = 1
@@ -103,7 +103,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Back" type="Button" parent="Settings"]
+[node name="Back" type="Button" parent="Settings" unique_id=551084708]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

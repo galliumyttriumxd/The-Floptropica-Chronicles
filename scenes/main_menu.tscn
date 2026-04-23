@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://bngfhhhtt1qk6"]
+[gd_scene format=4 uid="uid://bngfhhhtt1qk6"]
 
 [ext_resource type="Script" uid="uid://dpgoergkqssuo" path="res://scripts/main_menu.gd" id="1_wu84c"]
 [ext_resource type="AudioStream" uid="uid://ce1v0hxabnlhd" path="res://music/Cupid (Jiafei and Cupcakke Remix.) - JiafeiVEVO.mp3" id="3_rtw2f"]
@@ -86,7 +86,7 @@ physics_layer_0/collision_layer = 1
 physics_layer_0/physics_material = SubResource("PhysicsMaterial_dga24")
 sources/0 = SubResource("TileSetAtlasSource_oa1go")
 
-[node name="Main  Menu" type="Control"]
+[node name="Main  Menu" type="Control" unique_id=1242417959]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -96,14 +96,13 @@ grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_wu84c")
-speed = 5.0
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=1377905345]
 stream = ExtResource("3_rtw2f")
 autoplay = true
 bus = &"Music"
 
-[node name="Title" type="RichTextLabel" parent="."]
+[node name="Title" type="RichTextLabel" parent="." unique_id=1297720362]
 z_index = 1
 layout_mode = 1
 anchors_preset = 5
@@ -120,51 +119,52 @@ text = "[wave amp=25][rainbow freq=0.2 sat=0.5]The Floptropica Chronicles[/rainb
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Main Buttons" type="VBoxContainer" parent="."]
+[node name="Main Buttons" type="VBoxContainer" parent="." unique_id=794872019]
 z_index = 5
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
+offset_left = 22.0
 offset_top = -145.0
-offset_right = 188.0
+offset_right = 210.0
 offset_bottom = 145.0
 grow_vertical = 2
 theme = ExtResource("5_oa1go")
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="DEMO" type="Button" parent="Main Buttons"]
+[node name="DEMO" type="Button" parent="Main Buttons" unique_id=2000523441]
 layout_mode = 2
 size_flags_vertical = 0
 text = "DEMO"
 
-[node name="NewGame" type="Button" parent="Main Buttons"]
+[node name="NewGame" type="Button" parent="Main Buttons" unique_id=1366012662]
 layout_mode = 2
 size_flags_vertical = 0
 theme = ExtResource("5_oa1go")
 text = "NEW_GAME_BTN"
 
-[node name="Continue" type="Button" parent="Main Buttons"]
+[node name="Continue" type="Button" parent="Main Buttons" unique_id=2089729447]
 layout_mode = 2
 size_flags_vertical = 0
 text = "CONTINUE_BTN"
 
-[node name="Play Sound" type="AudioStreamPlayer" parent="Main Buttons/Continue"]
+[node name="Play Sound" type="AudioStreamPlayer" parent="Main Buttons/Continue" unique_id=1613747572]
 stream = ExtResource("4_8ln24")
 bus = &"SFX"
 
-[node name="Settings" type="Button" parent="Main Buttons"]
+[node name="Settings" type="Button" parent="Main Buttons" unique_id=824282986]
 layout_mode = 2
 size_flags_vertical = 0
 text = "SETTINGS_BTN"
 
-[node name="Quit" type="Button" parent="Main Buttons"]
+[node name="Quit" type="Button" parent="Main Buttons" unique_id=1086743895]
 layout_mode = 2
 size_flags_vertical = 0
 text = "QUIT_BTN"
 
-[node name="Settings" parent="." instance=ExtResource("4_oa1go")]
+[node name="Settings" parent="." unique_id=817427562 instance=ExtResource("4_oa1go")]
 visible = false
 z_index = 6
 layout_mode = 1
@@ -176,7 +176,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Back" type="Button" parent="Settings"]
+[node name="Back" type="Button" parent="Settings" unique_id=2129576414]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -194,7 +194,7 @@ size_flags_vertical = 8
 theme = ExtResource("5_oa1go")
 text = "Back"
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=35042305]
 visible = false
 z_index = 13
 layout_mode = 1
@@ -211,7 +211,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("5_oa1go")
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1515918025]
 layout_mode = 2
 theme = ExtResource("5_oa1go")
 theme_override_constants/margin_left = 10
@@ -219,145 +219,145 @@ theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1209030937]
 layout_mode = 2
 theme = ExtResource("5_oa1go")
 theme_override_constants/separation = 9
 
-[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1518506295]
 layout_mode = 2
 text = "CONFIRM_NEW_GAME"
 horizontal_alignment = 1
 
-[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Label2" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=398295410]
 layout_mode = 2
 text = "OVERWRITE_WARNING"
 horizontal_alignment = 1
 
-[node name="Proceed" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Proceed" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=227755960]
 layout_mode = 2
 theme = ExtResource("5_oa1go")
 theme_override_font_sizes/font_size = 15
 text = "Proceed"
 
-[node name="Cancel" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+[node name="Cancel" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=890334514]
 layout_mode = 2
 theme = ExtResource("5_oa1go")
 theme_override_font_sizes/font_size = 15
 text = "Cancel"
 
-[node name="Node2D2" type="Node2D" parent="."]
+[node name="Node2D2" type="Node2D" parent="." unique_id=230838948]
 z_index = -100
 
-[node name="TileMapLayer" type="TileMapLayer" parent="Node2D2"]
+[node name="TileMapLayer" type="TileMapLayer" parent="Node2D2" unique_id=1339782759]
 z_index = -2
 tile_map_data = PackedByteArray("AAAAAAAAAAAFAAEAAAABAAEAAAAFAAEAAAACAAEAAAAFAAEAAAACAAIAAAAFAAEAAAADAAIAAAAFAAEAAAAEAAIAAAAFAAEAAAAEAAMAAAAFAAEAAAAFAAMAAAAGAAEAAAAGAAQAAAAFAAEAAAAHAAQAAAAFAAEAAAAIAAUAAAAFAAEAAAAJAAUAAAAFAAEAAAAKAAUAAAAFAAEAAAALAAUAAAAFAAAAAAAMAAUAAAAFAAEAAAANAAUAAAAFAAEAAAAOAAUAAAAFAAEAAAAAAP//AAAFAAEAAAAAAAEAAAAFAAEAAAAAAAIAAAAFAAEAAAAAAAMAAAAFAAEAAAAAAAQAAAAFAAEAAAAAAAUAAAAFAAEAAAAAAAYAAAAFAAEAAAAAAAcAAAAFAAEAAAAAAAgAAAAFAAEAAAAAAAkAAAAFAAEAAAAAAAoAAAAFAAEAAAAAAAsAAAAFAAEAAAAAAAwAAAAFAAEAAAAAAA0AAAAFAAEAAAAAAA4AAAAFAAEAAAABAP//AAAFAAEAAAABAAAAAAAFAAEAAAABAAIAAAAFAAEAAAABAAMAAAAFAAEAAAABAAQAAAAFAAEAAAABAAUAAAAFAAEAAAABAAYAAAAFAAEAAAABAAcAAAAFAAEAAAABAAgAAAAGAAEAAAABAAkAAAAFAAEAAAABAAoAAAAFAAEAAAABAAsAAAAFAAEAAAABAAwAAAAFAAEAAAABAA0AAAAFAAEAAAABAA4AAAAFAAEAAAACAP//AAAFAAEAAAACAAAAAAAFAAEAAAACAAMAAAAGAAEAAAACAAQAAAAFAAEAAAACAAUAAAAFAAEAAAACAAYAAAAFAAEAAAACAAcAAAAFAAEAAAACAAgAAAAFAAEAAAACAAkAAAAFAAEAAAACAAoAAAAFAAEAAAACAAsAAAAFAAEAAAACAAwAAAAFAAEAAAACAA0AAAAFAAEAAAACAA4AAAAFAAEAAAADAP//AAAFAAEAAAADAAAAAAAGAAEAAAADAAEAAAAFAAEAAAADAAMAAAAFAAEAAAADAAQAAAAFAAEAAAADAAUAAAAFAAEAAAADAAYAAAAGAAEAAAADAAcAAAAFAAEAAAADAAgAAAAFAAEAAAADAAkAAAAFAAEAAAADAAoAAAAFAAEAAAADAAsAAAAFAAEAAAADAAwAAAAFAAEAAAADAA0AAAAFAAEAAAADAA4AAAAFAAEAAAAEAP//AAAFAAEAAAAEAAAAAAAFAAEAAAAEAAEAAAAFAAEAAAAEAAQAAAAFAAEAAAAEAAUAAAAFAAEAAAAEAAYAAAAGAAEAAAAEAAcAAAAFAAEAAAAEAAgAAAAFAAEAAAAEAAkAAAAFAAEAAAAEAAoAAAAFAAEAAAAEAAsAAAAFAAEAAAAEAAwAAAAFAAEAAAAEAA0AAAAFAAEAAAAEAA4AAAAFAAEAAAAFAP//AAAFAAEAAAAFAAAAAAAFAAEAAAAFAAEAAAAFAAEAAAAFAAIAAAAFAAEAAAAFAAQAAAAFAAEAAAAFAAUAAAAFAAEAAAAFAAYAAAAFAAEAAAAFAAcAAAAFAAEAAAAFAAgAAAAFAAEAAAAFAAkAAAAGAAEAAAAFAAoAAAAFAAEAAAAFAAsAAAAFAAEAAAAFAAwAAAAFAAEAAAAFAA0AAAAFAAEAAAAFAA4AAAAFAAEAAAAGAP//AAAFAAEAAAAGAAAAAAAFAAEAAAAGAAEAAAAFAAEAAAAGAAIAAAAGAAEAAAAGAAMAAAAFAAEAAAAGAAUAAAAFAAEAAAAGAAYAAAAFAAEAAAAGAAcAAAAFAAEAAAAGAAgAAAAFAAEAAAAGAAkAAAAFAAEAAAAGAAoAAAAFAAEAAAAGAAsAAAAFAAEAAAAGAAwAAAAFAAEAAAAGAA0AAAAFAAEAAAAGAA4AAAAFAAEAAAAHAP//AAAFAAEAAAAHAAAAAAAFAAEAAAAHAAEAAAAFAAEAAAAHAAIAAAAFAAEAAAAHAAMAAAAFAAEAAAAHAAUAAAAFAAEAAAAHAAYAAAAFAAEAAAAHAAcAAAAFAAEAAAAHAAgAAAAFAAEAAAAHAAkAAAAFAAEAAAAHAAoAAAAFAAEAAAAHAAsAAAAFAAEAAAAHAAwAAAAFAAEAAAAHAA0AAAAFAAEAAAAHAA4AAAAFAAEAAAAIAP//AAAFAAEAAAAIAAAAAAAFAAEAAAAIAAEAAAAFAAEAAAAIAAIAAAAFAAEAAAAIAAMAAAAFAAEAAAAIAAQAAAAFAAEAAAAIAAYAAAAFAAAAAAAIAAcAAAAFAAAAAAAIAAgAAAAFAAEAAAAIAAkAAAAFAAEAAAAIAAoAAAAFAAEAAAAIAAsAAAAFAAEAAAAIAAwAAAAFAAEAAAAIAA0AAAAFAAEAAAAIAA4AAAAFAAEAAAAJAP//AAAFAAEAAAAJAAAAAAAFAAAAAAAJAAEAAAAFAAEAAAAJAAIAAAAFAAEAAAAJAAMAAAAFAAEAAAAJAAQAAAAGAAEAAAAJAAYAAAAFAAAAAAAJAAcAAAAFAAAAAAAJAAgAAAAFAAEAAAAJAAkAAAAFAAEAAAAJAAoAAAAFAAEAAAAJAAsAAAAFAAEAAAAJAAwAAAAFAAEAAAAJAA0AAAAFAAEAAAAJAA4AAAAFAAEAAAAKAP//AAAFAAEAAAAKAAAAAAAFAAEAAAAKAAEAAAAGAAEAAAAKAAIAAAAFAAEAAAAKAAMAAAAGAAEAAAAKAAQAAAAGAAEAAAAKAAYAAAAFAAEAAAAKAAcAAAAFAAEAAAAKAAgAAAAFAAEAAAAKAAkAAAAFAAEAAAAKAAoAAAAFAAEAAAAKAAsAAAAFAAEAAAAKAAwAAAAFAAEAAAAKAA0AAAAFAAEAAAAKAA4AAAAFAAEAAAALAP//AAAFAAEAAAALAAAAAAAFAAEAAAALAAEAAAAFAAEAAAALAAIAAAAFAAEAAAALAAMAAAAGAAEAAAALAAQAAAAGAAEAAAALAAYAAAAFAAIAAAALAAcAAAAFAAMAAAALAAgAAAAFAAMAAAALAAkAAAAFAAMAAAALAAoAAAAFAAQAAAALAAsAAAAFAAEAAAALAAwAAAAFAAEAAAALAA0AAAAFAAEAAAALAA4AAAAFAAEAAAAMAP//AAAFAAEAAAAMAAAAAAAFAAAAAAAMAAEAAAAFAAEAAAAMAAIAAAAFAAEAAAAMAAMAAAAFAAEAAAAMAAQAAAAFAAEAAAAMAAYAAAAGAAIAAAAMAAcAAAAGAAMAAAAMAAgAAAAGAAMAAAAMAAkAAAAGAAMAAAAMAAoAAAAGAAQAAAAMAAsAAAAFAAEAAAAMAAwAAAAFAAEAAAAMAA0AAAAFAAEAAAAMAA4AAAAFAAEAAAANAP//AAAFAAEAAAANAAAAAAAFAAEAAAANAAEAAAAGAAEAAAANAAIAAAAFAAEAAAANAAMAAAAFAAEAAAANAAQAAAAFAAEAAAANAAYAAAAGAAIAAAANAAcAAAAGAAMAAAANAAgAAAAGAAMAAAANAAkAAAAGAAMAAAANAAoAAAAGAAQAAAANAAsAAAAFAAEAAAANAAwAAAAFAAEAAAANAA0AAAAFAAEAAAANAA4AAAAFAAEAAAAOAP//AAAFAAEAAAAOAAAAAAAFAAEAAAAOAAEAAAAFAAEAAAAOAAIAAAAFAAEAAAAOAAMAAAAFAAEAAAAOAAQAAAAFAAEAAAAOAAYAAAAGAAIAAAAOAAcAAAAGAAMAAAAOAAgAAAAGAAMAAAAOAAkAAAAGAAMAAAAOAAoAAAAGAAQAAAAOAAsAAAAFAAEAAAAOAAwAAAAFAAEAAAAOAA0AAAAFAAEAAAAOAA4AAAAFAAEAAAAPAP//AAAFAAEAAAAPAAAAAAAFAAEAAAAPAAEAAAAFAAEAAAAPAAIAAAAFAAEAAAAPAAMAAAAGAAEAAAAPAAQAAAAFAAMAAAAPAAUAAAAFAAMAAAAPAAYAAAAGAAUAAAAPAAcAAAAGAAMAAAAPAAgAAAAGAAMAAAAPAAkAAAAGAAMAAAAPAAoAAAAGAAQAAAAPAAsAAAAFAAEAAAAPAAwAAAAFAAEAAAAPAA0AAAAFAAEAAAAPAA4AAAAFAAEAAAAQAP//AAAFAAEAAAAQAAAAAAAFAAEAAAAQAAEAAAAFAAEAAAAQAAIAAAAFAAEAAAAQAAMAAAAGAAIAAAAQAAQAAAAGAAMAAAAQAAUAAAAGAAMAAAAQAAYAAAAGAAMAAAAQAAcAAAAGAAMAAAAQAAgAAAAGAAMAAAAQAAkAAAAGAAMAAAAQAAoAAAAGAAQAAAAQAAsAAAAFAAEAAAAQAAwAAAAFAAEAAAAQAA0AAAAFAAEAAAAQAA4AAAAFAAEAAAARAP//AAAFAAEAAAARAAAAAAAFAAEAAAARAAEAAAAGAAEAAAARAAIAAAAGAAEAAAARAAMAAAAGAAIAAAARAAQAAAAGAAMAAAARAAUAAAAGAAMAAAARAAYAAAAGAAMAAAARAAcAAAAGAAMAAAARAAgAAAAGAAMAAAARAAkAAAAGAAMAAAARAAoAAAAGAAQAAAARAAsAAAAFAAEAAAARAAwAAAAFAAEAAAARAA0AAAAFAAEAAAARAA4AAAAFAAEAAAASAP//AAAFAAEAAAASAAAAAAAFAAEAAAASAAEAAAAFAAEAAAASAAIAAAAFAAEAAAASAAMAAAAGAAIAAAASAAQAAAAGAAMAAAASAAUAAAAGAAMAAAASAAYAAAAGAAMAAAASAAcAAAAGAAMAAAASAAgAAAAGAAMAAAASAAkAAAAGAAMAAAASAAoAAAAGAAQAAAASAAsAAAAFAAEAAAASAAwAAAAFAAEAAAASAA0AAAAFAAEAAAASAA4AAAAFAAEAAAATAP//AAAFAAEAAAATAAAAAAAFAAEAAAATAAEAAAAFAAEAAAATAAIAAAAFAAEAAAATAAMAAAAGAAIAAAATAAQAAAAGAAMAAAATAAUAAAAGAAMAAAATAAYAAAAGAAMAAAATAAcAAAAGAAMAAAATAAgAAAAGAAMAAAATAAkAAAAGAAMAAAATAAoAAAAGAAQAAAATAAsAAAAFAAEAAAATAAwAAAAFAAEAAAATAA0AAAAFAAEAAAATAA4AAAAFAAEAAAAUAP//AAAFAAEAAAAUAAAAAAAFAAEAAAAUAAEAAAAFAAEAAAAUAAIAAAAFAAEAAAAUAAMAAAAGAAIAAAAUAAQAAAAGAAMAAAAUAAUAAAAGAAMAAAAUAAYAAAAGAAMAAAAUAAcAAAAGAAMAAAAUAAgAAAAGAAMAAAAUAAkAAAAGAAMAAAAUAAoAAAAGAAQAAAAUAAsAAAAFAAEAAAAUAAwAAAAFAAEAAAAUAA0AAAAFAAEAAAAUAA4AAAAFAAEAAAAVAP//AAAFAAEAAAAVAAAAAAAFAAEAAAAVAAEAAAAFAAEAAAAVAAIAAAAFAAEAAAAVAAMAAAAFAAEAAAAVAAQAAAAFAAEAAAAVAAUAAAAFAAEAAAAVAAYAAAAFAAEAAAAVAAcAAAAFAAEAAAAVAAgAAAAFAAEAAAAVAAkAAAAFAAEAAAAVAAoAAAAGAAQAAAAVAAsAAAAFAAEAAAAVAAwAAAAFAAEAAAAVAA0AAAAFAAEAAAAVAA4AAAAFAAEAAAAWAP//AAAFAAEAAAAWAAAAAAAFAAEAAAAWAAEAAAAFAAEAAAAWAAIAAAAFAAEAAAAWAAMAAAAFAAEAAAAWAAQAAAAFAAEAAAAWAAUAAAAFAAEAAAAWAAYAAAAFAAEAAAAWAAcAAAAFAAEAAAAWAAgAAAAFAAEAAAAWAAkAAAAFAAEAAAAWAAoAAAAFAAEAAAAWAAsAAAAFAAEAAAAWAAwAAAAFAAEAAAAWAA0AAAAFAAEAAAAWAA4AAAAFAAEAAAA=")
 tile_set = SubResource("TileSet_tbmy8")
 metadata/_edit_lock_ = true
 
-[node name="StoneProp" parent="Node2D2" instance=ExtResource("7_5dd4i")]
+[node name="StoneProp" parent="Node2D2" unique_id=1879675578 instance=ExtResource("7_5dd4i")]
 position = Vector2(230, 48)
 
-[node name="StoneProp2" parent="Node2D2" instance=ExtResource("7_5dd4i")]
+[node name="StoneProp2" parent="Node2D2" unique_id=862739075 instance=ExtResource("7_5dd4i")]
 position = Vector2(272, 48)
 
-[node name="StoneProp3" parent="Node2D2" instance=ExtResource("7_5dd4i")]
+[node name="StoneProp3" parent="Node2D2" unique_id=1607108278 instance=ExtResource("7_5dd4i")]
 position = Vector2(252, 27)
 
-[node name="Bush1" type="Sprite2D" parent="Node2D2"]
+[node name="Bush1" type="Sprite2D" parent="Node2D2" unique_id=1134186922]
 position = Vector2(271, 124)
 texture = ExtResource("8_j7ex8")
 
-[node name="Bush8" type="Sprite2D" parent="Node2D2"]
+[node name="Bush8" type="Sprite2D" parent="Node2D2" unique_id=1401424254]
 position = Vector2(50, 36)
 texture = ExtResource("8_j7ex8")
 
-[node name="Bush9" type="Sprite2D" parent="Node2D2"]
+[node name="Bush9" type="Sprite2D" parent="Node2D2" unique_id=1687804363]
 position = Vector2(52, 200)
 texture = ExtResource("8_j7ex8")
 
-[node name="Bush2" type="Sprite2D" parent="Node2D2"]
+[node name="Bush2" type="Sprite2D" parent="Node2D2" unique_id=88757396]
 position = Vector2(395, 41)
 texture = ExtResource("8_j7ex8")
 
-[node name="Bush3" type="Sprite2D" parent="Node2D2"]
+[node name="Bush3" type="Sprite2D" parent="Node2D2" unique_id=1298289469]
 position = Vector2(398, 176)
 texture = ExtResource("8_j7ex8")
 
-[node name="Bush4" type="Sprite2D" parent="Node2D2"]
+[node name="Bush4" type="Sprite2D" parent="Node2D2" unique_id=1208694866]
 position = Vector2(328, 268)
 texture = ExtResource("9_a8gd2")
 
-[node name="Bush5" type="Sprite2D" parent="Node2D2"]
+[node name="Bush5" type="Sprite2D" parent="Node2D2" unique_id=1435525098]
 position = Vector2(605, 93)
 texture = ExtResource("10_hstxw")
 
-[node name="Bush6" type="Sprite2D" parent="Node2D2"]
+[node name="Bush6" type="Sprite2D" parent="Node2D2" unique_id=2025980774]
 position = Vector2(586, 37)
 texture = ExtResource("11_8egab")
 
-[node name="Bush7" type="Sprite2D" parent="Node2D2"]
+[node name="Bush7" type="Sprite2D" parent="Node2D2" unique_id=918535715]
 position = Vector2(202, 114)
 texture = ExtResource("9_a8gd2")
 
-[node name="StoneProp" parent="." instance=ExtResource("7_5dd4i")]
+[node name="StoneProp" parent="." unique_id=1632418248 instance=ExtResource("7_5dd4i")]
 position = Vector2(278, 316)
 
-[node name="StoneProp2" parent="." instance=ExtResource("8_lgwnu")]
+[node name="StoneProp2" parent="." unique_id=255614291 instance=ExtResource("8_lgwnu")]
 position = Vector2(463, 192)
 
-[node name="StoneProp3" parent="." instance=ExtResource("9_flqon")]
+[node name="StoneProp3" parent="." unique_id=629124801 instance=ExtResource("9_flqon")]
 position = Vector2(459, 165)
 
-[node name="StoneProp4" parent="." instance=ExtResource("9_flqon")]
+[node name="StoneProp4" parent="." unique_id=1959852062 instance=ExtResource("9_flqon")]
 position = Vector2(233, 316)
 
-[node name="StoneProp5" parent="." instance=ExtResource("9_flqon")]
+[node name="StoneProp5" parent="." unique_id=1706205276 instance=ExtResource("9_flqon")]
 position = Vector2(75, 338)
 
-[node name="StoneProp6" parent="." instance=ExtResource("9_flqon")]
+[node name="StoneProp6" parent="." unique_id=577168885 instance=ExtResource("9_flqon")]
 position = Vector2(126, 256)
 
-[node name="tree prop" parent="." instance=ExtResource("10_rcqid")]
+[node name="tree prop" parent="." unique_id=1250781024 instance=ExtResource("10_rcqid")]
 position = Vector2(258, 251)
 
-[node name="tree prop3" parent="." instance=ExtResource("10_rcqid")]
+[node name="tree prop3" parent="." unique_id=1711432168 instance=ExtResource("10_rcqid")]
 position = Vector2(101, 183)
 
-[node name="tree prop2" parent="." instance=ExtResource("10_rcqid")]
+[node name="tree prop2" parent="." unique_id=93728354 instance=ExtResource("10_rcqid")]
 position = Vector2(478, 91)
 
-[node name="Motyl" parent="." instance=ExtResource("11_lgwnu")]
+[node name="Motyl" parent="." unique_id=269423590 instance=ExtResource("11_lgwnu")]
 position = Vector2(234, 105)
 
-[node name="Motyl2" parent="." instance=ExtResource("11_lgwnu")]
+[node name="Motyl2" parent="." unique_id=777603030 instance=ExtResource("11_lgwnu")]
 position = Vector2(331, 137)
 
-[node name="Motyl3" parent="." instance=ExtResource("11_lgwnu")]
+[node name="Motyl3" parent="." unique_id=163505595 instance=ExtResource("11_lgwnu")]
 position = Vector2(343, 293)
 
-[node name="Motyl4" parent="." instance=ExtResource("11_lgwnu")]
+[node name="Motyl4" parent="." unique_id=618063016 instance=ExtResource("11_lgwnu")]
 position = Vector2(591, 70)
 
-[node name="Motyl5" parent="." instance=ExtResource("11_lgwnu")]
+[node name="Motyl5" parent="." unique_id=1843246489 instance=ExtResource("11_lgwnu")]
 position = Vector2(323, 193)
 
-[node name="Motyl6" parent="." instance=ExtResource("11_lgwnu")]
+[node name="Motyl6" parent="." unique_id=149012103 instance=ExtResource("11_lgwnu")]
 position = Vector2(285, 235)
 
-[node name="Motyl7" parent="." instance=ExtResource("11_lgwnu")]
+[node name="Motyl7" parent="." unique_id=103050685 instance=ExtResource("11_lgwnu")]
 position = Vector2(439, 129)
 
-[node name="Lekno" parent="." instance=ExtResource("12_flqon")]
+[node name="Lekno" parent="." unique_id=612320683 instance=ExtResource("12_flqon")]
 position = Vector2(564, 192)
 
-[node name="Lekno2" parent="." instance=ExtResource("12_flqon")]
+[node name="Lekno2" parent="." unique_id=917657419 instance=ExtResource("12_flqon")]
 position = Vector2(473, 273)
 
-[node name="Frog" parent="." instance=ExtResource("13_rcqid")]
+[node name="Frog" parent="." unique_id=372342522 instance=ExtResource("13_rcqid")]
 position = Vector2(473, 270)
 
-[node name="Frog2" parent="." instance=ExtResource("13_rcqid")]
+[node name="Frog2" parent="." unique_id=1431222992 instance=ExtResource("13_rcqid")]
 position = Vector2(564, 190)
 
 [connection signal="pressed" from="Main Buttons/DEMO" to="." method="_on_demo_pressed"]
