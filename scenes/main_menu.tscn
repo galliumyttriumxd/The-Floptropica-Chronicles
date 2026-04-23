@@ -268,6 +268,14 @@ position = Vector2(252, 27)
 position = Vector2(271, 124)
 texture = ExtResource("8_j7ex8")
 
+[node name="Bush8" type="Sprite2D" parent="Node2D2"]
+position = Vector2(50, 36)
+texture = ExtResource("8_j7ex8")
+
+[node name="Bush9" type="Sprite2D" parent="Node2D2"]
+position = Vector2(52, 200)
+texture = ExtResource("8_j7ex8")
+
 [node name="Bush2" type="Sprite2D" parent="Node2D2"]
 position = Vector2(395, 41)
 texture = ExtResource("8_j7ex8")
@@ -304,8 +312,17 @@ position = Vector2(459, 165)
 [node name="StoneProp4" parent="." instance=ExtResource("9_flqon")]
 position = Vector2(233, 316)
 
+[node name="StoneProp5" parent="." instance=ExtResource("9_flqon")]
+position = Vector2(75, 338)
+
+[node name="StoneProp6" parent="." instance=ExtResource("9_flqon")]
+position = Vector2(126, 256)
+
 [node name="tree prop" parent="." instance=ExtResource("10_rcqid")]
-position = Vector2(250, 254)
+position = Vector2(258, 251)
+
+[node name="tree prop3" parent="." instance=ExtResource("10_rcqid")]
+position = Vector2(101, 183)
 
 [node name="tree prop2" parent="." instance=ExtResource("10_rcqid")]
 position = Vector2(478, 91)

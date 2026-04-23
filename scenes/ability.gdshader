@@ -22,12 +22,10 @@ void fragment() {
     //float wave = sin(uv.y * wave_freq + TIME * wave_speed);
 	float wave = sin(uv.y * wave_freq + TIME * wave_speed) * 0.5;
 
-    // wave sa zapína smooth
     uv.x += wave * wave_width * strength * effect_strength;
 
     vec4 screen_color = texture(SCREEN_TEXTURE, uv);
 
-    // dark tint (nie presvetlený)
     screen_color.rgb *= mix(vec3(1.0), tint_color, tint_strength * effect_strength);
 
     COLOR = screen_color;

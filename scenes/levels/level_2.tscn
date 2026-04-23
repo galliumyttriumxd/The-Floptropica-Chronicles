@@ -116,7 +116,7 @@ rotation = 0.00249283
 [node name="Door2" parent="." instance=ExtResource("2_sibr7")]
 position = Vector2(52, -903)
 rotation = 0.00249283
-next_level_path = "res://scenes/levels/level_3.tscn"
+next_level_path = "res://scenes/levels/level_5.tscn"
 
 [node name="World Border" type="StaticBody2D" parent="."]
 visible = false

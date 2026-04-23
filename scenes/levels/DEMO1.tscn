@@ -101,8 +101,7 @@ y_sort_enabled = true
 script = ExtResource("1_r274w")
 
 [node name="Door" parent="." instance=ExtResource("2_x1sf4")]
-position = Vector2(1322, -108)
-rotation = 0.00249283
+position = Vector2(1329, -96)
 
 [node name="World Border" type="StaticBody2D" parent="."]
 
