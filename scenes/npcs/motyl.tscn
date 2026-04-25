@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bsmwelwuhs8rx"]
+[gd_scene format=3 uid="uid://bsmwelwuhs8rx"]
 
 [ext_resource type="Script" uid="uid://tacyrdfepayx" path="res://scripts/motyl.gd" id="1_8wkpt"]
 [ext_resource type="Texture2D" uid="uid://d3rnad6sjvh26" path="res://assets/npcs/motylik1.png" id="1_ijub1"]
@@ -28,7 +28,7 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_8wkpt"]
 radius = 4.0
 
-[node name="Motyl" type="CharacterBody2D"]
+[node name="Motyl" type="CharacterBody2D" unique_id=2051420702]
 collision_layer = 0
 collision_mask = 0
 script = ExtResource("1_8wkpt")
@@ -37,14 +37,15 @@ flutter_amount = 25.0
 flutter_speed = 5.0
 radius = 10.0
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=721110985]
 sprite_frames = SubResource("SpriteFrames_01jj4")
 autoplay = "default"
+frame_progress = 0.037056115
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1235419511]
 autostart = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1648413024]
 visible = false
 shape = SubResource("CircleShape2D_8wkpt")
 

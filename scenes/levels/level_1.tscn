@@ -505,7 +505,7 @@ position = Vector2(2345, -162)
 y_sort_enabled = true
 
 [node name="Box" parent="Props/Boxes" unique_id=2112806436 instance=ExtResource("10_qxy0u")]
-position = Vector2(2273, -810)
+position = Vector2(2279, -809)
 motion_mode = 1
 
 [node name="Box2" parent="Props/Boxes" unique_id=1332291868 instance=ExtResource("10_qxy0u")]
@@ -681,7 +681,7 @@ position = Vector2(445, 68)
 position = Vector2(2481, -967)
 
 [node name="BushProp15" parent="Props/Bushes" unique_id=1628352279 instance=ExtResource("17_gmpev")]
-position = Vector2(2276, -811)
+position = Vector2(2276, -804)
 
 [node name="BushProp16" parent="Props/Bushes" unique_id=1585735322 instance=ExtResource("17_gmpev")]
 position = Vector2(2281, -972)

@@ -68,6 +68,10 @@ func _physics_process(_delta: float) -> void:
 
 func _process(delta: float) -> void:
 	#print(encounter_points, Globals.box_positions)
+	#print(Globals.can_move)
+	#Globals.can_move = true
+	print(encounters_enabled)
+	#encounters_enabled = true
 	if Input.is_action_just_pressed("debug_damage"):
 		encounter_points += 100000
 
